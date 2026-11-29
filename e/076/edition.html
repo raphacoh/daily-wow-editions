@@ -1,0 +1,1750 @@
+<title>שורשים וכנפיים #76 · אם החיטה — והסוד של שני הזיפים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700;800&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --bg:#F5F1E6; --card:#FFFFFF; --card2:#F8F5EC; --ink:#1B1F33; --muted:#585C72;
+  --sun:#E8A33D; --sun-deep:#8A5410; --sun-soft:#FBEBD0;
+  --nile:#2F6F9F; --nile-soft:#DCEAF5; --shadow:#2F7D4F; --shadow-soft:#DDF0E0;
+  --night:#1A2238; --aur:#F6C454; --aur2:#F39A6B;
+  --sand:#DDD4BE; --line:#E5DFCF; --ok:#1F8A5B; --ok-soft:#DDF3E7; --bad:#C8452D; --bad-soft:#FBE3DE;
+  --sky1:#C9E1F2; --sky2:#F4EEDF; --sea:#1B6FA8; --earth:#E3CC9E; --earth2:#B08A55; --leaf:#4DA36A; --leaf2:#2F7D4F; --water:#3E9BD6;
+  --focus:#B5521B;
+  --calpage:#FFFDF6; --calred:#C8452D; --calgold:#E2A21F; --iron:#8C5A3C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+    --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+    --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+    --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+    --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+    --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+  --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+  --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+  --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+  --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+  --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Noto Sans Hebrew",Arial,sans-serif;font-size:18px;line-height:1.65;direction:rtl}
+#app{direction:rtl;text-align:right;overflow-x:hidden}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.hand{font-family:"Amatic SC",Rubik,sans-serif;font-weight:700;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--nile)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Secular One",Rubik,sans-serif;font-size:1.15rem;white-space:nowrap}
+.brand .disc{width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.progress{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.progress span{height:8px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress span.done{background:var(--sun)}
+.progress span.cur{background:var(--sun);box-shadow:0 0 0 2px var(--sun-soft)}
+.who{font-size:.9rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.who b{color:var(--ink)}
+.statpill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.85rem;white-space:nowrap}
+.statpill svg{width:15px;height:15px}
+.flame{color:var(--sun-deep);display:inline-flex}
+@media (max-width:640px){.brand span.t{display:none}.who .lvl{display:none}}
+
+main{max-width:760px;margin:0 auto;padding:0 20px 120px}
+.step{display:none;padding:44px 0 8px;border-bottom:1px dashed var(--line)}
+.step.shown{display:block;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.shown{animation:none} *{transition:none!important}}
+
+/* chapter marker: a tiny calendar page */
+.ch{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px;color:var(--muted);font-size:.95rem;letter-spacing:.06em}
+.ch .stick{position:relative;width:30px;height:32px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--calpage);box-sizing:border-box}
+.ch .stick::before{content:"";position:absolute;right:-2px;left:-2px;top:-2px;height:10px;border-radius:6px 6px 0 0;background:var(--calred);border:2px solid var(--ink);box-sizing:border-box}
+.ch .stick::after{content:"";position:absolute;right:6px;left:6px;top:15px;height:9px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);opacity:.35;box-sizing:border-box}
+
+/* hero: a clock face whose hand loops back */
+.hero{position:relative;padding-top:56px}
+.scaleq{display:grid;gap:8px;margin-top:6px}
+@media (min-width:560px){.scaleq{grid-template-columns:1fr 1fr}}
+.scaleopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.scaleopt b{font-size:1.12rem}
+.scaleopt span{color:var(--muted);font-size:.88rem}
+.scaleopt:hover{border-color:var(--nile)}
+.scaleopt:active{transform:scale(.99)}
+.scaleopt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scaleopt[data-state="picked"]{border-color:var(--nile);background:var(--nile-soft)}
+.scaleopt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
+.scaleopt[data-state="wrong"]{border-color:var(--bad);background:var(--bad-soft)}
+.scaleq.done .scaleopt{cursor:default}
+.hero .skyart{position:absolute;top:8px;left:-40px;width:300px;height:300px;z-index:0;opacity:.9;pointer-events:none}
+.hero > *:not(.skyart){position:relative;z-index:1}
+@media (max-width:640px){.hero .skyart{width:150px;height:150px;left:-30px;top:-6px;opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.hero .skyart .spark{animation:spark 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.hero .skyart .spark2{animation:spark2 3.6s ease-in-out infinite .8s;transform-box:fill-box;transform-origin:center}}
+@keyframes tick{0%{opacity:.95}30%{opacity:.75}100%{opacity:.08}}
+@keyframes spark{0%{transform:translate(110px,143px);opacity:0}15%{opacity:1}100%{transform:translate(40px,150px);opacity:0}}
+@keyframes spark2{0%{transform:translate(195px,203px);opacity:0}15%{opacity:1}100%{transform:translate(265px,210px);opacity:0}}
+/* this edition's widgets */
+[hidden]{display:none!important}   /* reveal notes and control rows stay hidden until earned */
+.calfig{margin:18px 0 24px}
+.cdot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none;align-self:center}
+.cdot.c1{background:var(--nile)} .cdot.c2{background:var(--bad)} .cdot.c3{background:var(--shadow)} .cdot.c4{background:var(--ok)}
+@media (max-width:640px){.seg{border-radius:16px}.seg button{flex:1 1 auto}}
+.calfig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media (max-width:640px){.calfig svg{width:calc(100% + 40px);max-width:none;margin:0 -20px}}   /* phones: figure labels stay ≥18 CSS px */
+.calfig figcaption{color:var(--muted);font-size:.98rem;margin-top:10px;text-align:center}
+sub{font-size:.72em;line-height:0}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow .tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.eyebrow a.tag{text-decoration:none;color:inherit;border-color:var(--sun)}
+.lede{font-size:1.2rem;max-width:34em;margin-top:18px}
+.lede b{color:var(--sun-deep)}
+
+/* cards & panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.panel.instrument{border:2px solid var(--sand);background:var(--card2)}
+.panel h3{margin-bottom:10px}
+.panel .cap{color:var(--muted);font-size:.95rem;margin:0}
+.note{background:var(--sun-soft);border-radius:12px;padding:16px 18px;margin:20px 0;display:flex;gap:14px;align-items:flex-start}
+.note .hand{font-size:1.9rem;line-height:1;color:var(--sun-deep);flex:none;margin-top:2px}
+.note p{margin:0}
+.aha{border-right:6px solid var(--sun);padding:6px 18px;margin:22px 0;font-size:1.15rem}
+.aha b{color:var(--sun-deep)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.twocol{grid-template-columns:1fr} .panel.instrument canvas{width:calc(100% + 44px);margin:0 -22px;border-radius:0}}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--sky2)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.95rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--sun)}
+input[type=number],input[type=text],textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input[type=number]{direction:ltr;text-align:right}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.readout{font-size:1.05rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-flex;gap:8px;align-items:baseline}
+.readout b{font-size:1.5rem;color:var(--sun-deep)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:2px solid var(--sand);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:8px 16px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1E2140;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand);box-shadow:none}
+.btn.ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.95rem;color:#1E2140}   /* .small alone would inherit the muted colour */
+.btn.ghost.small{color:var(--ink)} .btn.ghost.small.on{color:var(--bg)}
+.next{margin:26px 0 12px;display:flex;justify-content:flex-start}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.track{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;text-align:right;display:flex;gap:14px;align-items:center;transition:border-color .2s,transform .1s}
+.track:hover:not(:disabled){transform:translateY(-2px)}
+.track:disabled{cursor:default;opacity:.7}
+.track.on:disabled{opacity:1}
+.track .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Secular One";font-size:1.05rem;color:#fff;flex:none}
+.track[data-trk=younger] .av{background:var(--nile)} .track[data-trk=older] .av{background:var(--shadow)}
+.track[data-trk=younger].on{border-color:var(--nile)} .track[data-trk=older].on{border-color:var(--shadow)}
+.track small{display:block;color:var(--muted)}
+body[data-track=younger] [data-track=older]{display:none!important}
+body[data-track=older] [data-track=younger]{display:none!important}
+body:not([data-track]) [data-track]{display:none!important}
+body:not([data-level=advanced]) [data-level=advanced]{display:none!important}
+body[data-level=advanced] [data-level=standard]{display:none!important}
+/* app levels: body[data-push=ontrack] = 'on track' (standard content, the challenge recommended by name) */
+span[data-push]{display:none!important}
+body[data-push=ontrack] span[data-push=ontrack]{display:inline!important}
+body[data-push=ontrack] .challenge [data-level=standard]{display:none!important}
+body[data-runtime] .tracks{display:none} body[data-runtime=demo] .tracks{display:grid}
+.demo-level{margin:14px 0 0;display:grid;gap:12px;font-size:.95rem;color:var(--muted)} .demo-level label{display:grid;gap:4px} .demo-level label>span:first-child{color:var(--ink)} .demo-level input[type=range]{width:100%;accent-color:var(--ink);direction:rtl} .demo-level .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:0 4px} .demo-level .ticks i{font-style:normal}
+body[data-runtime] #mailBtn{display:none}   /* the app emails the parent itself; no placeholder address on demo pages either */
+.challenge{border:2px dashed var(--shadow);background:var(--shadow-soft)}
+.challenge h3{color:var(--shadow)}
+.trackpill{display:inline-block;font-size:.85rem;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+[data-track=younger] .trackpill{background:var(--nile-soft);color:var(--nile)}
+[data-track=older] .trackpill{background:var(--shadow-soft);color:var(--shadow)}
+
+/* quiz */
+.q{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.q .qt{font-weight:700;font-size:1.08rem;margin-bottom:12px}
+.q .opts{display:grid;gap:8px}
+.q .opt{text-align:right;background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.q .opt .k{width:26px;height:26px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-size:.85rem;flex:none}
+.q .opt:hover{border-color:var(--sun)}
+.q.locked .opt{cursor:default}
+.q .opt.right{border-color:var(--ok);background:var(--ok-soft)} .q .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .q .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.q .fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sun-soft);display:none}
+.q .fb.show{display:block}
+.qc-label{font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+/* ordering */
+.order{display:grid;gap:8px}
+.order .card{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:right}
+.order .card .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.order .card.picked{border-color:var(--sun);background:var(--sun-soft)} .order .card.picked .n{background:var(--sun)}
+.order .card.ok{border-color:var(--ok)} .order .card.ok .n{background:var(--ok);color:#fff}
+.order .card.ko{border-color:var(--bad)} .order .card.ko .n{background:var(--bad);color:#fff}
+
+details.bonus{background:var(--card2);border:2px dashed var(--sand);border-radius:14px;padding:14px 18px;margin:22px 0;color:var(--ink);font-size:1rem}
+details.bonus summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.latbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.98rem}
+.latbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.latbl td:first-child{font-weight:700}
+
+/* connections */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .dom{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.tile h3{margin-bottom:6px;font-size:1.1rem}
+.tile p{margin:0;font-size:1rem}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-family:"Secular One";font-size:2rem}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--shadow),var(--sun));width:0;transition:width 1.2s ease-out}
+.stars{font-size:1.6rem;letter-spacing:.1em;color:var(--sun)}
+.stars .off{color:var(--line)}
+.mic{width:48px;height:48px;border-radius:50%;border:2px solid var(--sand);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.rec{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}
+.mic svg{width:22px;height:22px}
+.small{font-size:.92rem;color:var(--muted)}
+details.src{margin-top:30px;color:var(--muted);font-size:.9rem}
+details.src summary{cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--sun)}
+.pill-ok{color:var(--ok);font-weight:700}
+.pill-bad{color:var(--bad);font-weight:700}
+.wow{font-family:"Amatic SC";font-size:2.6rem;color:var(--sun-deep);line-height:1;transform:rotate(-4deg);display:inline-block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+
+/* game layer */
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width 1s ease-out}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);border-radius:999px;padding:6px 14px 6px 8px;font-weight:500}
+.badge .dot{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:#1E2140;font-family:"Secular One";font-size:.9rem}
+.badge.new{outline:2px solid var(--sun)}
+.vault{position:relative;border:3px dashed var(--sand);border-radius:16px;padding:22px;text-align:center;margin:22px 0;background:var(--card2)}
+.vault.open{border-style:solid;border-color:var(--sun);background:linear-gradient(180deg,var(--sun-soft),var(--card2))}
+.vault .lock{font-size:2.2rem;line-height:1}
+.vault .pw{font-family:"Secular One";font-size:clamp(1.8rem,6vw,2.8rem);letter-spacing:.04em;color:var(--sun-deep);margin:8px 0 4px;user-select:all}
+.vault .todo{display:inline-block;text-align:right;margin-top:8px}
+.vault .todo span{display:block}
+.vault .todo .ok{color:var(--ok)} .vault .todo .no{color:var(--bad)}
+.streakrow{display:flex;gap:6px;margin-top:10px;direction:ltr}
+.streakrow span{flex:1;height:38px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted);line-height:1.1;text-align:center}
+.streakrow span.hit{background:var(--sun);color:#1E2140;font-weight:700}
+.streakrow span.today{outline:2px dashed var(--sun-deep);outline-offset:2px}
+
+/* assistant: Arto the librarian */
+.fab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px 10px 10px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fab .av{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.artotip{position:fixed;left:18px;bottom:calc(var(--rw-h,0px) + 78px);z-index:32;max-width:min(320px,calc(100vw - 36px));background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 14px;text-align:right;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;direction:rtl}
+.artotip.on{opacity:1;transform:none}
+.artotip b{display:block;font-size:1rem;margin-bottom:2px}
+.artotip span{display:block;font-size:.88rem;opacity:.85;line-height:1.4}
+.artotip::after{content:'';position:absolute;left:22px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+body[data-runtime=app] .artotip{bottom:calc(var(--rw-h,0px) + 78px)}
+.fab .av svg{width:20px;height:20px}
+.fab:hover{transform:translateY(-1px)}
+.chat{position:fixed;left:14px;bottom:14px;z-index:31;width:min(430px,calc(100vw - 28px));height:min(640px,calc(100vh - 28px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+/* phones: the chat takes the whole screen and follows the keyboard (dvh shrinks with it; 100vh does not on iOS) */
+@media (max-width:640px){.chat{left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;box-shadow:none} body.chat-open{overflow:hidden;overscroll-behavior:none}}
+.chat header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sun-soft);border-bottom:1px solid var(--line)}
+.chat header .av{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.chat header .av svg{width:24px;height:24px}
+.chat header b{display:block;font-family:"Secular One";font-weight:400;font-size:1.1rem}
+.chat header small{color:var(--muted)}
+.chat header .left{display:block;color:var(--sun-deep);font-size:.85rem}
+.chat header .x{margin-inline-start:auto;background:transparent;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;font-size:1rem}
+.msg.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--nile-soft);align-self:flex-end;border-top-left-radius:4px}
+body[data-track=older] .msg.me{background:var(--shadow-soft)}
+.msg.sys{background:transparent;color:var(--muted);font-size:.9rem;align-self:center;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.chips button{background:var(--card);border:1px solid var(--sand);border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:var(--sun)}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{min-height:44px;max-height:120px;padding:9px 12px;border-radius:12px;resize:none;font-size:max(16px,1rem)}   /* ≥16px: iOS does not zoom the page on focus */
+.composer .send{background:var(--sun);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 var(--sun-deep)}
+.composer .send:disabled{opacity:.4;box-shadow:none}
+.composer .send svg{width:20px;height:20px}
+.composer .mic{width:44px;height:44px;border-radius:12px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:640px){.fab span.lbl{display:none}.fab{padding:8px}}
+
+/* entrance gate (public site only) */
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;direction:rtl;text-align:right}
+.gate.on{display:flex}
+.gate .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;max-width:420px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.gate .disc{width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px var(--sun-soft);margin-bottom:14px}
+.gate h2{margin-bottom:6px}
+.gate p{color:var(--muted);font-size:1rem}
+.gate form{display:flex;gap:8px;margin-top:14px}
+.gate input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);direction:ltr;text-align:center}
+.gate .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="disc"></span><span class="t">שורשים וכנפיים</span></div>
+  <div class="progress" id="progress"></div>
+  <div class="who" id="who">גיליון 76</div>
+</div></header>
+
+
+<main>
+<!-- 0 · HERO -->
+<section class="step hero shown" data-step="0">
+  <svg class="skyart" viewBox="0 0 300 300" aria-hidden="true" focusable="false" style="opacity:.5">
+    <rect x="0" y="210" width="300" height="90" fill="#B08A55"/>
+    <path d="M0 210 Q75 200 150 210 T300 210" fill="none" stroke="#1B1F33" stroke-width="5"/>
+    <g stroke="#1B1F33" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M150 236 L92 40"/><path d="M150 236 L214 44"/>
+    </g>
+    <ellipse cx="150" cy="246" rx="16" ry="34" fill="#E8A33D" stroke="#1B1F33" stroke-width="5"/>
+    <g stroke="#1B1F33" stroke-width="3" stroke-linecap="round">
+      <path d="M112 108 l-12 -6 M120 136 l-12 -6 M104 80 l-12 -6"/><path d="M192 112 l12 -6 M184 140 l12 -6 M200 84 l12 -6"/>
+    </g>
+    <path d="M150 290 l0 -18" stroke="#2F7D4F" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <div class="eyebrow"><span class="tag">גיליון <span class="num">76</span></span><span class="tag">יום ראשון, <span class="num">29</span> בנובמבר <span class="num">2026</span></span><span class="tag">י״ט בכסלו תשפ״ז</span><span class="tag">כ־<span class="num">25</span> דקות</span><a class="tag libLink" href="e/" hidden>כל הגיליונות ›</a></div>
+  <h1>אם החיטה — והסוד של שני הזיפים</h1>
+  <p class="lede">בגבעות של הגליל ושל הגולן גדלה עד היום חיטה שאף אחד לא שתל. כשהיא מבשילה, בסוף האביב, הזרעים שלה נופלים לאדמה. כדי לשרוד עד הגשם הם צריכים להגיע <b>מתחת</b> לאדמה — לפני שציפור תמצא אותם, ולפני שהשמש הלוהטת תצלה אותם. אבל לזרע <b>אין רגליים, אין שרירים ואין סוללה</b>. השאלה של היום: <b>איך זרע יבש מגיע לתוך האדמה?</b></p>
+
+  <div class="panel instrument">
+    <h3>לפני שמתחילים — נחשו!</h3>
+    <p class="cap">זרע של חיטת בר נופל על האדמה. איך הוא נכנס פנימה?</p>
+    <div class="scaleq" id="scaleQ" role="group" aria-label="בחירת ניחוש">
+      <button type="button" class="scaleopt" data-scale="1"><b>הרוח מכסה אותו בעפר</b><span>ככה נקברים כל הזרעים</span></button>
+      <button type="button" class="scaleopt" data-scale="2"><b>נמלים סוחבות אותו</b><span>וקוברות אותו בקן</span></button>
+      <button type="button" class="scaleopt" data-scale="3"><b>הוא זוחל פנימה בעצמו</b><span>בעזרת שני הזיפים שלו</span></button>
+      <button type="button" class="scaleopt" data-scale="4"><b>הגשם קובר אותו</b><span>שוטף עליו בוץ</span></button>
+    </div>
+    <div class="fb" id="scaleFb"></div>
+  </div>
+
+  <h3>מי לומד עכשיו?</h3>
+  <div class="tracks">
+    <!-- one button per kid, generated from KIDS -->
+  </div>
+  <div class="demo-level" id="demoLevel" hidden>
+    <label><span>כיתה <b id="demoGradeOut">ה</b></span><input type="range" id="demoGrade" min="0" max="6" step="1" value="3" oninput="demoLevelChange()" aria-label="כיתה"><span class="ticks" aria-hidden="true"><i>ב</i><i>ג</i><i>ד</i><i>ה</i><i>ו</i><i>ז</i><i>ח</i></span></label>
+    <label><span>רמה <b id="demoLevelOut">רגיל</b></span><input type="range" id="demoLevelSel" min="0" max="2" step="1" value="1" oninput="demoLevelChange()" aria-label="רמה"><span class="ticks" aria-hidden="true"><i>צריך/ה עזרה</i><i>רגיל</i><i>מתקדם/ת</i></span></label>
+  </div>
+  <p class="small" id="rtStatus" hidden></p>
+  <div class="next"><button class="btn" id="startBtn" disabled onclick="startLesson()">מתחילים לגלות ←</button></div>
+</section>
+
+<!-- 1 · THE YOUNG MAN FROM ZIKHRON YAAKOV (figure) -->
+<section class="step" data-step="1">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">1</span></div>
+  <h2>הבוטנאי מזכרון יעקב</h2>
+  <p><b>אהרן אהרנסון</b> נולד בשנת <span class="num">1876</span> ברומניה. כשהיה בן שש, המשפחה שלו עלתה לארץ והייתה בין המייסדים של <b>זכרון יעקב</b>. הוא גדל בין הכרמים והשדות, נסע ללמוד חקלאות בצרפת, וחזר עם חלום: למצוא דרך לגדל יבולים טובים יותר באדמה היבשה של הארץ.</p>
+  <p>הייתה תעלומה גדולה שמדענים בכל העולם רצו לפתור: <b>מאיפה הגיעה החיטה?</b> את החיטה שבלחם שלנו בני האדם מגדלים כבר אלפי שנים, אבל איש לא ידע איך נראה הצמח הפראי שממנו היא באה. בשנת <span class="num">1855</span> אסף חוקר אוסטרי ליד החרמון כמה גרגרים מוזרים, שהתערבבו בתוך שעורה. הם שכבו שנים באוסף צמחים מיובשים בווינה, עד שבוטנאי גרמני זיהה בהם חיטת בר — וביקש מאהרנסון לחפש אותה בארץ.</p>
+  <p>בשנת <span class="num">1906</span>, בטיול בצפון — ליד ראש פינה ובמורדות החרמון — אהרנסון מצא אותה: <b>חיטת הבר</b>, שהוא קרא לה <b>"אם החיטה"</b>. התגלית הפכה אותו למפורסם בעולם. ולזרע שלה יש סוד: שני זיפים ארוכים.</p>
+
+  <figure class="calfig" aria-label="זרע אחד של חיטת בר. למטה גרגר צהוב ומוארך. ממנו יוצאים למעלה שני זיפים ארוכים בצורת האות V. על הזיפים יש שערות זעירות, וכולן מצביעות למעלה, הרחק מהזרע, כמו הקוצים של חץ">
+    <svg viewBox="0 0 640 560" role="img" aria-hidden="true" focusable="false" style="direction:ltr">
+      <rect x="0" y="0" width="640" height="560" rx="14" fill="#F4EEDF"/>
+      <rect x="0" y="470" width="640" height="90" fill="#E3CC9E"/>
+      <g stroke="#1B1F33" stroke-linecap="round" fill="none">
+        <path d="M320 400 L170 60" stroke-width="9"/>
+        <path d="M320 400 L470 60" stroke-width="9"/>
+      </g>
+      <g stroke="#1B1F33" stroke-width="4" stroke-linecap="round">
+        <path d="M290 332 l-22 -6 M268 282 l-22 -6 M246 232 l-22 -6 M224 182 l-22 -6 M202 132 l-22 -6"/>
+        <path d="M350 332 l22 -6 M372 282 l22 -6 M394 232 l22 -6 M416 182 l22 -6 M438 132 l22 -6"/>
+      </g>
+      <ellipse cx="320" cy="440" rx="34" ry="78" fill="#E8A33D" stroke="#1B1F33" stroke-width="5"/>
+      <path d="M320 380 L320 500" stroke="#8A5410" stroke-width="3"/>
+      <g font-family="Rubik,Arial" font-weight="700" font-size="30" fill="#1B1F33" text-anchor="middle" direction="rtl">
+        <text x="320" y="40">זרע אחד עם שני הזיפים שלו</text>
+        <text x="150" y="230">זיף</text>
+        <text x="500" y="230">זיף</text>
+        <text x="500" y="440">הזרע (הגרגר)</text>
+        <text x="140" y="390">שערות זעירות</text>
+        <text x="140" y="426">מצביעות למעלה</text>
+      </g>
+      <path d="M180 400 Q230 380 262 300" fill="none" stroke="#C8452D" stroke-width="4" stroke-dasharray="8 7"/>
+    </svg>
+    <figcaption>זרע אחד של חיטת בר: גרגר, ומעליו שני זיפים ארוכים (הבוטנאים קוראים להם "מלענים"). על הזיפים יש שערות זעירות, וכולן מצביעות לאותו כיוון — למעלה, הרחק מהזרע.</figcaption>
+  </figure>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>בחיטה שגדלה בשדה, הגרגרים נשארים צמודים לשיבולת עד שהחקלאי קוצר אותם. אבל לחיטת הבר אין חקלאי! כשהשיבולת שלה מבשילה, היא מתפרקת, וכל זרע נופל לאדמה לבד, עם שני הזיפים שלו. מעכשיו הוא צריך להסתדר בעצמו: להיכנס לאדמה לפני שציפור תאכל אותו, ולחכות שם לגשם.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>לחיטה שאנחנו מגדלים יש "שיבולת חזקה": הגרגרים נשארים עליה עד הקציר. לחיטת הבר יש שיבולת שבירה — כשהיא מבשילה, בסוף האביב, היא מתפרקת ל"יחידות פיזור": זרע אחד או שניים, עטופים, עם זוג זיפים. כל יחידה כזאת צריכה לשרוד את הקיץ היבש ולחכות לגשמים הראשונים. מתחת לאדמה, ולו רק כמה סנטימטרים, יותר קריר, יותר לח, ואין ציפורים. השאלה היא איך היא מגיעה לשם.</p>
+  </div>
+
+  <div class="q qc" id="goalQ"></div>
+  <p class="small" id="hint1" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next1" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 2 · DAY AND NIGHT (interactive 1) -->
+<section class="step" data-step="2">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">2</span></div>
+  <h2>זיפים שנושמים את האוויר</h2>
+  <p>כמאה שנה אחרי אהרנסון, חוקרת ישראלית בשם <b>רבקה אלבאום</b>, שעבדה אז במכון מחקר בגרמניה, שמה לב לדבר מוזר: הזיפים של חיטת הבר <b>זזים</b>. לאט, בלי שאף אחד נוגע בהם. מה מזיז אותם? רמז: זה קורה כל יום, וזה קשור לאוויר.</p>
+
+  <!-- ===== INTERACTIVE 1 — יום ולילה ===== -->
+  <div class="panel instrument">
+    <h3>יום יבש, לילה לח</h3>
+    <p class="cap">ביום האוויר חם ויבש. בלילה יורד <b>טל</b>, והאוויר נעשה לח. הזיזו את הסליידר של הלחות, או לחצו "יום ולילה". נחשו קודם: בלילה הלח, הזיפים...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="awP0" onclick="awPredict(0)">נפתחים לצדדים</button>
+        <button id="awP1" onclick="awPredict(1)">מתקרבים זה לזה</button>
+        <button id="awP2" onclick="awPredict(2)">לא זזים בכלל</button>
+      </div>
+    </div>
+    <canvas role="img" id="awCv" width="640" height="600" aria-label="זרע של חיטת בר עומד על האדמה, ומעליו שני זיפים בצורת V. ביום, עם שמש ואוויר יבש, הזיפים נפתחים לצדדים, רחוק זה מזה. בלילה, עם ירח וטיפות טל, הזיפים מתיישרים ומתקרבים זה לזה. למעלה כתוב כמה האוויר לח, ובין הזיפים מסומנת הזווית ביניהם"></canvas>
+    <div class="controls">
+      <label>לחות האוויר: מיבש לרטוב
+        <input type="range" id="awH" min="0" max="100" step="5" value="30" oninput="awSet()" aria-label="לחות האוויר" style="direction:ltr">
+      </label>
+      <button class="btn small" id="awRun" onclick="awCycle()">יום ולילה ←</button>
+    </div>
+    <div class="controls">
+      <div class="readout">לחות: <b id="awOutH">?</b></div>
+      <div class="readout">הזווית בין הזיפים: <b id="awOutA">?</b></div>
+    </div>
+    <p class="cap" id="awMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="awReveal" hidden><span class="hand">!</span><p><b>הזיפים נפתחים ביום ונסגרים בלילה — כל יום מחדש!</b> כשהאוויר יבש, כל זיף מתכופף החוצה. כשהוא נרטב מהטל, הוא מתיישר בחזרה. ביחד, שני הזיפים זזים כמו הידיים של שחיין בשחיית חזה: פתיחה, סגירה, פתיחה, סגירה. אין להם שריר — רק מים שנכנסים ויוצאים.</p></div>
+
+  <div id="awAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>תחשבו על עלה שנפל מעץ ומתייבש בשמש: הוא מתקמט ומתעקם, בלי שאף אחד נוגע בו. הזיף עשוי מחומר של צמח, והוא מרגיש את המים באוויר. כשיש הרבה מים — הוא ישר. כשהמים מתאדים — הוא מתכופף. ובארץ, בסוף האביב ובקיץ, יש כמעט כל לילה טל וכמעט כל יום שמש. אז הזיפים זזים שוב ושוב, בלי הפסקה.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>תנועה כזאת, שמונעת רק מספיגת מים ומהתייבשות, נקראת תנועה <b>היגרוסקופית</b> ("היגרו" — לחות). התאים של הזיף כבר מתים — אין בהם חיים ואין בזיף אנרגיה כימית. האנרגיה מגיעה מבחוץ: מהשמש שמייבשת ומהטל שמרטיב. אלבאום ועמיתיה הכניסו זרעים למכשיר שהחליף שוב ושוב בין אוויר יבש לאוויר לח, ומצאו שהזרע נכנס קצת יותר עמוק לתוך בד בכל סבב. מחזור היום והלילה הוא המנוע.</p>
+  </div>
+
+  <div class="q qc" id="beatQ"></div>
+  </div>
+  <p class="small" id="hint2" style="text-align:center">כדי להמשיך, נחשו, ונסו גם אוויר יבש מאוד וגם אוויר לח מאוד (או לחצו "יום ולילה").</p>
+  <div class="next"><button class="btn" id="next2" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 3 · THE RATCHET (interactive 2) -->
+<section class="step" data-step="3">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">3</span></div>
+  <h2>צעד קדימה — אף פעם לא אחורה</h2>
+  <p>רגע. אם הזיפים רק נפתחים ונסגרים, למה שהזרע יזוז למטה? הוא היה יכול באותה מידה לזוז למעלה, או לרקוד במקום. כאן נכנסות לתמונה <b>השערות הזעירות</b>. זוכרים שכולן מצביעות לאותו כיוון — הרחק מהזרע?</p>
+
+  <!-- ===== INTERACTIVE 2 — השערות הזעירות ===== -->
+  <div class="panel instrument">
+    <h3>זרע על האדמה</h3>
+    <p class="cap">זה חתך של האדמה, וזרע שמונח עם החוד למטה. כל לחיצה היא יום אחד ולילה אחד. אפשר גם להוריד את השערות ולבדוק מה קורה בלעדיהן. נחשו קודם: בלי השערות, מה יקרה לזרע?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="rcP0" onclick="rcPredict(0)">ייכנס לאדמה כמו קודם</button>
+        <button id="rcP1" onclick="rcPredict(1)">יזוז הלוך וחזור, ויישאר במקום</button>
+        <button id="rcP2" onclick="rcPredict(2)">ייכנס מהר יותר</button>
+      </div>
+    </div>
+    <canvas role="img" id="rcCv" width="640" height="640" aria-label="חתך של האדמה עם סרגל בצד. זרע עם שני זיפים עומד עם החוד באדמה. בכל יום ולילה הזיפים נפתחים ונסגרים. כשיש על הזרע שערות זעירות שמצביעות למעלה, הן נתפסות באדמה, והזרע יורד עוד קצת בכל פעם. בלי השערות הזרע רק עולה ויורד ונשאר באותו עומק"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="שערות">
+        <button id="rcH0" onclick="rcHairs(1)" class="on">עם שערות</button>
+        <button id="rcH1" onclick="rcHairs(0)">בלי שערות</button>
+      </div>
+      <button class="btn small" id="rcB" onclick="rcStep(1)">יום ולילה אחד</button>
+      <button class="btn small ghost" id="rcB10" onclick="rcStep(10)"><span class="num">10</span> ימים ←</button>
+      <button class="btn small ghost" onclick="rcReset()">מהתחלה</button>
+    </div>
+    <div class="controls">
+      <div class="readout">ימים ולילות: <b id="rcOutN">?</b></div>
+      <div class="readout">עומק החוד באדמה: <b id="rcOutD">?</b></div>
+    </div>
+    <p class="cap" id="rcMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="rcReveal" hidden><span class="hand">!</span><p><b>השערות הן "רצ׳ט" — מנגנון של כיוון אחד.</b> כל תנועה של הזיפים דוחפת את הזרע קצת. כשהדחיפה היא לכיוון החוד, השערות מחליקות על האדמה ולא מפריעות. כשהדחיפה היא אחורה, השערות ננעצות באדמה ועוצרות את הזרע. בלי השערות, הזרע זז הלוך וחזור ונשאר באותו מקום. עם השערות, כל הלוך־וחזור הופך לצעד קטן קדימה. (בהדמיה כל יום ולילה מקדם את הזרע מילימטר אחד. במציאות הצעד משתנה לפי האדמה ולפי מזג האוויר.)</p></div>
+
+  <div id="rcAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>אם פעם נתקעה לכם שיבולת יבשה בגרב או בשרוול, אולי שמתם לב: בכל צעד היא נכנסת עוד קצת פנימה, ואף פעם לא יוצאת לבד. זה אותו טריק! השערות שעליה נותנות לה לזוז רק לכיוון אחד. (ולכן גם חשוב לא לשחק עם שיבולות ליד האוזניים או האף.)</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>מהנדסים קוראים לזה <b>רצ׳ט</b>, כמו במפתח ברגים "קליק־קליק" שמסובב רק לכיוון אחד. המנגנון של הזרע הופך תנועה שהולכת וחוזרת, בלי כיוון, לתנועה עם כיוון. זה רעיון עמוק: הלחות עולה ויורדת סביב ממוצע, ובסוף היום הכול חוזר לאותו מצב — אבל הזרע לא חוזר לאותו מקום. השערות שלו עשויות מסיליקה, אותו חומר שממנו עשויה זכוכית, ולכן הן קשות וחדות. בדרך הזאת, בהרבה מחזורים של יום ולילה, הזרע יכול להיקבר כמה סנטימטרים.</p>
+  </div>
+
+  <div class="q qc" id="frameQ"></div>
+  </div>
+  <p class="small" id="hint3" style="text-align:center">כדי להמשיך, נחשו, הגיעו ל־<span class="num">10</span> ימים לפחות עם שערות, ונסו גם בלי שערות.</p>
+  <div class="next"><button class="btn" id="next3" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 4 · TWO LAYERS (interactive 3) -->
+<section class="step" data-step="4">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">4</span></div>
+  <h2>הסוד של שתי השכבות</h2>
+  <p>נשארה עוד שאלה אחת: למה זיף יבש <b>מתכופף</b>? הרי מגבת שמתייבשת לא מתכופפת לצד אחד — היא סתם מתכווצת קצת. התשובה נמצאת בתוך הזיף. מתחת למיקרוסקופ, אלבאום ראתה שהוא בנוי משני חלקים צמודים, עשויים מסיבים זעירים של <b>תאית</b> — החומר שממנו עשוי נייר. אבל בכל חלק הסיבים מסודרים אחרת.</p>
+
+  <!-- ===== INTERACTIVE 3 — שתי שכבות ===== -->
+  <div class="panel instrument">
+    <h3>רצועה של שתי שכבות</h3>
+    <p class="cap">למעלה שכבה כחולה: הסיבים בה מבולגנים, לכל הכיוונים, ולכן היא מתארכת כשהיא רטובה ומתקצרת כשהיא מתייבשת. למטה שכבה צהובה: כל הסיבים בה שוכבים לאורך, ולכן האורך שלה כמעט לא משתנה. נחשו קודם: אם שתי השכבות היו בדיוק אותו דבר, מה הרצועה הייתה עושה כשמייבשים אותה?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="blP0" onclick="blPredict(0)">מתכופפת עוד יותר</button>
+        <button id="blP1" onclick="blPredict(1)">נשארת ישרה, רק מתקצרת קצת</button>
+        <button id="blP2" onclick="blPredict(2)">מתפתלת כמו בורג</button>
+      </div>
+    </div>
+    <canvas role="img" id="blCv" width="640" height="560" aria-label="רצועה ארוכה שמחוברת בצד אחד לקיר. היא בנויה משתי שכבות: כחולה למעלה עם סיבים מבולגנים, וצהובה למטה עם סיבים ישרים לאורך. כשהאוויר לח הרצועה ישרה. כשמייבשים, השכבה הכחולה מתקצרת והצהובה לא, ולכן הרצועה מתעקמת למעלה. אם שתי השכבות זהות, הרצועה רק מתקצרת ונשארת ישרה"></canvas>
+    <div class="controls">
+      <label>לחות האוויר: מיבש לרטוב
+        <input type="range" id="blH" min="0" max="100" step="5" value="100" oninput="blSet()" aria-label="לחות האוויר" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="סוג הרצועה">
+        <button id="blM0" onclick="blMode(0)" class="on">שתי שכבות שונות</button>
+        <button id="blM1" onclick="blMode(1)">שתי שכבות זהות</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="readout">לחות: <b id="blOutH">?</b></div>
+      <div class="readout">הרצועה: <b id="blOutS">?</b></div>
+    </div>
+    <p class="cap" id="blMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="blReveal" hidden><span class="hand">!</span><p><b>שתי שכבות שמשתנות אחרת — ואין לרצועה ברירה אלא להתכופף.</b> כשמייבשים, השכבה הכחולה רוצה להתקצר, והצהובה לא. הן מודבקות זו לזו, אז הרצועה מתעקמת לכיוון השכבה שהתקצרה. שתי שכבות זהות מתקצרות יחד ונשארות ישרות. זה כל הסוד של הזיף: אין בו שריר, יש בו שתי שכבות עם סיבים שמסודרים אחרת. "זה דומה מאוד למנגנון שבו נפתחים אצטרובלים", אמרה אלבאום.</p></div>
+
+  <div id="blAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>תדמיינו שני ילדים שהולכים צמודים, יד ביד, סביב מגרש. מי שהולך בצד הפנימי עושה צעדים קטנים, ומי שבצד החיצוני — צעדים גדולים. ככה הם מסתובבים יחד בעיגול, גם בלי לרצות. בזיף, השכבה שמתקצרת היא ה"צעדים הקטנים", ולכן הזיף מתעקם לצד שלה.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>למה הכיוון של הסיבים כל כך חשוב? כשתאית סופגת מים, הסיבים עצמם כמעט לא מתארכים — המים נכנסים <b>ביניהם</b> ומרחיקים אותם זה מזה, לרוחב. בשכבה שבה כל הסיבים שוכבים לאורך, הרחקה כזאת רק מעבה את השכבה, והאורך כמעט לא משתנה. בשכבה שבה הסיבים מבולגנים, חלק מהרווחים שנפתחים הם לאורך — והשכבה מתארכת. אותו חומר בדיוק, רק מסודר אחרת, מתנהג אחרת. בזכות הסידור הזה הזיף יודע לאיזה צד להתכופף. מהנדסים קוראים לזה <b>דו־שכבה</b>, וככה עובדים גם מדי חום מתכתיים בתנורים ישנים.</p>
+  </div>
+
+  <div class="q qc" id="lineQ"></div>
+  </div>
+  <p class="small" id="hint4" style="text-align:center">כדי להמשיך, נחשו, ייבשו את הרצועה עד הסוף ונסו גם שכבות זהות.</p>
+  <div class="next"><button class="btn" id="next4" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 5 · THE DEEP DIVE + challenge -->
+<section class="step" data-step="5">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">5</span></div>
+  <h2>מזרע של צמח — לזרע של מהנדסים</h2>
+  <p>חיטת הבר היא לא היחידה. גם <b>מקור החסידה</b> — הפרח הסגול הקטן שפורח בחורף בכל שדה ובכל גינה בארץ — שותל את עצמו. לזרע שלו יש זיף אחד, ארוך, שמתפתל כמו קפיץ כשהוא מתייבש ומשתחרר כשהוא נרטב. כשהוא משתחרר, הוא מסתובב וקודח את הזרע לתוך האדמה, כמו מקדחה.</p>
+  <p>בשנת <span class="num">2023</span>, צוות מאוניברסיטת קרנגי מלון בארצות הברית, בהובלת <b>לינינג יאו</b>, העתיק את הרעיון. הם בנו "נשא זרעים" מפורניר — שכבה דקה מאוד של עץ אלון — עם <b>שלושה זנבות</b> במקום אחד. הרעיון: מטוס או רחפן מפזרים אלפי נשאים כאלה מעל שטח שנשרף או שקשה להגיע אליו, והגשם עושה את השאר.</p>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>למה שלושה זנבות? הזרע של מקור החסידה, עם הזנב היחיד שלו, נופל לפעמים על הצד ונשאר תקוע. שלושה זנבות עוזרים לנשא להתרומם ולעמוד עם החוד למטה, כמו חצובה של מצלמה. ובניסויים בשטח זה עבד: על אדמה שטוחה, כ־<span class="num">80</span> מכל <span class="num">100</span> נשאים הצליחו להיכנס לאדמה. ואתם יודעים כמה זרעים של מקור החסידה הצליחו באותו מבחן, על אותה אדמה שטוחה? אף אחד!</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>החוקרים בחרו בפורניר כי עץ הוא בדיוק כמו הזיף: סיבי תאית שמסודרים בכיוון מסוים. הם שטפו את העץ בכימיקלים ועיצבו אותו כך שכל זנב יתפתל כשהוא יבש וייפתח כשהוא נרטב — דו־שכבה מתוכננת. התוצאות פורסמו בכתב העת המדעי Nature: על אדמה שטוחה כ־<span class="num">80%</span> מהנשאים נקברו, לעומת <span class="num">0%</span> מהזרעים הטבעיים של מקור החסידה, שלא מצליחים להזדקף על משטח שטוח. הנשא יכול לשאת זרע של עץ אורן באורך <span class="num">11</span> מילימטרים, ששוקל כ־<span class="num">72</span> מיליגרם.</p>
+    <p>שימו לב להבדל בין שתי השיטות של הטבע: הזיפים של החיטה <b>מתכופפים</b> הלוך וחזור, והשערות עושות מזה צעדים; הזיף של מקור החסידה <b>מתפתל</b>, והסיבוב קודח. שני מנגנונים שונים, אותו מנוע: יום יבש ולילה לח.</p>
+
+    <div class="panel challenge">
+      <h3>אתגר <span data-level="standard">(לא חובה — למי שרוצה עוד)</span><span data-push="ontrack">— <span data-kidname></span>, מומלץ בשבילך</span><span data-level="advanced">— <span data-kidname></span>, זה בשבילך</span></h3>
+      <p><b><span class="num">1</span>. שאלה כמותית:</b> נניח שרחפן מפזר <span class="num">136</span> נשאים על אדמה שטוחה, וכ־<span class="num">80%</span> מהם נקברים. בכל נשא יש זרע אחד של <span class="num">72</span> מיליגרם. (א) כמה נשאים נקברו? עגלו למספר שלם. (ב) כמה <b>גרם</b> של זרעים נכנסו לאדמה בסך הכול? (בגרם יש <span class="num">1,000</span> מיליגרם; עגלו לעשירית.)</p>
+      <div class="controls">
+        <label>(א) נשאים שנקברו <input type="number" id="chalA" inputmode="decimal" step="any" placeholder="?"></label>
+        <label>(ב) גרם של זרעים <input type="number" id="chalB" inputmode="decimal" step="any" placeholder="?"></label>
+        <button class="btn small" onclick="checkChallenge()">בדקו</button>
+      </div>
+      <div class="fb" id="chalFb"></div>
+      <p style="margin-top:14px"><b><span class="num">2</span>. שאלה למחשבה:</b> מה היה קורה לזרע של חיטת הבר אם השערות הזעירות היו מצביעות לכיוון ההפוך — אל החוד של הזרע, במקום הרחק ממנו?</p>
+      <details><summary>רמז</summary><p>השערות נותנות לזרע לזוז רק לכיוון אחד: הכיוון שבו הן מחליקות. לאיזה כיוון הן היו מחליקות אם היו הפוכות?</p></details>
+      <details><summary>התשובה</summary><p>הרצ׳ט היה עובד הפוך. הזיפים היו ממשיכים להיפתח ולהיסגר בדיוק כמו קודם, אבל עכשיו השערות היו נותנות לזרע לזוז רק <b>אחורה</b> — החוצה מהאדמה. בכל יום ולילה הוא היה מטפס קצת למעלה, ובסוף היה נשאר חשוף על הקרקע, טרף לציפורים ולשמש. כלומר, המנוע (הזיפים) לא קובע את הכיוון — הכיוון של השערות קובע. זו הסיבה שבכל הזרעים מהסוג הזה השערות מצביעות הרחק מהחוד.</p></details>
+    </div>
+  </div>
+
+  <div class="q qc" id="deepQ"></div>
+  <p class="small" id="hint5" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next5" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 6 · TRY AT HOME (shared) -->
+<section class="step" data-step="6">
+  <div class="ch"><span class="stick"></span>לנסות בבית</div>
+  <h2>לנסות בבית</h2>
+  <p>עכשיו תורכם לבנות זיף שזז לבד. צריך: רצועת נייר רגיל (בערך <span class="num">2</span> ס״מ על <span class="num">15</span> ס״מ), סלוטייפ, מגבת נייר, צלחת ומעט מים. ובונוס: אצטרובל אחד מהחצר או מהפארק.</p>
+
+  <div class="panel">
+    <h3>חלק א׳ — זיף מנייר (<span class="num">10</span> דקות)</h3>
+    <p>מדביקים סלוטייפ על צד אחד של רצועת נייר, וקיבלנו דו־שכבה: נייר שמתנפח במים, ופלסטיק שלא.</p>
+    <details><summary>איך עושים — שלב אחרי שלב</summary>
+    <ol>
+      <li>מדביקים פס סלוטייפ לכל האורך של רצועת הנייר, רק בצד אחד. מחליקים טוב, בלי בועות.</li>
+      <li>מרטיבים מגבת נייר (רטובה, לא טובלת) ושמים אותה על הצלחת.</li>
+      <li>מניחים את הרצועה על המגבת, עם הסלוטייפ למעלה. מסתכלים מקרוב במשך דקה־שתיים.</li>
+      <li>מרימים את הרצועה ומניחים אותה במקום חם ויבש, או נושבים עליה אוויר חם מפן (עם מבוגר). מה קורה עכשיו?</li>
+      <li>נסו שוב עם רצועת נייר <b>בלי</b> סלוטייפ, כמו "שתי שכבות זהות" בהדמיה.</li>
+    </ol>
+    </details>
+    <details><summary>מה אמור לצאת?</summary><p>על המגבת הרטובה הנייר סופג מים ומתארך, והסלוטייפ לא — לכן הרצועה מתעקמת ומתגלגלת לכיוון הסלוטייפ, לפעמים עד שהיא נראית כמו צינור. כשהיא מתייבשת, היא חוזרת ונעשית כמעט ישרה. רצועה בלי סלוטייפ אולי תתגלגל קצת בהתחלה, כי הצד התחתון נרטב לפני העליון — אבל אחרי שהיא כולה רטובה היא חוזרת להיות ישרה. בדיוק כמו הזיף: הכיפוף מגיע מההבדל בין השכבות.</p></details>
+  </div>
+
+  <details class="bonus">
+    <summary>חלק ב׳ — אצטרובל שסוגר את עצמו (לילה אחד)</summary>
+    <ol>
+      <li>מוצאים אצטרובל פתוח ויבש, ומודדים בסרגל כמה הוא רחב.</li>
+      <li>שמים אותו בקערה עם מים, ומשאירים לכמה שעות או ללילה.</li>
+      <li>בבוקר מודדים שוב. אחר כך מניחים אותו ליד חלון שמשי ליום־יומיים, ומודדים פעם שלישית.</li>
+    </ol>
+    <p class="small">במים הקשקשים של האצטרובל נסגרים, וכשהוא מתייבש הם נפתחים שוב — כי כל קשקש בנוי משתי שכבות שמתנהגות אחרת. לעצי האורן זה עוזר: הזרעים עפים ברוח ביום יבש, לא ביום גשום. אגב, אם תמצאו באביב שיבולת של שיבולת שועל בר או זרע של מקור החסידה — שימו אותם על מגבת רטובה וצפו בזיף מתפתל לאט. (לא מכניסים שיבולות לאוזן או לאף!)</p>
+  </details>
+
+  <div class="next"><button class="btn" onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 7 · THE BIG PICTURE: FROM WILD WHEAT TO BREAD (interactive 4) -->
+<section class="step" data-step="7">
+  <div class="ch"><span class="stick"></span>התמונה הגדולה</div>
+  <h2>איך הזרע הפראי הפך ללחם</h2>
+  <p>על שפת הכנרת, באתר שנקרא <b>אוהלו</b>, ארכאולוגים מצאו מחנה של ציידים־לקטים מלפני כ־<span class="num">20,000</span> שנה, ובו גרגרים של חיטת בר ושעורת בר שהם אספו ואכלו. לפני כ־<span class="num">10,000</span> שנה, באזור שנקרא "הסהר הפורה" — מישראל ועד עיראק — בני האדם התחילו <b>לשתול</b> את הגרגרים בעצמם. וכשהתחילו לשתול, משהו מוזר קרה לחיטה.</p>
+
+  <!-- ===== INTERACTIVE 4 — שדה החקלאים הראשונים ===== -->
+  <div class="panel instrument">
+    <h3>שדה של חקלאים ראשונים</h3>
+    <p class="cap">בשדה יש שני סוגים של שיבולים. רובן <b>מתפרקות</b> כשהן מבשילות, כמו בטבע, ויש מעט מאוד שיבולים "תקועות" שלא מתפרקות (שינוי קטן שקורה לפעמים במקרה). בכל שנה החקלאים קוצרים את מה שנשאר על השיבולים, ושותלים ממנו בשנה הבאה. הריצו את השנים. נחשו קודם: אחרי הרבה שנים של קציר, רוב השיבולים בשדה יהיו...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="hvP0" onclick="hvPredict(0)">מתפרקות, כמו בהתחלה</button>
+        <button id="hvP1" onclick="hvPredict(1)">שלא מתפרקות</button>
+        <button id="hvP2" onclick="hvPredict(2)">חצי־חצי</button>
+      </div>
+    </div>
+    <canvas role="img" id="hvCv" width="640" height="600" aria-label="שדה עם ארבעים שיבולים בארבע שורות. שיבולים מתפרקות מצוירות עם גרגרים שנופלים לאדמה, ושיבולים שלא מתפרקות מצוירות מלאות ובצבע זהב. כשמריצים את השנים, יש בשדה יותר ויותר שיבולים מלאות, עד שכמעט כל השדה זהוב"></canvas>
+    <div class="controls">
+      <label>שנים של קציר ושתילה
+        <input type="range" id="hvY" min="0" max="20" step="1" value="0" oninput="hvSet()" aria-label="שנים של קציר" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">שנה: <b id="hvOutY">?</b></div>
+      <div class="readout">שיבולים שלא מתפרקות: <b id="hvOutP">?</b></div>
+    </div>
+    <p class="cap" id="hvMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="hvReveal" hidden><span class="hand">!</span><p><b>החקלאים שינו את החיטה בלי להתכוון.</b> השיבולים המתפרקות פיזרו את רוב הגרגרים שלהן על האדמה לפני הקציר, ולכן רק מעט מהזרעים שלהן הגיעו לסל. השיבולים התקועות שמרו את כל הגרגרים — ונשתלו יותר ויותר. ככה נולדה החיטה של החקלאים: זרע שכבר לא יודע לשתול את עצמו, ומחכה לאדם שיעשה את זה בשבילו. (בהדמיה זה קורה תוך שנים ספורות. במציאות זה לקח הרבה יותר, ומדענים עדיין מתווכחים אם מאות שנים או אלפי שנים.)</p></div>
+
+  <div id="hvAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p><b>מה למדנו היום:</b> אהרן אהרנסון מזכרון יעקב מצא בגליל את חיטת הבר — "אם החיטה". הזרע שלה נכנס לאדמה לבד: ביום היבש שני הזיפים נפתחים, בלילה הלח הם נסגרים, והשערות הזעירות נותנות לו לזוז רק פנימה. בלי שריר — רק שתי שכבות ומים. שאלה לחקור: אילו עוד דברים בבית זזים או משנים צורה כשיש לחות?</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>שלושה רעיונות בזרע אחד.</b> פיזיקה והנדסה: דו־שכבה הופכת שינוי לחות לכיפוף, ורצ׳ט הופך תנועה הלוך־וחזור לתנועה בכיוון אחד. ביולוגיה: הטבע "תכנן" את המנגנון בלי מוח ובלי אנרגיה, והחקלאים, בלי לדעת, בחרו בדיוק בזרעים שאיבדו אותו. והיסטוריה: אהרנסון חלם שחיטת הבר תעזור לגדל חיטה חזקה יותר לארץ יבשה, ובשנת <span class="num">1909</span> הקים בעתלית, ליד זכרון יעקב, תחנת ניסיונות חקלאית. שאלה לחקור: איזה עוד מנגנון של "רק לכיוון אחד" יש בגוף שלכם? (רמז: הלב.)</p>
+  </div>
+  </div>
+
+  <p class="small" id="hint7" style="text-align:center">כדי להמשיך, נחשו, והריצו לפחות <span class="num">15</span> שנים.</p>
+  <div class="next"><button class="btn" id="next7" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 8 · CONNECTIONS + BONUS -->
+<section class="step" data-step="8">
+  <div class="ch"><span class="stick"></span>החיבורים</div>
+  <h2>איפה עוד מסתתר הזיף של היום?</h2>
+  <div class="grid2">
+    <div class="tile"><div class="dom">היסטוריה · ישראל</div><h3>בית אהרנסון בזכרון יעקב</h3><p>הבית של משפחת אהרנסון במושבה הוא היום מוזיאון. אפשר לראות בו את הספרייה ואת אוסף הצמחים המיובשים של אהרנסון — אוסף כמו זה שבו שכבו בווינה הגרגרים הראשונים של חיטת הבר, חמישים שנה לפני שהוא מצא אותה בשדה.</p></div>
+    <div class="tile"><div class="dom">ביולוגיה · מתמטיקה</div><h3>הספר של אם החיטה</h3><p>בשנת <span class="num">2017</span> צוות בהובלת אסף דיסטלפלד מאוניברסיטת תל אביב, עם עשרות מדענים מכל העולם, פענח את כל הגנים של חיטת הבר. הספר הגנטי שלה ארוך בערך פי שלושה מזה של בן אדם, והוא עוזר לחפש גנים לחיטה שעומדת בבצורת.</p></div>
+    <div class="tile"><div class="dom">פיזיקה · הבית</div><h3>מד לחות משערה</h3><p>גם השיער שלכם משנה אורך: ביום לח הוא מתארך מעט, וביום יבש מתקצר. לפני מאות שנים בנו מדענים מדי לחות משערה אמיתית, מתוחה על מחוג.</p></div>
+    <div class="tile"><div class="dom">הנדסה · רפואה</div><h3>חומרים שזזים לבד</h3><p>מהנדסים בונים היום "חומרים חכמים" בשיטה של הזיף: שתי שכבות שמגיבות אחרת לחום, למים או לאור. מהם מתכננים תריסים שנפתחים לבד ביום חם, בדים שנושמים כשמזיעים, ותבניות שמתקפלות לבד.</p></div>
+  </div>
+
+  <details class="bonus" id="giantBox">
+    <summary>בונוס (<span class="num">2</span> דקות): למה החיטה צריכה להיכנס לאדמה עכשיו, ולא לחכות?</summary>
+    <p>הזרע של חיטת הבר נופל בסוף האביב, ונובט רק אחרי הגשמים הראשונים — בדיוק בתקופה הזאת של השנה. למה לא פשוט לשכב על האדמה כל הקיץ ולחכות? לפני שאתם פותחים — נחשו!</p>
+    <details><summary>התשובה</summary>
+      <p><b>כי על פני האדמה הקיץ הוא סכנה.</b> בצהריים פני הקרקע בגליל יכולים להגיע לחום גבוה מאוד, ציפורים ונמלים מחפשות גרגרים, ושריפות קיץ עוברות בשדות. מתחת לכמה סנטימטרים של אדמה הזרע מוגן מכל אלה. וכשהגשם הראשון מגיע, הוא כבר נמצא במקום הנכון: בתוך אדמה רטובה, עם השורש מכוון למטה. ככה, עם הגשמים של החורף הזה, נובטים עכשיו על הגבעות זרעים שקברו את עצמם בקיץ.</p>
+    </details>
+  </details>
+
+  <div class="next"><button class="btn" onclick="next()">למבחן! ←</button></div>
+</section>
+
+<!-- 9 · TEST -->
+<section class="step" data-step="9">
+  <div class="ch"><span class="stick"></span>המבחן</div>
+  <h2>בואו נראה מה נשאר בראש</h2>
+  <p>ארבע שאלות, סידור אחד, חישוב אחד — ובסוף אתם המורים. על כל שאלה תקבלו מיד הסבר.</p>
+
+  <div id="mcqs"></div>
+
+  <div class="q">
+    <div class="qt">סדרו את הדרך של זרע חיטת הבר, מהשיבולת ועד שהוא נובט. לחצו על הכרטיסים לפי הסדר (לחיצה נוספת מבטלת):</div>
+    <div class="order" id="order"></div>
+    <div class="controls" style="margin-top:12px">
+      <button class="btn small" id="orderCheck" onclick="checkOrder()" disabled>בדקו את הסדר</button>
+      <button class="btn small ghost" onclick="resetOrder()">מהתחלה</button>
+    </div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+
+  <div class="q" data-track="younger">
+    <div class="qt">חישוב: נניח שבכל יום ולילה הזרע נכנס לאדמה <span class="num">2</span> מילימטרים. כמה מילימטרים הוא ייכנס אחרי <span class="num">10</span> ימים ולילות?</div>
+    <div class="controls"><label>מילימטרים <input type="number" id="numYounger" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('younger')">בדקו</button></div>
+    <div class="fb" id="numFbYounger"></div>
+  </div>
+  <div class="q" data-track="older" data-level="advanced">
+    <div class="qt">חישוב: זרע צריך להגיע לעומק של <span class="num">2.4</span> סנטימטרים. בכל לילה עם טל הוא מתקדם <span class="num">2</span> מילימטרים. אבל בלילה בלי טל הזיפים לא מתיישרים, ולכן הוא לא זז. נניח שמזג האוויר חוזר על עצמו כל <span class="num">5</span> ימים: שני לילות יבשים, ואחריהם שלושה לילות עם טל — וחוזר חלילה. (א) כמה לילות עם טל הוא צריך? (ב) כמה ימים ולילות יעברו בסך הכול עד שיגיע לעומק?</div>
+    <div class="controls"><label>(א) לילות עם טל <input type="number" id="numAdvR" inputmode="decimal" step="any" placeholder="?"></label><label>(ב) ימים ולילות בסך הכול <input type="number" id="numAdv" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('adv')">בדקו</button></div>
+    <div class="fb" id="numFbAdv"></div>
+  </div>
+  <div class="q" data-track="older" data-level="standard">
+    <div class="qt">חישוב: זרע צריך להגיע לעומק של <span class="num">2.4</span> סנטימטרים. נניח שבכל יום ולילה הוא מתקדם <span class="num">1.5</span> מילימטרים. כמה ימים ולילות זה ייקח? (זכרו: בסנטימטר יש <span class="num">10</span> מילימטרים.)</div>
+    <div class="controls"><label>ימים ולילות <input type="number" id="numOlder" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('older')">בדקו</button></div>
+    <div class="fb" id="numFbOlder"></div>
+  </div>
+
+  <div class="q">
+    <div class="qt">עכשיו אתם המורים. הסבירו לחבר או לחברה, ב־<span class="math">3–4</span> משפטים: <b>איך זרע של חיטת בר מכניס את עצמו לאדמה בלי שרירים — ולמה הוא זז רק פנימה?</b> אפשר להקליד — או ללחוץ על המיקרופון ולדבר.</div>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <textarea id="explain" placeholder="לזרע יש שני זיפים..."></textarea>
+      <button class="mic" id="micBtn" onclick="toggleDictation()" title="הקלטה בעברית" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <p class="small" id="micMsg" style="margin:8px 0 0"></p>
+    <div class="controls"><button class="btn small" id="explainBtn" onclick="gradeExplain()">בדקו את ההסבר שלי</button></div>
+    <div class="fb" id="explainFb"></div>
+  </div>
+
+  <p class="small" data-track="older">תזכורת: האתגר שבפרק <span class="num">5</span> שווה שתי נקודות ותג. אפשר לחזור אליו גם אחרי המבחן.</p>
+  <div class="next"><button class="btn" id="finishBtn" onclick="finish()">סיימתי — לתוצאות ←</button></div>
+</section>
+
+<!-- 10 · RESULTS -->
+<section class="step" data-step="10">
+  <div class="ch"><span class="stick"></span>הסיכום</div>
+  <h2 id="resTitle">כל הכבוד!</h2>
+  <div class="panel">
+    <div class="score">
+      <div class="ring" id="ring" style="--p:0"><b class="num" id="ringTxt"><span class="num">0</span></b></div>
+      <div style="flex:1;min-width:220px">
+        <p id="resLine" style="font-size:1.15rem"></p>
+        <p class="small" id="resDetail"></p>
+        <div class="small">מד הוואו</div>
+        <div class="meter"><i id="wowMeter"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vault" id="vault">
+    <div class="lock" id="vaultLock" aria-hidden="true">🔒</div>
+    <h3 id="vaultTitle">הסיסמה הסודית של היום</h3>
+    <div id="vaultBody"></div>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>הנקודות שלי</h3>
+      <p style="margin:0"><b class="num" id="xpToday">+<span class="num">0</span></b> XP היום</p>
+      <p class="small" id="xpDetail" style="margin:4px 0 0"></p>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <p class="small" id="xpLevel" style="margin:6px 0 0"></p>
+    </div>
+    <div class="panel">
+      <h3>הרצף שלי</h3>
+      <p style="margin:0" id="streakLine"></p>
+      <div class="streakrow" id="streakRow"></div>
+      <p class="small" id="streakNext" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 id="badgesTitle">תגים שזכית בהם היום</h3>
+    <div class="badges" id="badges"></div>
+    <p class="small" id="badgeNone" style="margin:8px 0 0"></p>
+    <div data-wow="progress"></div>
+  </div>
+
+  <div class="panel">
+    <h3>הניחוש מול המציאות</h3>
+    <p id="resGuess" style="margin:0"></p>
+  </div>
+  <div class="panel">
+    <h3><span class="num">3</span> דברים לספר בארוחת ערב</h3>
+    <p style="margin:0"><span class="num">1</span>. בשנת <span class="num">1906</span> אהרן אהרנסון מזכרון יעקב מצא בגליל את חיטת הבר — "אם החיטה", הצמח הפראי שממנו באה החיטה שבלחם שלנו.<br>
+    <span class="num">2</span>. הזרע שלה קובר את עצמו בלי שרירים: ביום היבש שני הזיפים שלו נפתחים, בלילה הלח הם נסגרים, ושערות זעירות נותנות לו לזוז רק פנימה, לתוך האדמה.<br>
+    <span class="num">3</span>. הזיף מתכופף כי הוא בנוי משתי שכבות שמתנהגות אחרת כשהן נרטבות — כמו אצטרובל. מהנדסים העתיקו את הרעיון ובנו מעץ "זרעים" ששותלים את עצמם.</p>
+  </div>
+  <div class="controls">
+    <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">שלחו את התוצאה לאבא במייל</a>
+    <button class="btn ghost" onclick="copyResults()">או העתיקו לוואטסאפ</button>
+    <button class="btn ghost small" onclick="restart()">להתחיל מחדש</button>
+    <a class="btn ghost small libLink" href="e/" hidden style="text-decoration:none">כל הגיליונות ›</a>
+  </div>
+
+  <details class="src"><summary>למבוגרים: מקורות ודיוק</summary>
+    <p>אהרן אהרנסון: Wikipedia, "Aaron Aaronsohn" — נולד ב־<span class="num">21</span> במאי <span class="num">1876</span> בבקאו, רומניה; הובא לארץ בגיל שש, והוריו היו ממייסדי זכרון יעקב; ב־<span class="num">1906</span> מצא את Triticum dicoccoides, שאותה כינה "אם החיטה"; תחנת ניסיונות בעתלית ב־<span class="num">1909</span>; נהרג בתאונת מטוס ב־<span class="num">1919</span>. המוזיאון לטבע ע״ש שטיינהרדט, אוניברסיטת תל אביב, "Wild Emmer Wheat" — מצא אותה "בראש פינה שבגליל העליון"; הוכיח קשר גנטי ישיר בין החיטה המתורבתת לחיטת הבר; איסוף חיטת בר באוהלו II ליד הכנרת לפני כ־<span class="num">19,000</span> שנה (במקורות אחרים כ־<span class="num">23,000</span> — לכן "כ־<span class="num">20,000</span>"); ביות לפני כ־<span class="num">10,000</span> שנה. The Riverdale Press (S. Jeselsohn, <span class="num">2017</span>) — תיאודור קוטשי אסף ב־<span class="num">1855</span> שעורת בר ליד החרמון, וביניהן כמה גרגרים של חיטת בר; פרידריך קרניקה זיהה אותם ושלח את אהרנסון לאתרי האיסוף; אהרנסון מצא אותה בשני מקומות ליד החרמון ובראש פינה. מקום הגילוי מתואר אחרת במקורות שונים (ראשייה שבמורדות החרמון לפי ויקיפדיה, ראש פינה לפי אוניברסיטת תל אביב) — לכן "ליד ראש פינה ובמורדות החרמון". Lack &amp; van Slageren, Willdenowia <span class="num">50</span> (<span class="num">2020</span>) — על הגילוי, הטיפוס והגילוי מחדש (לא נקרא במלואו).</p>
+    <p>הזיפים: Elbaum, Zaltzman, Burgert &amp; Fratzl, "The Role of Wheat Awns in the Seed Dispersal Unit", Science <span class="num">316</span> (<span class="num">2007</span>) <span class="math">884–886</span>; הודעת מכון מקס פלאנק לקולואידים ולממשקים, "Wild wheat shows its muscles" — שני זיפים לכל יחידה, נפתחים באוויר היבש של היום ומתיישרים בלחות של הלילה (ההשוואה לידיים של שחיין היא שלנו); השכבות שונות בכיוון סיבי התאית (במכסה — מקבילים לזיף, ברכס — אקראיים); שערות סיליקה דמויות קרס מאפשרות תנועה רק כלפי מטה; "בכל מחזור נכנס הזרע מעט עמוק יותר לבד"; ציטוט אלבאום: המנגנון "דומה לזה שבו נפתחים אצטרובלים". Wikipedia, "Awn (botany)" — שערות הרצ׳ט מונעות מהיחידה לצאת מהאדמה; ייתכן קבורה של עד כאינץ׳ (כ־<span class="num">2.5</span> ס״מ). בהדמיות: מילימטר אחד לכל יום ולילה ועד <span class="num">25</span> מ״מ, זוויות הזיפים ועקמומיות הרצועה הם ערכים להמחשה, לא מדידות. גם המספרים בשאלות החישוב (<span class="num">2</span> ו־<span class="num">1.5</span> מ״מ ללילה; שני לילות יבשים ושלושה עם טל בכל חמישה) הם "נניח" — המקורות לא נותנים מרחק לכל מחזור. ההסבר על כיוון הסיבים (המים נכנסים בין הסיבים ומרחיקים אותם לרוחב) הוא הפשטה של מנגנון ההתנפחות של תאית.</p>
+    <p>נשא הזרעים: אוניברסיטת קרנגי מלון (פברואר <span class="num">2023</span>), "biodegradable seed carrier" — לינינג יאו, מעבדת Morphing Matter, מחברת ראשית דנלי לואו; פורניר של אלון לבן; שלושה זנבות לעומת זנב אחד במקור החסידה (Erodium). Luo et al., "Autonomous self-burying seed carriers for aerial seeding", Nature (<span class="num">2023</span>). ZME Science ו־Nature Asia (הודעה לעיתונות, <span class="num">16.2.2023</span>) — הצלחה של כ־<span class="num">80%</span> על אדמה שטוחה לעומת <span class="num">0%</span> לזרע הטבעי של Erodium; זרעי אורן לבן־קליפה באורך <span class="num">11</span> מ״מ ובמשקל כ־<span class="num">72</span> מ״ג. ASME (<span class="num">2023</span>) — <span class="num">136</span> נשאים בחמישה ניסויי שטח בארה״ב ובסין. באתגר: <span class="math">136 × 0.8 = 108.8 ≈ 109</span>; <span class="math">108.8 × 72 = 7833.6</span> מ״ג ≈ <span class="num">7.8</span> גרם (מתקבל <span class="math">7.7–7.9</span>) — "<span class="num">136</span> נשאים על אדמה שטוחה" הוא תרחיש לדוגמה.</p>
+    <p>הגנום ועוד: אוניברסיטת תל אביב (<span class="num">10.7.2017</span>), "The origins of wheat" — אסף דיסטלפלד ועשרות מדענים פרסמו ב־Science את רצף הגנום הראשון של חיטת הבר; לפי מנכ״ל NRGene הוא גדול בערך פי שלושה מהגנום האנושי, ו־<span class="num">14</span> כרומוזומים. השיבולת השבירה של חיטת הבר לעומת השיבולת הקשיחה של חיטה מתורבתת היא תכונת הביות המוכרת; ההדמיה של השדה היא מודל פשוט (שיבולת מתפרקת מגיעה לסל ב־<span class="num">60%</span> מהגרגרים, תקועה ב־<span class="num">100%</span>, התחלה ב־<span class="num">2%</span>); משך הביות האמיתי שנוי במחלוקת בין החוקרים. מדי לחות משערה (מאה ה־<span class="num">18</span>) מוכרים היטב בתולדות המטאורולוגיה. "מקור החסידה" הוא השם העברי לסוג Erodium.</p>
+  </details>
+</section>
+</main>
+
+
+
+
+
+
+
+
+<button class="fab" id="fab" onclick="openChat()" aria-label="שאלו את ארטו"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span><span class="lbl">לא הבנתי? שאלו את ארטו</span></button>
+<section class="chat" id="chat" dir="rtl" lang="he" aria-label="שיחה עם ארטו">
+  <header>
+    <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span>
+    <div><b>ארטו</b><small>הספרן של אלכסנדריה · כאן בשבילכם</small><small class="left" id="artoLeft" hidden></small></div>
+    <button class="x" onclick="closeChat()" aria-label="סגירה">×</button>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="composer">
+    <button class="mic" id="chatMic" onclick="chatDictate()" title="לדבר במקום להקליד" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="chatIn" rows="1" placeholder="מה לא הבנתם? או — מה עוד מסקרן אתכם?"></textarea>
+    <button class="send" id="chatSend" onclick="sendChat()" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+  </div>
+</section>
+</div>
+<div class="gate" id="gate" dir="rtl" lang="he" aria-label="כניסה">
+  <div class="card">
+    <div class="disc" aria-hidden="true"></div>
+    <h2>שורשים וכנפיים</h2>
+    <p>הדף הזה הוא רק <span id="gateNames"></span>. מה סיסמת הכניסה? היא כתובה במייל של שורשים וכנפיים (זו לא הסיסמה הסודית של היום).</p>
+    <form onsubmit="return gateSubmit(event)">
+      <input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="סיסמת כניסה" aria-label="סיסמת כניסה">
+      <button class="btn" type="submit">כניסה</button>
+    </form>
+    <p class="err" id="gateErr"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- edition data (the nightly bot fills these from the parents' ledger) ---------- */
+const EDITION = { n:76, code:'WOW-076', date:'2026-11-29', title:'אם החיטה — והסוד של שני הזיפים', parent:'parent@example.com' };
+/* kids: id → name, gender (f), age, grade, which CONTENT TRACK they use ('younger' and 'older' — several kids can share a track), an optional cc for their parent on the completion mail, and an optional level:'advanced' (elements with data-level="advanced" replace their data-level="standard" twins; the assistant and the grader push harder). Track ids are fixed; kids are not. */
+const KIDS = {
+  younger: { name:'יובל', f:false, age:'8–9',   grade:'ג–ד', track:'younger' },
+  older:   { name:'נועה', f:true,  age:'10–11', grade:'ה–ו', track:'older' },
+  // more kids can share a track — e.g. a cousin on the older track whose parent gets a cc of the completion mail,
+  // and an especially strong kid on the ADVANCED level (harder twin of the numeric task, the challenge addressed to them, a pushier assistant/grader):
+  // dani: { name:'דני', f:false, age:'11', grade:'ו', track:'older', cc:'their.parent@example.com', level:'advanced' },
+};
+const STATS = { younger:{ streak:0, best:0, xp:0, badges:[] }, older:{ streak:0, best:0, xp:0, badges:[] } };
+const PW_ENC = '15TXnteT15DXkSDXn9eZ15nXl9ep'; // base64 of the reversed password
+const LEVELS = [ [0,'סקרן','סקרנית'], [150,'חוקר צעיר','חוקרת צעירה'], [400,'מגלה','מגלה'], [800,'מדען','מדענית'], [1500,'פרופסור','פרופסורית'], [2500,'גאון','גאונית'], [4000,'אגדה','אגדה'] ];
+/* public-site access: PROXY.url = the assistant proxy (Vercel Functions; config.proxy_url, ends with /api); PROXY.pwHash = SHA-256 hex of the kids' entrance password (config.gate_pw_hash).
+   Both empty → no gate, ארטו only inside Claude. The gate never shows inside the Claude viewer. */
+/* THE APP (runtime mode): the server prepends `window.RUNTIME = { api, kidToken, edition, profile?, library }` before this fragment.
+   With a kid token the profile is loaded (server-injected or fetched), the kid is picked automatically, there is no picker and no gate,
+   completions are POSTed to the app, and the assistant is the app's own /api/arto (system prompt server-side). Without a token → demo profile. */
+const RT = (typeof window!=='undefined' && window.RUNTIME && typeof window.RUNTIME==='object') ? window.RUNTIME : null;
+const PROXY = RT ? { url: String(RT.api||'/api').replace(/\/+$/,'')+'/arto', pwHash:'', app:true } : { url:'', pwHash:'' };
+/* app level → engine mapping: support→younger track; advanced→data-level=advanced; on_track|advanced→push */
+const GRADES_HE = ['ב','ג','ד','ה','ו','ז','ח'];
+const APP_LEVELS = { support:{level:'standard',push:'none'}, standard:{level:'standard',push:'ontrack'}, advanced:{level:'advanced',push:'advanced'} };   // 'on_track' (legacy) = standard
+const LEVEL_HE = { support:'צריך/ה עזרה', standard:'רגיל', advanced:'מתקדם/ת' };
+function normLevel(l){ return l==='on_track' ? 'standard' : (APP_LEVELS[l] ? l : 'standard'); }
+/* the content track follows the grade (ב–ד → younger, ה–ח → older); 'support' always takes the younger track, 'advanced' always the older one */
+function trackFor(grade, level){ let t = level==='support' ? 'younger' : level==='advanced' ? 'older' : ((()=>{ const gi=GRADES_HE.indexOf(String(grade||'').trim()); return (gi>=0 && gi<=2) ? 'younger' : 'older'; })());
+  /* an edition may ship a single track (or legacy track ids): fall back to what exists in the markup */
+  const avail=[...new Set([...document.querySelectorAll('[data-track]')].map(e=>e.dataset.track))]; if(avail.length && !avail.includes(t)) t = avail.includes('older') ? 'older' : avail[0]; return t; }
+function kidFromProfile(p){ const lv=normLevel(p.level), m=APP_LEVELS[lv]; return { name:p.name, f:!!p.feminine, age:String(p.age||''), grade:String(p.grade||''), track:trackFor(p.grade, lv), level:m.level, push:m.push, appLevel:lv }; }
+function setKids(obj){ Object.keys(KIDS).forEach(k=>delete KIDS[k]); Object.assign(KIDS, obj); }
+if(RT && !RT.kidToken){ /* demo: a guest of either gender, level chosen under the picker */
+  setKids({ guest_m: kidFromProfile({name:'אורח', feminine:false, age:'10', grade:'ה', level:'standard'}), guest_f: kidFromProfile({name:'אורחת', feminine:true, age:'10', grade:'ה', level:'standard'}) });
+  STATS.guest_m = { streak:0, best:0, xp:0, badges:[] }; STATS.guest_f = { streak:0, best:0, xp:0, badges:[] };
+}
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use==='function');   // opened inside Claude (review copy) vs. the public site
+
+/* ---------- state ---------- */
+const S = { kid:null, track:null, started:false, challenge:false, step:0, guess:0, qc:{}, mcq:{}, order:[], orderScore:null, num:null, explain:0, explainText:'', explainGraded:false };
+/* ---------- the app: gamification hooks (keep byte-for-byte; the app serves window.WOW, elsewhere these are no-ops) ---------- */
+const ENGINE_VERSION = '2';
+/* WOW_META — what this edition grows (roots, weights), the collectible card, and a skill tag + difficulty (1–5) per test item. Rewrite it for every new topic; keep the structural item ids. */
+const WOW_META = {
+  v: 1,
+  roots: [ { id:'biology', w:3 }, { id:'engineering', w:2 }, { id:'physics', w:2 }, { id:'history', w:2 }, { id:'math', w:1 } ],
+  hero: { name:'אם החיטה — הזרע שקובר את עצמו', fact:'לזרע של חיטת הבר יש שני זיפים שנפתחים ביום היבש ונסגרים בלילה הלח, ושערות זעירות נותנות לו לזוז רק לתוך האדמה. אהרן אהרנסון מזכרון יעקב מצא אותה בגליל ב־1906.' },
+  items: {
+    'predict':        { skill:'estimation',               d:2 },
+    'qc:scale':       { skill:'prior-knowledge',          d:1 },
+    'qc:goalQ':       { skill:'wild-wheat-history',       d:1 },
+    'qc:beatQ':       { skill:'hygroscopic-motion',       d:1 },
+    'qc:frameQ':      { skill:'ratchet',                  d:2 },
+    'qc:lineQ':       { skill:'bilayer-bending',          d:2 },
+    'qc:deepQ':       { skill:'biomimicry',               d:2 },
+    'mcq:shared:0':   { skill:'humidity-cycle',           d:1 },
+    'mcq:shared:1':   { skill:'ratchet',                  d:2 },
+    'mcq:shared:2':   { skill:'domestication',            d:2 },
+    'mcq:younger:0':  { skill:'energy-source',            d:1 },
+    'mcq:older:0':    { skill:'bilayer-bending',          d:3 },
+    'order':          { skill:'seed-burial-sequence',     d:2 },
+    'num:younger':    { skill:'rate-times-count',         d:2 },
+    'num:older':      { skill:'unit-conversion-division', d:2 },
+    'num:adv':        { skill:'two-step-rate-ratio',      d:4 },
+    'challenge':      { skill:'percent-and-mass-units',   d:4 },
+    'explain':        { skill:'mechanism-explanation',    d:4 }
+  }
+};
+const WOW = (typeof window!=='undefined' && window.WOW && window.WOW.emit) ? window.WOW : { emit(){}, mount(){} };
+S.tries = {};
+function wowTry(id){ S.tries[id]=(S.tries[id]||0)+1; return S.tries[id]; }
+const KEY='wow-'+EDITION.code+(RT&&RT.kidToken?'-'+String(RT.kidToken).slice(0,8):'');
+const fmt = n => Math.round(n).toLocaleString('he-IL');
+const FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 3 2 3c2 0 1-4 2-10z"/></svg>';
+const KID = () => KIDS[S.kid] || KIDS.younger;
+const F = () => !!KID().f;                          // feminine?
+const G = (m,f) => F()? f : m;                     // gendered string
+const NAME = () => KID().name;
+/* names in the static markup come from KIDS */
+function buildPicker(){ document.querySelector('.tracks').innerHTML = Object.entries(KIDS).map(([id,k])=>'<button class="track" data-pick="'+id+'" data-trk="'+k.track+'" onclick="pickKid(\''+id+'\')"><span class="av">'+esc(k.name)+'</span><span><b>'+esc(k.name)+'</b><small>'+(RT?(k.f?'בת':'בן'):(k.track==='younger'?'המסלול הצעיר':'המסלול הבוגר'))+'</small></span></button>').join(''); }
+buildPicker();
+function fillKidStrings(){ const k=KID(); document.querySelectorAll('[data-kidpill]').forEach(el=>{ el.textContent='המסלול של '+k.name; }); document.querySelectorAll('[data-kidname]').forEach(el=>{ el.textContent=k.name; }); document.querySelectorAll('[data-g]').forEach(el=>{ const [m,f]=el.dataset.g.split('|'); el.textContent = k.f ? f : m; }); }
+document.getElementById('gateNames').textContent = (()=>{ const n=Object.values(KIDS).map(k=>'ל'+k.name); return n.length>1 ? n.slice(0,-1).join(', ')+' ו'+n[n.length-1] : (n[0]||''); })();
+/* the library of past editions lives at <site>/e/ — from an archived copy (…/e/NNN/) that is ../, from the root it is e/ */
+const LIB_URL = RT ? String(RT.library||'/library') : (/\/e\/\d{3}\/?(index\.html)?$/.test(location.pathname) ? '../' : 'e/');
+document.querySelectorAll('.libLink').forEach(a=>{ a.href=LIB_URL; a.hidden=IN_CLAUDE; });
+const TODAY = new Date().toLocaleDateString('en-CA');                                     // YYYY-MM-DD, device local time
+const LATE = TODAY > ((RT&&RT.edition&&RT.edition.date)||EDITION.date);                   // an old edition completed on a later day: XP yes, streak no (the app's date wins)
+function decodePw(){ try{ return decodeURIComponent(escape(atob(PW_ENC))).split('').reverse().join(''); }catch(e){ return '—'; } }
+function levelFor(xp, f){ let L=LEVELS[0], i=0; LEVELS.forEach((l,k)=>{ if(xp>=l[0]){ L=l; i=k; } }); return { i, name: f?L[2]:L[1], next: LEVELS[i+1]?LEVELS[i+1][0]:null }; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+/* ---------- progress / navigation ---------- */
+const prog = document.getElementById('progress');
+for(let i=0;i<10;i++){ prog.appendChild(document.createElement('span')); }
+function paintProgress(){ [...prog.children].forEach((s,i)=>{ const k=i+1; s.className = k<S.step?'done':(k===S.step?'cur':''); }); }
+function next(){ goTo(S.step+1); }
+function goTo(n){
+  const sec = document.querySelector(`.step[data-step="${n}"]`);
+  if(!sec) return;
+  S.step = n; sec.classList.add('shown'); paintProgress();
+  requestAnimationFrame(()=>{ sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); });
+  if(n===1){ showArtoTip(); } if(n===2) awUpdate(); if(n===3) rcDraw(); if(n===4) blDraw(); if(n===7) hvDraw(); if(n===9) buildTest();
+  save();
+}
+function pickKid(id){
+  if(S.started || !KIDS[id]) return;
+  S.kid = id; S.track = KIDS[id].track; document.body.dataset.track = S.track; document.body.dataset.kid = id; document.body.dataset.level = KIDS[id].level||'standard'; document.body.dataset.push = KIDS[id].push||'none';
+  document.querySelectorAll('.track').forEach(b=>b.classList.toggle('on', b.dataset.pick===id));
+  fillKidStrings();
+  const st=STATS[id]||{streak:0,xp:0}, lv=levelFor(st.xp, F());
+  document.getElementById('who').innerHTML = '<b>'+NAME()+'</b><span class="statpill" title="רצף ימים"><span class="flame">'+FLAME+'</span><span class="num">'+st.streak+'</span></span><span class="statpill lvl" title="רמה">'+lv.name+'</span>';
+  document.getElementById('startBtn').disabled = false;
+  save();
+}
+function startLesson(){ if(!S.kid) return; S.started=true; document.querySelectorAll('.track').forEach(b=>b.disabled=true); document.getElementById('startBtn').disabled=true; next(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({kid:S.kid, guess:S.guess})); }catch(e){} }
+function restore(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    if(d.guess){ const b=scaleQ.querySelector('.scaleopt[data-scale="'+d.guess+'"]'); if(b) pickScale(b); }
+    if(d.kid && KIDS[d.kid] && !(RT&&RT.kidToken)){ pickKid(d.kid); } }catch(e){}
+}
+function restart(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- entrance gate (public site) ---------- */
+const GATE_KEY='wow-gate';
+async function sha256(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function gatePw(){ try{ return localStorage.getItem(GATE_KEY)||''; }catch(e){ return ''; } }
+async function gateCheck(){
+  if(IN_CLAUDE || RT || !PROXY.pwHash) return;                 // gate only on the legacy public site (the app uses personal links)
+  gate.classList.add('on');                                    // cover the page at once, then check the remembered password
+  const saved=gatePw();
+  if(saved && (await sha256(saved))===PROXY.pwHash){ gate.classList.remove('on'); return; }   // remembered on this device
+  setTimeout(()=>gateIn.focus(),50);
+}
+async function gateSubmit(ev){
+  ev.preventDefault();
+  const v=gateIn.value.trim(); if(!v) return false;
+  if((await sha256(v))===PROXY.pwHash){ try{ localStorage.setItem(GATE_KEY, v); }catch(e){} gate.classList.remove('on'); toast('ברוכים הבאים!'); }
+  else { gateErr.textContent='לא נכון — נסו שוב, או בקשו מאבא ואמא.'; gateIn.select(); }
+  return false;
+}
+
+
+/* ---------- hero guess: how does a wild-wheat seed get into the ground? ----------
+   Four choices. The right answer: 3 — it crawls in by itself, with its two awns. */
+const SCALE_ANS = 3;
+const fmtSigns = n => ({1:'הרוח מכסה אותו בעפר',2:'נמלים סוחבות אותו',3:'הוא זוחל פנימה בעצמו',4:'הגשם קובר אותו בבוץ'})[n] || String(n);
+const SCALE_FB_RIGHT = '<span class="pill-ok">קלעתם!</span> הזרע נכנס לאדמה בעצמו, בעזרת שני הזיפים שלו. אבל איך זז משהו שאין בו שרירים — ולמה דווקא למטה? על זה השיעור.';
+const SCALE_FB = {
+  1: '<span class="pill-bad">לפעמים זה קורה, אבל זה לא העיקר.</span> הזרע של חיטת הבר זוחל לאדמה בעצמו, בעזרת שני זיפים. איך? על זה השיעור.',
+  2: '<span class="pill-bad">נמלים באמת אוספות זרעים — אבל כדי לאכול אותם.</span> הזרע של חיטת הבר זוחל לאדמה בעצמו, בעזרת שני זיפים. איך? על זה השיעור.',
+  3: SCALE_FB_RIGHT,
+  4: '<span class="pill-bad">הגשם מגיע רק בחורף — חודשים אחרי שהזרע נופל.</span> כל הקיץ הוא היה ארוחה לציפורים. הזרע של חיטת הבר זוחל לאדמה בעצמו, בעזרת שני זיפים. איך? על זה השיעור.'
+};
+const scaleQ = document.getElementById('scaleQ'), scaleFb = document.getElementById('scaleFb');
+function pickScale(btn){
+  if(scaleQ.classList.contains('done')) return;
+  const v = +btn.dataset.scale, ok = v===SCALE_ANS;
+  S.guess = v;
+  scaleQ.classList.add('done');
+  for(const b of scaleQ.querySelectorAll('.scaleopt')){
+    const bv = +b.dataset.scale;
+    b.dataset.state = bv===SCALE_ANS ? 'right' : (bv===v ? 'wrong' : '');
+    b.setAttribute('aria-disabled','true');
+  }
+  scaleFb.innerHTML = SCALE_FB[v] + (ok ? '' : ' התשובה מסומנת בירוק.');
+  scaleFb.classList.add('show');
+  WOW.emit('item', { id:'qc:scale', kind:'quick', correct: ok, attempt: wowTry('qc:scale') });
+  save();
+}
+scaleQ.addEventListener('click', e => { const b = e.target.closest('.scaleopt'); if(b) pickScale(b); });
+</script>
+<script>
+/* ---------- shared canvas helpers for this edition ---------- */
+const XREDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function xArrow(c,x,y,dx,dy,s){ const a=Math.atan2(dy,dx); c.beginPath(); c.moveTo(x,y);
+  c.lineTo(x-s*Math.cos(a-0.42), y-s*Math.sin(a-0.42)); c.lineTo(x-s*Math.cos(a+0.42), y-s*Math.sin(a+0.42)); c.closePath(); c.fill(); }
+function xPlate(c,x,y,w,h,alpha){ c.fillStyle=css('--card'); c.globalAlpha=alpha||.86; c.beginPath(); c.roundRect(x,y,w,h,9); c.fill(); c.globalAlpha=1; }
+function xText(c,txt,x,y,size,col,align,weight){ size=Math.max(24,size)*LS(); c.font=(weight||'700')+' '+size+'px Rubik, Arial'; c.direction='rtl'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); c.direction='ltr'; }
+/* a text label on its own plate (Hebrew), centred at x */
+function xLabel(c,txt,x,y,size,col,alpha){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='rtl'; const w=c.measureText(txt).width; x=clamp(x, w/2+12, c.canvas.width-w/2-12); xPlate(c,x-w/2-10,y-size*0.9,w+20,size*1.8,alpha); xText(c,txt,x,y,size/LS(),col,'center'); return w; }
+/* ---------- small helpers for this edition ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function isDark(){ const t=document.documentElement.dataset.theme; return t==='dark' || (t!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+/* phones: the 640px canvas is shown at ~346 CSS px, so every label is drawn ~1.55× bigger there (22px → ≈18 CSS px) (and the panel lets the canvas bleed to the screen edges) */
+const LS = () => (window.innerWidth<=640 ? 1.55 : 1);
+const PI = Math.PI, DEG = PI/180;
+/* ---------- this edition's colours ---------- */
+const GOOD = () => isDark() ? '#4FD08F' : '#1F8A5B';
+const DANG = () => isDark() ? '#F2806F' : '#C8452D';
+const GOLD = () => isDark() ? '#F6C454' : '#E2A21F';
+const BLUE = () => isDark() ? '#6FB2E8' : '#2F6F9F';
+const INK = () => css('--ink');
+const GREY = () => isDark() ? '#8C90AE' : '#9AA0B4';
+const SEAD = () => isDark() ? '#0B1F3A' : '#123A63';      // the dark deep sea
+const SEAL = () => isDark() ? '#1B4F7E' : '#9CCBEA';      // a lighter, map-style sea
+const LANDC = () => isDark() ? '#5E4E33' : '#E3CC9E';
+const ROCK = () => isDark() ? '#8A7047' : '#B08A55';
+const SKY = () => isDark() ? '#1D3266' : '#C9E1F2';
+function predictFirst(msgEl, verb){ msgEl.innerHTML='<b>נחשו קודם</b> (למעלה), ואז '+(verb||'נסו')+'.'; }
+function segOn(prefix, n, k){ for(let i=0;i<n;i++){ const b=document.getElementById(prefix+i); if(b) b.classList.toggle('on', i===k); } }
+function xMath(c,txt,x,y,size,col,align){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='ltr'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); }
+const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = id => document.getElementById(id);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt1 = v => (Math.round(v*10)/10).toString();
+const fmtK = v => Math.round(v).toLocaleString('en-US');
+const NOW = () => (window.performance && performance.now) ? performance.now() : Date.now();
+
+const WHEAT = () => isDark() ? '#F2C46A' : '#D9962B';
+const WHEATD = () => isDark() ? '#FBD9A0' : '#8A5410';
+const SOIL = () => isDark() ? '#5E4E33' : '#C9A774';
+const SOILD = () => isDark() ? '#4A3D27' : '#A98450';
+const LAYB = () => isDark() ? '#6FB2E8' : '#4A90C8';
+const ease = t => (1-Math.cos(Math.PI*clamp(t,0,1)))/2;
+/* an awn: a thick line with little barbs that point away from the seed (toward the tip) */
+function drawAwn(c,x0,y0,ang,len,barbs,w){ const dx=Math.sin(ang), dy=-Math.cos(ang), x1=x0+dx*len, y1=y0+dy*len;
+  c.strokeStyle=INK(); c.lineCap='round'; c.lineWidth=w||9; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke();
+  if(barbs){ c.lineWidth=3.5; for(let k=1;k<=6;k++){ const t=k/7, px=x0+dx*len*t, py=y0+dy*len*t;
+    for(const side of [-1,1]){ const a=ang+side*0.55; c.beginPath(); c.moveTo(px,py); c.lineTo(px+Math.sin(a)*20, py-Math.cos(a)*20); c.stroke(); } } }
+  return [x1,y1]; }
+function drawGrain(c,x,yTip,h,w){ c.fillStyle=WHEAT(); c.strokeStyle=INK(); c.lineWidth=5; c.beginPath(); c.ellipse(x,yTip-h/2,w,h/2,0,0,2*PI); c.fill(); c.stroke();
+  c.strokeStyle=WHEATD(); c.lineWidth=3; c.beginPath(); c.moveTo(x,yTip-h+14); c.lineTo(x,yTip-12); c.stroke(); }
+
+/* ---------- step 2 (interactive 1): dry day, damp night ---------- */
+const awCv=$('awCv'), awctx=awCv.getContext('2d');
+const AW={ opened:0, pred:-1, h:30, run:0, lo:0, hi:0, revealed:0 };
+const awAng = h => 66 - 0.56*h;      // the full angle between the two awns, degrees: 66° bone-dry → 10° soaked
+function awPredict(k){ AW.pred=k; segOn('awP',3,k); WOW.emit('item', { id:'awn:predict', kind:'quick', correct:k===1, attempt: wowTry('awn:predict') });
+  awMsg.innerHTML='רשמנו את הניחוש. עכשיו הזיזו את הסליידר, או לחצו "יום ולילה".'; awUpdate(); }
+function awOpen(){ if(!AW.opened){ AW.opened=1; WOW.emit('open', { id:'awn' }); } }
+const awH_ = $('awH');
+function awSet(){ if(AW.pred<0){ awH_.value=AW.h; predictFirst(awMsg,'הזיזו'); return; } if(AW.run){ awH_.value=Math.round(AW.h); return; } awOpen(); AW.h=+awH_.value;
+  if(AW.h<=10) AW.lo=1; if(AW.h>=90) AW.hi=1;
+  awMsg.innerHTML = AW.h<=10 ? '<b>צהריים יבשים:</b> הזיפים נפתחו לצדדים.' : AW.h>=90 ? '<b>לילה עם טל:</b> הזיפים התיישרו והתקרבו זה לזה.' : 'המשיכו להזיז — עד הסוף לשני הכיוונים.';
+  awUpdate(); }
+function awCycle(){ if(AW.pred<0){ predictFirst(awMsg,'לחצו'); return; } if(AW.run) return; awOpen(); AW.run=1; awRun.disabled=true;
+  const t0=NOW(), dur=RM()?400:5200, h0=AW.h;
+  const tick=()=>{ const t=clamp((NOW()-t0)/dur,0,1);
+    AW.h = t<0.5 ? lerp(h0,100,ease(t*2)) : lerp(100,0,ease((t-0.5)*2));
+    awH_.value=Math.round(AW.h/5)*5; awMsg.innerHTML = t<0.5 ? 'הערב יורד, הטל מרטיב את הזיפים...' : 'הבוקר מגיע, השמש מייבשת...';
+    awUpdate();
+    if(t<1) requestAnimationFrame(tick); else { AW.run=0; AW.lo=1; AW.hi=1; AW.h=0; awH_.value=0; awRun.disabled=false; awMsg.innerHTML='<b>יום ולילה שלמים:</b> בלילה הזיפים נסגרו, ביום הם נפתחו. ומחר — שוב.'; awUpdate(); } };
+  requestAnimationFrame(tick); }
+function awUpdate(){ const known=AW.pred>=0;
+  awOutH.innerHTML = known ? '<span class="num">'+Math.round(AW.h)+'%</span>' : '?';
+  awOutA.innerHTML = known ? '<span class="num">'+Math.round(awAng(AW.h))+'°</span>' : '?';
+  awDraw(); awCheck(); }
+function awCheck(){ if(AW.pred>=0 && !AW.revealed && AW.lo && AW.hi && !AW.run){ AW.revealed=1; awReveal.hidden=false; awAfter.hidden=false; hint2.textContent='ענו על השאלה כדי להמשיך.'; } }
+function awDraw(){ const c=awctx, W=640, H=600, known=AW.pred>=0, h=known?AW.h:30, n=h/100;
+  /* sky: day blends into night */
+  const day=isDark()?[40,62,110]:[201,225,242], night=isDark()?[10,16,40]:[30,42,82];
+  const col=day.map((v,i)=>Math.round(lerp(v,night[i],n)));
+  c.fillStyle='rgb('+col.join(',')+')'; c.fillRect(0,0,W,H);
+  /* sun or moon */
+  c.globalAlpha=1-n; c.fillStyle=GOLD(); c.beginPath(); c.arc(540,92,44,0,2*PI); c.fill();
+  c.strokeStyle=GOLD(); c.lineWidth=6; for(let k=0;k<8;k++){ const a=k*PI/4; c.beginPath(); c.moveTo(540+Math.cos(a)*58,92+Math.sin(a)*58); c.lineTo(540+Math.cos(a)*76,92+Math.sin(a)*76); c.stroke(); }
+  c.globalAlpha=n; c.fillStyle='#F4EEDF'; c.beginPath(); c.arc(100,92,40,0,2*PI); c.fill(); c.fillStyle='rgb('+col.join(',')+')'; c.beginPath(); c.arc(120,80,36,0,2*PI); c.fill();
+  c.globalAlpha=1;
+  /* ground */
+  c.fillStyle=SOIL(); c.fillRect(0,500,W,100); c.strokeStyle=INK(); c.lineWidth=4; c.beginPath(); c.moveTo(0,500); c.lineTo(W,500); c.stroke();
+  /* the seed and its two awns */
+  const A=awAng(h)*DEG/2, x=320, yTip=520, top=400;
+  const L=drawAwn(c,x-6,top+8,-A,330,1), R=drawAwn(c,x+6,top+8,A,330,1);
+  drawGrain(c,x,yTip,132,30);
+  /* dew drops at night */
+  if(h>55){ c.globalAlpha=clamp((h-55)/35,0,1); c.fillStyle=BLUE(); [0.3,0.55,0.8].forEach(t=>{ for(const s of [-1,1]){ const a=s*A, px=x+s*6+Math.sin(a)*330*t, py=top+8-Math.cos(a)*330*t; c.beginPath(); c.arc(px+s*14,py+8,9,0,2*PI); c.fill(); } }); c.globalAlpha=1; }
+  /* the angle between the awns */
+  c.strokeStyle=DANG(); c.lineWidth=5; c.beginPath(); c.arc(x,top+8,110,-PI/2-A,-PI/2+A); c.stroke();
+  xMath(c, known?Math.round(awAng(h))+'°':'?', x, top-130, 34, isDark()?'#FBD9A0':(n>0.5?'#FFFDF6':'#1B1F33'));
+  /* state label */
+  const lbl = !known ? 'נחשו קודם' : h<=25 ? 'יום: אוויר יבש' : h>=75 ? 'לילה: טל ואוויר לח' : 'בין יום ללילה';
+  xLabel(c,lbl,320,40,30,INK(),.9);
+  xLabel(c,'זרע',400,560,26,INK(),.85);
+}
+
+/* ---------- step 3 (interactive 2): the ratchet hairs ---------- */
+const rcCv=$('rcCv'), rcctx=rcCv.getContext('2d');
+const RC={ opened:0, pred:-1, hairs:1, n:0, d:0, nH:0, off:0, busy:0, ph:0, back:0, revealed:0 };
+const RC_SURF=210, RC_PX=10, RC_MAX=25;          // ground line; 1 mm = 10 px; the seed stops at 25 mm (≈ an inch, the most the sources mention)
+function rcPredict(k){ RC.pred=k; segOn('rcP',3,k); WOW.emit('item', { id:'ratchet:predict', kind:'quick', correct:k===1, attempt: wowTry('ratchet:predict') });
+  rcMsg.innerHTML='רשמנו את הניחוש. עכשיו לחצו "יום ולילה אחד" — כמה פעמים.'; rcUpdate(); }
+function rcHairs(v){ if(RC.pred<0){ predictFirst(rcMsg,'בחרו'); return; } if(RC.busy) return; RC.hairs=v; segOn('rcH',2,v?0:1);
+  rcMsg.innerHTML = v ? 'השערות חזרו. לחצו "יום ולילה".' : 'הורדנו את השערות. עכשיו לחצו "יום ולילה" — מה קורה?'; rcDraw(); }
+function rcReset(){ if(RC.busy) return; RC.n=0; RC.d=0; RC.ph=0; RC.back=0; if(RC.pred>=0) rcMsg.innerHTML='מתחילים מחדש: החוד נוגע באדמה.'; rcUpdate(); }
+function rcStep(k){ if(RC.pred<0){ predictFirst(rcMsg,'לחצו'); return; } if(RC.busy) return; if(!RC.opened){ RC.opened=1; WOW.emit('open', { id:'ratchet' }); }
+  if(RC.hairs && RC.d>=RC_MAX){ rcMsg.innerHTML='<b>הזרע קבור!</b> לחצו "מהתחלה" כדי לנסות שוב.'; return; }
+  RC.busy=1; rcB.disabled=true; rcB10.disabled=true;
+  let left=k; const per = RM() ? 80 : (k>1 ? 420 : 1400);
+  const one=()=>{ const t0=NOW(), d0=RC.d;
+    const tick=()=>{ const t=clamp((NOW()-t0)/per,0,1); RC.ph=t;
+      /* first half: the awns close (night) and push the seed forward 1 mm; second half: they open (day) and pull it back — unless the hairs hold */
+      if(t<0.5){ RC.d=d0+ease(t*2); RC.back=0; }
+      else { RC.d = RC.hairs ? d0+1 : d0+1-ease((t-0.5)*2); RC.back = RC.hairs ? 1 : 0; }
+      rcDraw();
+      if(t<1) requestAnimationFrame(tick);
+      else { RC.d = RC.hairs ? Math.min(RC_MAX, d0+1) : d0; RC.n++; if(RC.hairs) RC.nH++; else RC.off++; left--; RC.ph=0;
+        if(left>0 && !(RC.hairs && RC.d>=RC_MAX)) one(); else { RC.busy=0; rcB.disabled=false; rcB10.disabled=false; rcAfterStep(); } } };
+    requestAnimationFrame(tick); };
+  one(); }
+function rcAfterStep(){
+  rcMsg.innerHTML = !RC.hairs ? '<b>בלי שערות:</b> הזיפים דחפו את הזרע פנימה — וביום משכו אותו בחזרה. הוא רקד במקום.'
+    : RC.d>=RC_MAX ? '<b>הזרע קבור!</b> בהדמיה הוא הגיע ל־<span class="num">2.5</span> סנטימטרים מתחת לפני האדמה, רחוק מהציפורים ומהשמש.'
+    : RC.nH>=10 ? 'עם שערות: כל יום ולילה — עוד צעד פנימה. עכשיו נסו גם "בלי שערות".'
+    : 'הזרע התקדם, והשערות לא נתנו לו לחזור. עוד ימים!';
+  rcUpdate(); }
+function rcUpdate(){ const known=RC.pred>=0;
+  rcOutN.innerHTML = known ? '<span class="num">'+RC.n+'</span>' : '?';
+  rcOutD.innerHTML = known ? '<span class="num">'+Math.round(RC.d)+'</span> מ״מ' : '?';
+  rcDraw(); rcCheck(); }
+function rcCheck(){ if(RC.pred>=0 && !RC.revealed && RC.nH>=10 && RC.off>=1 && !RC.busy){ RC.revealed=1; rcReveal.hidden=false; rcAfter.hidden=false; hint3.textContent='ענו על השאלה כדי להמשיך.'; } }
+function rcDraw(){ const c=rcctx, W=640, H=640, known=RC.pred>=0;
+  c.fillStyle=SKY(); c.fillRect(0,0,W,RC_SURF);
+  c.fillStyle=SOIL(); c.fillRect(0,RC_SURF,W,H-RC_SURF);
+  c.fillStyle=SOILD(); for(let i=0;i<70;i++){ const px=(i*97)%W, py=RC_SURF+20+((i*53)%(H-RC_SURF-30)); c.beginPath(); c.arc(px,py,4+(i%3)*2,0,2*PI); c.fill(); }
+  c.strokeStyle=INK(); c.lineWidth=4; c.beginPath(); c.moveTo(0,RC_SURF); c.lineTo(W,RC_SURF); c.stroke();
+  /* ruler on the right: centimetres */
+  const rx=560; c.fillStyle=isDark()?'#E9DFC8':'#FFFDF6'; c.fillRect(rx,RC_SURF,60,410); c.strokeStyle=INK(); c.lineWidth=3; c.strokeRect(rx,RC_SURF,60,410);
+  for(let mm=0; mm<=40; mm++){ const y=RC_SURF+mm*RC_PX; c.beginPath(); c.moveTo(rx,y); c.lineTo(rx+(mm%10===0?30:mm%5===0?20:12),y); c.lineWidth=mm%10===0?3:2; c.stroke(); }
+  for(let cm=1; cm<=4; cm++){ xMath(c, String(cm), rx+44, RC_SURF+cm*100-14, 26, '#1B1F33'); }
+  xLabel(c,'ס״מ',rx+30,RC_SURF-26,24,INK(),.85);
+  /* the seed: tip at depth d */
+  const x=300, yTip=RC_SURF+RC.d*RC_PX, gh=130;
+  const close = RC.ph<0.5 ? ease(RC.ph*2) : 1-ease((RC.ph-0.5)*2);   // 0 = open (day), 1 = closed (night)
+  const A=lerp(30,5,close)*DEG, top=yTip-gh+12;
+  drawAwn(c,x-5,top,-A,190,1,8); drawAwn(c,x+5,top,A,190,1,8);
+  drawGrain(c,x,yTip,gh,26);
+  /* hairs on the grain: they point up, away from the tip */
+  if(RC.hairs){ c.strokeStyle=INK(); c.lineWidth=3.5; c.lineCap='round'; for(let k=0;k<5;k++){ const py=yTip-28-k*20, half=26*Math.sin(PI*(py-(yTip-gh))/gh)+6;
+      for(const s of [-1,1]){ c.beginPath(); c.moveTo(x+s*half,py); c.lineTo(x+s*(half+18),py-16); c.stroke(); } } }
+  /* the push arrow */
+  if(RC.ph>0){ const down=RC.ph<0.5; c.fillStyle = down ? GOOD() : (RC.hairs ? GREY() : DANG()); const ay=yTip-gh/2;
+    c.fillRect(x+70,ay-30,10,60); if(down) xArrow(c,x+75,ay+52,0,1,26); else xArrow(c,x+75,ay-52,0,-1,26);
+    if(!down && RC.hairs){ xLabel(c,'השערות עוצרות',x+150,ay-80,26,INK(),.92); } }
+  /* labels */
+  xLabel(c, !known ? 'נחשו קודם' : (RC.hairs ? 'עם שערות' : 'בלי שערות'), 110, 54, 30, INK(), .9);
+  if(known && RC.ph>0) xLabel(c, RC.ph<0.5 ? 'לילה: נסגרים' : 'יום: נפתחים', 110, 138, 26, INK(), .9);
+  xLabel(c,'פני האדמה',90,RC_SURF+30,24,INK(),.8);
+}
+
+/* ---------- step 4 (interactive 3): the two-layer strip ---------- */
+const blCv=$('blCv'), blctx=blCv.getContext('2d');
+const BL={ opened:0, pred:-1, h:100, mode:0, dry:0, same:0, revealed:0 };
+const BL_FIB=(()=>{ const a=[]; let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<46;i++) a.push([r(), r(), r()*PI]); return a; })();
+function blPredict(k){ BL.pred=k; segOn('blP',3,k); WOW.emit('item', { id:'bilayer:predict', kind:'quick', correct:k===1, attempt: wowTry('bilayer:predict') });
+  blMsg.innerHTML='רשמנו את הניחוש. עכשיו הזיזו את הלחות שמאלה — לייבש.'; blUpdate(); }
+const blH_=$('blH');
+function blSet(){ if(BL.pred<0){ blH_.value=BL.h; predictFirst(blMsg,'הזיזו'); return; } if(!BL.opened){ BL.opened=1; WOW.emit('open', { id:'bilayer' }); }
+  BL.h=+blH_.value; if(BL.mode===0 && BL.h<=10) BL.dry=1; if(BL.mode===1 && BL.h<=40) BL.same=1;
+  blMsg.innerHTML = BL.mode===1 ? (BL.h<=40 ? '<b>שתי שכבות זהות:</b> שתיהן התקצרו יחד, והרצועה נשארה ישרה.' : 'שתי שכבות זהות. ייבשו אותן — מה יקרה?')
+    : BL.h<=10 ? '<b>יבש לגמרי:</b> הכחולה התקצרה, הצהובה לא — והרצועה התעקמה למעלה, אל הצד הכחול.' : BL.h>=90 ? 'רטוב: שתי השכבות באותו אורך, והרצועה ישרה.' : 'הכחולה מתקצרת... המשיכו לייבש.';
+  blUpdate(); }
+function blMode(m){ if(BL.pred<0){ predictFirst(blMsg,'בחרו'); return; } BL.mode=m; segOn('blM',2,m); blSet(); }
+function blUpdate(){ const known=BL.pred>=0;
+  blOutH.innerHTML = known ? '<span class="num">'+BL.h+'%</span>' : '?';
+  blOutS.innerHTML = !known ? '?' : BL.mode===1 ? (BL.h<100 ? 'ישרה, וקצת קצרה יותר' : 'ישרה') : BL.h>=90 ? 'ישרה' : BL.h>=50 ? 'מתכופפת מעט' : 'מתכופפת מאוד';
+  blDraw(); blCheck(); }
+function blCheck(){ if(BL.pred>=0 && !BL.revealed && BL.dry && BL.same){ BL.revealed=1; blReveal.hidden=false; blAfter.hidden=false; hint4.textContent='ענו על השאלה כדי להמשיך.'; } }
+function blDraw(){ const c=blctx, W=640, H=560, known=BL.pred>=0, h=known?BL.h:100, dry=(100-h)/100;
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the wall */
+  c.fillStyle=GREY(); c.fillRect(0,250,64,200); c.strokeStyle=INK(); c.lineWidth=4; c.strokeRect(0,250,64,200);
+  const same = BL.mode===1, T=24, x0=64, y0=370;
+  const L = same ? 440*(1-0.08*dry) : 440;
+  const k = same ? 0 : dry*3.1/440;           // curvature: up to ~190° of bend when bone-dry
+  const P=(s,o)=>{ const ph=k*s; const cx = k? x0+Math.sin(ph)/k : x0+s, cy = k? y0-(1-Math.cos(ph))/k : y0; return [cx - Math.sin(ph)*o, cy - Math.cos(ph)*o]; };
+  const band=(o1,o2,fill)=>{ c.beginPath(); for(let i=0;i<=60;i++){ const p=P(L*i/60,o1); i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); } for(let i=60;i>=0;i--){ const p=P(L*i/60,o2); c.lineTo(p[0],p[1]); } c.closePath(); c.fillStyle=fill; c.fill(); c.strokeStyle=INK(); c.lineWidth=3; c.stroke(); };
+  band(0,T,LAYB()); band(-T,0, same?LAYB():WHEAT());
+  /* fibres: tangled in blue, lengthwise in gold */
+  c.strokeStyle=INK(); c.lineWidth=2.5; c.globalAlpha=.7;
+  const tangled=(o0)=>BL_FIB.forEach(f=>{ const s=f[0]*L*0.96+8, o=o0+4+f[1]*(T-8), a=f[2]; const p=P(s,o), ph=k*s, dx=Math.cos(a-ph)*7, dy=Math.sin(a-ph)*7; c.beginPath(); c.moveTo(p[0]-dx,p[1]-dy); c.lineTo(p[0]+dx,p[1]+dy); c.stroke(); });
+  tangled(0); if(same) tangled(-T);
+  else { for(const o of [-T+7,-T/2,-7]){ c.beginPath(); for(let i=0;i<=40;i++){ const p=P(L*i/40,o); i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); } c.stroke(); } }
+  c.globalAlpha=1;
+  /* legend */
+  xPlate(c,16,454,608,96,.92);
+  c.fillStyle=LAYB(); c.fillRect(574,468,40,28); c.strokeStyle=INK(); c.lineWidth=3; c.strokeRect(574,468,40,28);
+  xText(c, same ? 'שתיהן משנות אורך יחד' : 'כחולה: משנה אורך עם הלחות',562,482,26,INK(),'right');
+  if(!same){ c.fillStyle=WHEAT(); c.fillRect(574,508,40,28); c.strokeRect(574,508,40,28); xText(c,'צהובה: כמעט לא משנה אורך',562,522,26,INK(),'right'); }
+  xLabel(c, !known ? 'נחשו קודם' : h>=90 ? 'רטוב' : h<=10 ? 'יבש לגמרי' : 'מתייבש...', 530, 44, 30, INK(), .9);
+  xLabel(c,'קיר',40,226,24,INK(),.85);
+}
+
+/* ---------- step 7 (interactive 4): the first farmers' field ---------- */
+const hvCv=$('hvCv'), hvctx=hvCv.getContext('2d');
+const HV={ opened:0, pred:-1, y:0, revealed:0 };
+const HV_P=(()=>{ const a=[0.02]; for(let i=1;i<=20;i++){ const p=a[i-1]; a.push(p/(p+0.6*(1-p))); } return a; })();   // shattering ears reach the basket with 60% of their grain, tough ears with 100%
+const HV_ORD=(()=>{ const a=[...Array(40).keys()]; let s=11; for(let i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; })();
+function hvPredict(k){ HV.pred=k; segOn('hvP',3,k); WOW.emit('item', { id:'field:predict', kind:'quick', correct:k===1, attempt: wowTry('field:predict') });
+  hvMsg.innerHTML='רשמנו את הניחוש. עכשיו הריצו את השנים בסליידר.'; hvUpdate(); }
+const hvY_=$('hvY');
+function hvSet(){ if(HV.pred<0){ hvY_.value=HV.y; predictFirst(hvMsg,'הזיזו'); return; } if(!HV.opened){ HV.opened=1; WOW.emit('open', { id:'field' }); }
+  HV.y=+hvY_.value; const n=Math.round(40*HV_P[HV.y]);
+  hvMsg.innerHTML = HV.y===0 ? 'השנה הראשונה: כמעט כל השיבולים מתפרקות, כמו בטבע.' : HV.y<6 ? 'בכל קציר, השיבולים התקועות נותנות יותר גרגרים לסל. ספרו את הזהובות.' : HV.y<15 ? '<b>השדה משתנה!</b> יותר ויותר שיבולים לא מתפרקות. המשיכו.' : '<b>כמעט כל השדה זהוב.</b> החיטה כבר לא מפזרת את עצמה — היא מחכה לחקלאי.';
+  hvUpdate(); }
+function hvUpdate(){ const known=HV.pred>=0;
+  hvOutY.innerHTML = known ? '<span class="num">'+HV.y+'</span>' : '?';
+  hvOutP.innerHTML = known ? '<span class="num">'+Math.round(HV_P[HV.y]*100)+'%</span>' : '?';
+  hvDraw(); hvCheck(); }
+function hvCheck(){ if(HV.pred>=0 && !HV.revealed && HV.y>=15){ HV.revealed=1; hvReveal.hidden=false; hvAfter.hidden=false; hint7.hidden=true; next7.disabled=false; } }
+function drawEar(c,x,yb,tough){ c.strokeStyle=isDark()?'#7FD09A':'#2F7D4F'; c.lineWidth=4; c.beginPath(); c.moveTo(x,yb); c.lineTo(x,yb-20); c.stroke();
+  const keep = tough ? 6 : 2;
+  for(let i=0;i<6;i++){ const gy=yb-26-i*9; if(i>=keep) break; c.fillStyle=tough?WHEAT():(isDark()?'#B8A27A':'#D8C39A'); c.strokeStyle=INK(); c.lineWidth=2;
+    for(const s of [-1,1]){ c.beginPath(); c.ellipse(x+s*5,gy,5,8,s*0.35,0,2*PI); c.fill(); c.stroke(); } }
+  if(tough){ c.strokeStyle=INK(); c.lineWidth=2; c.beginPath(); c.moveTo(x,yb-76); c.lineTo(x-6,yb-96); c.moveTo(x,yb-76); c.lineTo(x+6,yb-96); c.stroke(); }
+  else { c.fillStyle=isDark()?'#B8A27A':'#D8C39A'; c.strokeStyle=INK(); c.lineWidth=2; [[-14,4],[12,10],[-4,14]].forEach(d=>{ c.beginPath(); c.ellipse(x+d[0],yb+d[1],5,4,0.5,0,2*PI); c.fill(); c.stroke(); }); } }
+function hvDraw(){ const c=hvctx, W=640, H=600, known=HV.pred>=0, y=known?HV.y:0, n=Math.round(40*HV_P[y]);
+  c.fillStyle=SKY(); c.fillRect(0,0,W,H); c.fillStyle=SOIL(); c.fillRect(0,200,W,H-200);
+  const tough=new Set(HV_ORD.slice(0,n));
+  for(let r=0;r<4;r++) for(let q=0;q<10;q++){ const i=r*10+q, x=48+q*58+(r%2)*16, yb=300+r*90; drawEar(c,x,yb,tough.has(i)); }
+  /* legend */
+  xPlate(c,16,10,608,104,.95);
+  const dot=(x,yy,col)=>{ c.fillStyle=col; c.strokeStyle=INK(); c.lineWidth=2; for(const s of [-1,1]){ c.beginPath(); c.ellipse(x+s*6,yy,6,10,s*0.35,0,2*PI); c.fill(); c.stroke(); } };
+  dot(596,38,WHEAT()); xText(c,'זהובה: לא מתפרקת',574,38,26,INK(),'right');
+  dot(596,86,isDark()?'#B8A27A':'#D8C39A'); xText(c,'חיוורת: מתפרקת',574,86,26,INK(),'right');
+  if(!known) xLabel(c,'נחשו קודם',320,180,30,INK(),.92);
+}
+
+[awDraw, rcDraw, blDraw, hvDraw].forEach(f=>f());
+
+</script>
+<script>
+/* ---------- questions ---------- */
+const QC = {
+  goalQ:{ q:'מה מצא אהרן אהרנסון בגליל בשנת <span class="num">1906</span>?', opts:['את חיטת הבר — הצמח הפראי שממנו באה החיטה שלנו','שדה חיטה שמישהו שכח לקצור','זרע שאפשר לשתול על הירח','את הלחם הראשון בעולם'], a:0, fb:'הוא מצא את חיטת הבר, שהוא קרא לה "אם החיטה": צמח שגדל לבד, בלי חקלאים, ושממנו באה החיטה שבלחם שלנו. שדה שנשכח הוא חיטה רגילה, ולחם לא גדל בשדה.', btn:'next1' },
+  beatQ:{ q:'מה מזיז את הזיפים של חיטת הבר?', opts:['שרירים קטנים בתוך הזיף','הלחות: הם נפתחים כשהאוויר יבש ונסגרים כשהוא לח','הרוח שנושבת עליהם','הזרע בוחר מתי לזוז'], a:1, fb:'הזיף מת ויבש — אין בו שרירים ואין לו מוח. הוא זז כי מים נכנסים אליו ויוצאים ממנו: ביום היבש הוא מתכופף החוצה, ובלילה הלח מתיישר. הרוח לא פותחת ולא סוגרת אותו.', btn:'next2' },
+  frameQ:{ q:'בלי השערות הזעירות, הזרע רק זז הלוך וחזור. מה השערות עושות?', opts:['הן נותנות לזרע לזוז רק לכיוון אחד — פנימה','הן דוחפות את הזרע כמו רגליים','הן שומרות עליו חם','הן שותות מים מהאדמה'], a:0, fb:'השערות מצביעות הרחק מהחוד: כשהזרע נדחף קדימה הן מחליקות, וכשהוא נמשך אחורה הן ננעצות באדמה. ככה כל הלוך־וחזור הופך לצעד קדימה. הן לא דוחפות בעצמן — את הדחיפה עושים הזיפים.', btn:'next3' },
+  lineQ:{ q:'למה הזיף מתכופף כשהוא מתייבש, ולא רק מתקצר?', opts:['כי הוא בנוי משתי שכבות, ורק אחת מהן מתקצרת','כי השמש דוחפת אותו','כי הוא כבד יותר מלמעלה','כי יש בו קפיץ ממתכת'], a:0, fb:'שתי שכבות מודבקות: אחת מתקצרת כשהיא מתייבשת, והשנייה כמעט לא. ההבדל הזה מכריח את הזיף להתעקם. שתי שכבות זהות היו מתקצרות יחד ונשארות ישרות. אין בו מתכת, והשמש רק מייבשת.', btn:'next4' },
+  deepQ:{ q:'ממה בנו המהנדסים את נשא הזרעים ששותל את עצמו?', opts:['מפורניר — שכבה דקה של עץ, שמתפתלת ונפתחת עם הלחות','ממתכת עם מנוע קטן','מפלסטיק עם סוללה','מנייר צבעוני'], a:0, fb:'הם בחרו עץ, כי עץ בנוי בדיוק כמו הזיף — סיבי תאית שמסודרים בכיוון מסוים — ולכן הוא מתפתל כשהוא יבש ונפתח כשהוא רטוב. בלי מנוע ובלי סוללה, והוא גם מתפרק באדמה.', btn:'next5' }
+};
+const MCQ = {
+  shared:[
+    { q:'מה קורה לזיפים של זרע חיטת הבר בלילה, כשיורד טל?', opts:['הם נפתחים לצדדים','הם מתיישרים ומתקרבים זה לזה','הם נושרים','הם מתחילים לצמוח'], a:1, fb:'הטל מרטיב את הזיפים, והם מתיישרים ומתקרבים זה לזה. ביום, כשהאוויר מתייבש, הם נפתחים לצדדים. הם לא נושרים, ולא צומחים — הם כבר מתים ויבשים.' },
+    { q:'אם היו מורידים מהזרע את כל השערות הזעירות, מה היה קורה?', opts:['הוא היה נכנס לאדמה מהר יותר','הזיפים היו נעצרים','הוא היה זז הלוך וחזור, ונשאר בערך באותו מקום','הוא היה עף ברוח'], a:2, fb:'הזיפים היו ממשיכים להיפתח ולהיסגר — הם זזים בגלל הלחות, לא בגלל השערות. אבל בלי רצ׳ט, כל צעד קדימה היה נמחק בצעד אחורה. השערות לא מאטות את הזרע, הן נותנות לתנועה כיוון.' },
+    { q:'במה שונה החיטה של החקלאים מחיטת הבר?', opts:['הגרגרים שלה נשארים על השיבולת עד הקציר, במקום ליפול לאדמה','יש לה ארבעה זיפים','היא גדלה רק במדבר','היא כחולה'], a:0, fb:'בחיטת הבר השיבולת מתפרקת והזרעים נופלים ושותלים את עצמם. החקלאים הראשונים, בלי להתכוון, שתלו שוב ושוב את הגרגרים של השיבולים שלא התפרקו — עד שכמעט כל החיטה נשארה על השיבולת. מספר הזיפים וצבע החיטה לא השתנו ככה.' }
+  ],
+  younger:[
+    { q:'מאיפה מגיעה האנרגיה שמזיזה את הזרע לתוך האדמה?', opts:['מסוללה קטנה בתוך הזרע','מהשמש שמייבשת ומהטל שמרטיב','מהאוכל שהזרע אוכל','מהציפורים'], a:1, fb:'אין בזרע סוללה, והוא לא אוכל. יום שמש מייבש את הזיפים, ולילה של טל מרטיב אותם — וזה מה שמזיז אותם, שוב ושוב. הציפורים דווקא מחפשות את הזרע כדי לאכול אותו.' }
+  ],
+  older:[
+    { q:'מדביקים סלוטייפ לצד אחד של רצועת נייר ומניחים אותה על מגבת רטובה. מה יקרה?', opts:['היא תתעקם, כי הנייר מתארך במים והסלוטייפ לא','היא תישאר ישרה, כי שני החומרים נרטבים','היא תתארך ותישאר ישרה','היא תתכווץ לכדור'], a:0, fb:'זו דו־שכבה: הנייר סופג מים ומתארך, והסלוטייפ לא סופג ולא מתארך. כמו בזיף, ההבדל באורך מכריח את הרצועה להתעקם — לכיוון הסלוטייפ, השכבה הקצרה. סלוטייפ לא סופג מים, ולכן התשובות על "ישרה" לא נכונות.' }
+  ]
+};
+function renderQ(el, d, onDone, isQuick){
+  el.innerHTML = (isQuick?'<div class="qc-label">בדיקה מהירה</div>':'')+'<div class="qt">'+d.q+'</div><div class="opts">'+d.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+['א','ב','ג','ד'][i]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="fb"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(el.classList.contains('locked')) return; el.classList.add('locked');
+    const i=+b.dataset.i, ok=i===d.a;
+    b.classList.add(ok?'right':'wrong'); if(!ok) el.querySelector('.opt[data-i="'+d.a+'"]').classList.add('right');
+    const fb=el.querySelector('.fb'); fb.innerHTML=(ok?'<span class="pill-ok">נכון! </span>':'<span class="pill-bad">לא בדיוק. </span>')+d.fb; fb.classList.add('show');
+    WOW.emit('item', { id: isQuick ? 'qc:'+el.id : 'mcq:'+(el.dataset.wow||'?'), kind: isQuick ? 'quick' : 'mcq', correct: ok, attempt: 1 });
+    onDone(ok);
+  });
+}
+Object.entries(QC).forEach(([id,d])=>{ renderQ(document.getElementById(id), d, ok=>{ S.qc[id]=ok; if(d.btn) document.getElementById(d.btn).disabled=false; }, true); });
+
+/* ---------- test ---------- */
+let testBuilt=false;
+const MCQ_N = 4;
+function buildTest(){
+  if(testBuilt) return; testBuilt=true;
+  const list=[...MCQ.shared, ...(MCQ[S.track]||MCQ.younger)]; const box=document.getElementById('mcqs'); box.innerHTML='';
+  list.forEach((d,i)=>{ const el=document.createElement('div'); el.className='q'; el.dataset.wow = i<MCQ.shared.length ? 'shared:'+i : S.track+':'+(i-MCQ.shared.length); box.appendChild(el); renderQ(el, {...d, q:(i+1)+'. '+d.q}, ok=>{ S.mcq[i]=ok; }); });
+  buildOrder();
+}
+const ORDER=[
+  {id:'a', t:'בסוף האביב השיבולת מתייבשת ומתפרקת, וזרע עם שני זיפים נופל לאדמה.'},
+  {id:'b', t:'ביום היבש ובלילה הלח הזיפים נפתחים ונסגרים — שוב ושוב, כמו ידיים של שחיין.'},
+  {id:'c', t:'בכל תנועה, השערות הזעירות נתפסות באדמה ולא נותנות לזרע לחזור אחורה.'},
+  {id:'d', t:'צעד אחרי צעד, הזרע נדחף עמוק יותר לתוך האדמה.'},
+  {id:'e', t:'הזרע קבור ומוגן מציפורים, מנמלים ומהשמש של הקיץ.'},
+  {id:'f', t:'בגשמים הראשונים של החורף הזרע נובט, וצומח צמח חיטה חדש.'},
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildOrder(){ const cards=shuffle([...ORDER]); const box=document.getElementById('order'); box.innerHTML='';
+  cards.forEach(c=>{ const el=document.createElement('button'); el.className='card'; el.dataset.id=c.id; el.innerHTML='<span class="n"></span><span>'+c.t+'</span>'; el.onclick=()=>pickOrder(c.id); box.appendChild(el); }); }
+function pickOrder(id){ if(S.orderScore!==null) return; const i=S.order.indexOf(id);
+  if(i>=0){ S.order.splice(i,1); } else S.order.push(id);
+  document.querySelectorAll('#order .card').forEach(c=>{ const k=S.order.indexOf(c.dataset.id); c.classList.toggle('picked',k>=0); c.querySelector('.n').textContent=k>=0?k+1:''; });
+  orderCheck.disabled = S.order.length!==ORDER.length; }
+function resetOrder(){ S.order=[]; S.orderScore=null; orderFb.classList.remove('show'); buildOrder(); orderCheck.disabled=true; }
+function checkOrder(){
+  const o=S.order, correct=ORDER.map(c=>c.id);
+  const ok = o.length===correct.length && o.every((id,i)=>id===correct[i]);
+  if(S.orderFirst==null) S.orderFirst = ok?1:0;   /* a retry after the per-card marks keeps the first score */
+  S.orderScore = S.orderFirst;
+  WOW.emit('item', { id:'order', kind:'order', correct: ok, attempt: wowTry('order') });
+  document.querySelectorAll('#order .card').forEach(c=>{ const id=c.dataset.id, good = o.indexOf(id)===correct.indexOf(id); c.classList.add(good?'ok':'ko'); });
+  orderFb.innerHTML = ok ? (S.orderFirst===0 ? '<span class="pill-ok">עכשיו הסדר נכון!</span> הנקודה נקבעת בניסיון הראשון, אבל עכשיו זה אצלכם: ' : '<span class="pill-ok">בדיוק ככה!</span>')+' נופל לאדמה ← הזיפים נפתחים ונסגרים ← השערות לא נותנות לחזור ← הזרע נדחף פנימה ← הוא קבור ומוגן ← בגשם הוא נובט. בלי התנועה של הזיפים לשערות אין מה לעצור; ובלי השערות אין צעדים פנימה. ולנבוט הוא יכול רק אחרי שהוא כבר באדמה, כשהגשם מגיע.' : '<span class="pill-bad">לא בדיוק.</span> שני רמזים: (1) קודם צריך תנועה — הזיפים — ורק אז יש מה שהשערות יעצרו. (2) הזרע נובט רק בסוף, כשהוא כבר קבור והגשם הגיע.';
+  orderFb.classList.add('show');
+}
+function checkChallenge(){
+  const a=+chalA.value, b=+chalB.value, fb=document.getElementById('chalFb'); fb.classList.add('show');
+  const hasA=chalA.value!=='', hasB=chalB.value!=='';
+  const aOk = hasA && (Math.abs(a-109)<0.01 || Math.abs(a-108.8)<0.01), bOk = hasB && b>=7.7 && b<=7.9;   /* 136 × 0.8 = 108.8 ≈ 109; 108.8 × 72 = 7833.6 mg ≈ 7.8 g (109 × 72 = 7848 mg also ≈ 7.8) */
+  const allOk = aOk && bOk; S.challenge = S.challenge || allOk;
+  const hintA = (hasA && Math.abs(a-108)<0.01) ? '(א): כמעט! <span class="num">108.8</span> קרוב יותר ל־<span class="num">109</span> מאשר ל־<span class="num">108</span>.'
+    : (hasA && Math.abs(a-27.2)<0.1) ? '(א): זה מספר הנשאים שלא נקברו — <span class="num">20%</span>. השאלה היא על ה־<span class="num">80%</span> שכן.'
+    : (hasA && Math.abs(a-10880)<1) ? '(א): שכחתם ש־<span class="num">80%</span> זה <span class="num">0.8</span>, לא <span class="num">80</span>. חלקו ב־<span class="num">100</span>.'
+    : (hasA && Math.abs(a-170)<0.5) ? '(א): חילקתם ב־<span class="num">0.8</span> במקום לכפול. <span class="num">80%</span> מתוך <span class="num">136</span> חייב להיות פחות מ־<span class="num">136</span>.'
+    : '(א): רמז — <span class="math">136 × 0.8 = ?</span>, ואז עגלו.';
+  const hintB = (hasB && b>7800 && b<7900) ? '(ב): נכון — במיליגרם! עכשיו הפכו לגרם: בגרם יש <span class="num">1,000</span> מיליגרם.'
+    : (hasB && Math.abs(b-9.792)<0.05) ? '(ב): כפלתם את כל <span class="num">136</span> הנשאים. רק אלה שנקברו נכנסו לאדמה — השתמשו בתשובה של (א).'
+    : (hasB && b>78 && b<79) ? '(ב): קרוב — אבל חילקתם ב־<span class="num">100</span>. בגרם יש <span class="num">1,000</span> מיליגרם.'
+    : (hasB && b>0 && b<0.01) ? '(ב): חילקתם פעמיים. <span class="math">7848 ÷ 1000 = ?</span>'
+    : '(ב): רמז — <span class="math">(התשובה של א) × 72 = ?</span> מיליגרם, ואז <span class="math">? ÷ 1000</span> גרם.';
+  fb.innerHTML = allOk ? '<span class="pill-ok">מרשים.</span> (א) <span class="math">136 × 0.8 = 108.8</span>, כלומר בערך <span class="num">109</span> נשאים. (ב) <span class="math">109 × 72 = 7848</span> מיליגרם, ו־<span class="math">7848 ÷ 1000 ≈ 7.8</span> גרם. פחות משמונה גרם — בערך כמו שתי כפיות סוכר — של זרעים שנשתלו בלי שאדם אחד כרע על הברכיים. ועם זרעי מקור החסידה, על אותה אדמה שטוחה? <span class="math">136 × 0 = 0</span>. עכשיו פתחו את השאלה למחשבה שלמטה.'
+    : aOk ? '<span class="pill-ok">(א) נכון — בערך <span class="num">109</span> נשאים.</span> '+hintB
+    : bOk ? '<span class="pill-ok">(ב) נכון — כ־<span class="num">7.8</span> גרם.</span> '+hintA
+    : '<span class="pill-bad">עוד לא.</span> '+hintA+(hasB?' '+hintB:'');
+  WOW.emit('item', { id:'challenge', kind:'challenge', correct: allOk, attempt: wowTry('challenge') });
+}
+function checkNum(t){
+  if(t==='adv'){ const mr=+numAdvR.value, mn=+numAdv.value, fb=document.getElementById('numFbAdv');
+    if(numAdv.value==='' && numAdvR.value===''){ fb.innerHTML='<span class="pill-bad">השדות ריקים.</span> כתבו מספרים.'; fb.classList.add('show'); return; }
+    const hasD=numAdvR.value!=='', hasY=numAdv.value!=='';
+    const dOk=(hasD && Math.abs(mr-12)<0.01), yOk=(hasY && Math.abs(mn-20)<=1), sc = dOk&&yOk?2:((dOk||yOk)?1:0);   /* 2.4 cm = 24 mm; 24 ÷ 2 = 12 dewy nights; 4 five-day blocks (2 dry + 3 dewy) → 12 ÷ 3 × 5 = 20 */
+    S.num=Math.max(S.num||0, sc);
+    WOW.emit('item', { id:'num:adv', kind:'num', correct: dOk&&yOk, partial: sc, attempt: wowTry('num:adv') });
+    const hintD = (hasD && Math.abs(mr-1.2)<0.01) ? 'ב־(א): חילקתם סנטימטרים במילימטרים. קודם הפכו: <span class="num">2.4</span> ס״מ הם <span class="num">24</span> מ״מ.'
+      : (hasD && Math.abs(mr-48)<0.05) ? 'ב־(א): כפלתם. השאלה היא כמה צעדים של <span class="num">2</span> נכנסים ב־<span class="num">24</span> — מחלקים.'
+      : 'רמז ל־(א): <span class="num">2.4</span> ס״מ = <span class="num">24</span> מ״מ, ואז <span class="math">24 ÷ 2 = ?</span>';
+    const hintY = (hasY && Math.abs(mn-12)<0.01) ? 'ב־(ב): <span class="num">12</span> זה רק הלילות עם טל. יש גם לילות בלי טל, שבהם הזרע לא זז.'
+      : (hasY && Math.abs(mn-7.2)<0.1) ? 'ב־(ב): הפכתם את היחס. ב־<span class="num">5</span> לילות יש רק <span class="num">3</span> עם טל — לכן בסך הכול צריך <b>יותר</b> לילות, לא פחות.'
+      : (hasY && Math.abs(mn-60)<0.5) ? 'ב־(ב): כפלתם ב־<span class="num">5</span> ושכחתם לחלק ב־<span class="num">3</span>.'
+      : 'רמז ל־(ב): כל <span class="num">3</span> לילות עם טל "עולים" <span class="num">5</span> ימים ולילות. כמה קבוצות של <span class="num">3</span> יש ב־(א)? והלילה עם הטל השלישי הוא תמיד האחרון בקבוצה.';
+    fb.innerHTML = (dOk&&yOk) ? '<span class="pill-ok">מדויק!</span> (א) <span class="num">2.4</span> ס״מ = <span class="num">24</span> מ״מ, ו־<span class="math">24 ÷ 2 = 12</span> לילות עם טל. (ב) <span class="math">12 ÷ 3 = 4</span> קבוצות, ובכל קבוצה <span class="num">5</span> ימים ולילות: <span class="math">4 × 5 = 20</span>. והלילה ה־<span class="num">12</span> עם טל הוא בדיוק האחרון בקבוצה הרביעית. <span class="num">8</span> לילות יותר מ־<span class="num">12</span> — זה מה שעושים הלילות היבשים.'
+      : dOk ? '<span class="pill-ok">(א) נכון — <span class="num">12</span> לילות עם טל.</span> '+hintY
+      : yOk ? '<span class="pill-ok">(ב) נכון — <span class="num">20</span> ימים ולילות.</span> '+hintD
+      : '<span class="pill-bad">עוד לא.</span> '+hintD+(hasY?' '+hintY:'');
+    fb.classList.add('show'); return; }
+  const v=+document.getElementById(t==='younger'?'numYounger':'numOlder').value, fb=document.getElementById(t==='younger'?'numFbYounger':'numFbOlder');
+  if(t==='younger'){ const raw=document.getElementById('numYounger').value; const ok=Math.abs(v-20)<0.5; if(raw!=='') S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:younger', kind:'num', correct: ok, attempt: wowTry('num:younger') }); fb.innerHTML= (raw==='')?'<span class="pill-bad">השדה ריק.</span> כתבו מספר.':ok?'<span class="pill-ok">נכון!</span> <span class="math">10 × 2 = 20</span> מילימטרים — זה <span class="num">2</span> סנטימטרים, בערך רוחב של אגודל. מספיק עמוק כדי להתחבא מהציפורים.':(Math.abs(v-12)<0.5?'<span class="pill-bad">עוד לא.</span> חיברתם <span class="math">10 + 2</span>. אבל הזרע מתקדם <span class="num">2</span> מילימטרים <b>בכל</b> יום ולילה — עשר פעמים.':(Math.abs(v-5)<0.5?'<span class="pill-bad">עוד לא.</span> חילקתם. בכל יום ולילה הזרע מוסיף עוד <span class="num">2</span> — אז מכפילים.':(Math.abs(v-2)<0.5?'<span class="pill-bad">עוד לא.</span> <span class="num">2</span> זה רק יום ולילה אחד. כמה אחרי <span class="num">10</span>?':'<span class="pill-bad">עוד לא.</span> רמז: <span class="math">2 + 2 + 2 + …</span> עשר פעמים, או <span class="math">10 × 2 = ?</span>'))); }
+  else { const rawO=document.getElementById('numOlder').value; if(rawO===''){ fb.innerHTML='<span class="pill-bad">השדה ריק.</span> כתבו מספר.'; fb.classList.add('show'); return; } const ok=Math.abs(v-16)<0.01; S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:older', kind:'num', correct: ok, attempt: wowTry('num:older') }); fb.innerHTML= ok?'<span class="pill-ok">מדויק!</span> <span class="num">2.4</span> ס״מ = <span class="num">24</span> מ״מ, ו־<span class="math">24 ÷ 1.5 = 16</span> ימים ולילות. קצת יותר משבועיים.':(Math.abs(v-1.6)<0.01?'<span class="pill-bad">כמעט.</span> חילקתם סנטימטרים במילימטרים. קודם הפכו: <span class="num">2.4</span> ס״מ הם <span class="num">24</span> מ״מ.':(Math.abs(v-36)<0.01?'<span class="pill-bad">הפכתם.</span> כפלתם — אבל השאלה היא כמה צעדים של <span class="num">1.5</span> נכנסים ב־<span class="num">24</span>. מחלקים.':(Math.abs(v-3.6)<0.01?'<span class="pill-bad">עוד לא.</span> כפלתם <span class="math">2.4 × 1.5</span>. הפכו למילימטרים וחלקו.':'<span class="pill-bad">עוד לא.</span> רמז: <span class="math">24 ÷ 1.5 = ?</span>'))); }
+  fb.classList.add('show'); }
+
+/* ---------- dictation ---------- */
+let rec=null, recOn=false;
+function toggleDictation(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg.textContent='ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד. (עובד בכרום ובאדג׳.)'; return; }
+  if(recOn){ rec.stop(); return; }
+  rec = new SR(); rec.lang='he-IL'; rec.interimResults=true; rec.continuous=true; const base=explain.value? explain.value.trim()+' ' : '';
+  rec.onresult=e=>{ let fin='', tmp=''; for(const r of e.results){ (r.isFinal?fin+=r[0].transcript+' ':tmp+=r[0].transcript); } explain.value=base+fin+tmp; };
+  rec.onerror=e=>{ micMsg.textContent = e.error==='not-allowed'||e.error==='service-not-allowed' ? 'אין הרשאה למיקרופון כאן — אפשר להקליד את ההסבר.' : 'ההקלטה נעצרה ('+e.error+'). אפשר לנסות שוב או להקליד.'; stopRec(); };
+  rec.onend=stopRec;
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micMsg.textContent='מקליט... דברו ברור, ולחצו שוב כדי לעצור.'; }catch(err){ micMsg.textContent='לא הצלחנו להתחיל הקלטה — אפשר להקליד.'; }
+}
+function stopRec(){ recOn=false; micBtn.classList.remove('rec'); if(micMsg.textContent.startsWith('מקליט')) micMsg.textContent='ההקלטה נעצרה. אפשר לערוך את הטקסט.'; }
+
+
+/* ---------- explain-back grading ---------- */
+const RUBRIC=[
+  'כתבתי שלזרע יש שני זיפים, ושהם נפתחים ביום היבש ונסגרים בלילה הלח — שוב ושוב.',
+  'הסברתי שאין בזיפים שרירים: מה שמזיז אותם הוא המים שנכנסים ויוצאים (הלחות).',
+  'כתבתי שהשערות הזעירות מצביעות הרחק מהחוד, ולכן הזרע יכול לזוז רק פנימה ולא חזרה.',
+  'הסברתי למה הזיף מתכופף: הוא בנוי משתי שכבות, ורק אחת מהן מתקצרת כשהיא מתייבשת.',
+  'הוספתי פרט מדויק: אהרנסון מזכרון יעקב, <span class="num">1906</span>; "אם החיטה"; רבקה אלבאום; אצטרובל; או נשא הזרעים מעץ.',
+];
+const MODEL='לזרע של חיטת הבר יש שני זיפים ארוכים. ביום, כשהאוויר יבש, הם מתכופפים ונפתחים לצדדים, ובלילה, כשיורד טל, הם מתיישרים ומתקרבים — שוב ושוב, כמו ידיים של שחיין. אין בהם שרירים: כל זיף בנוי משתי שכבות של סיבי תאית, ואחת מהן מתקצרת כשהיא מתייבשת והשנייה כמעט לא, ולכן הזיף חייב להתכופף. על הזיפים יש שערות זעירות שמצביעות הרחק מהחוד: כשהזרע נדחף קדימה הן מחליקות, וכשהוא נמשך אחורה הן ננעצות באדמה. כך כל הלוך־וחזור הופך לצעד קטן פנימה, ואחרי הרבה ימים ולילות הזרע קבור, מוגן מהציפורים ומהשמש, ומחכה לגשם. את חיטת הבר מצא אהרן אהרנסון מזכרון יעקב בגליל, בשנת <span class="num">1906</span>.';
+
+/* ---------- AI backend: the Claude viewer's `sample` capability (the parent's review copy) or the ארטו proxy (public site) ---------- */
+let samplePromise = IN_CLAUDE ? window.claude.use('sample').catch(()=>null) : Promise.resolve(null);
+const PX = {
+  key:'wow-arto',
+  load(){ try{ const d=JSON.parse(localStorage.getItem(this.key)||'null'); return d&&d.token&&(Date.now()-d.at<5*3600e3)?d:null; }catch(e){ return null; } },
+  save(d){ try{ localStorage.setItem(this.key, JSON.stringify(d)); }catch(e){} },
+  async post(path, body, timeoutMs){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), timeoutMs||30000);
+    let r; try{ r=await fetch(PROXY.url.replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal}); }
+    catch(e){ const err=new Error('network'); err.code='network'; throw err; }
+    finally{ clearTimeout(timer); }
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(!r.ok){ const err=new Error(j.error||('http_'+r.status)); err.code=j.error||('http_'+r.status); err.data=j; throw err; }
+    return j;
+  },
+  async token(fresh){
+    const d=this.load(); if(d && !fresh) return d.token;
+    const j = PROXY.app ? await this.post('/session',{kidToken:RT.kidToken||'', edition_n:EDITION.n}, 12000) : await this.post('/session',{password:gatePw()}, 12000);
+    this.save({token:j.token, at:Date.now()}); this.meter(j); return j.token;
+  },
+  meter(j){ if(!j || typeof j.remaining!=='number') return; const el=document.getElementById('artoLeft'); if(!el) return;
+    const n=j.remaining; el.hidden = !(n<=5); el.textContent = n<=0 ? 'ארטו סיים להיום' : n===1 ? 'עוד שאלה אחת להיום' : 'עוד '+n+' שאלות להיום'; },
+  async chat(system, messages, max_tokens){
+    const call = async tok => { const j = PROXY.app ? await this.post('/chat',{token:tok, messages}, 40000) : await this.post('/chat',{token:tok, system, messages, max_tokens}, 40000); this.meter(j); return j.text; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  },
+  async grade(explanation){                       // app mode only: the server owns the grading prompt (lesson context + rubric)
+    const call = async tok => { const j=await this.post('/grade',{token:tok, explanation}, 40000); this.meter(j); return j; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  }
+};
+const AI = {
+  mode:null,
+  async init(){ if(this.mode) return this.mode; const s=await samplePromise; this.mode = s?'sample':(PROXY.url?'proxy':'none'); return this.mode; },
+  async chat(system, history, onText){            // history: [{role,content}…], last one is the user's
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; const turns=[{role:'user', content: system+'\n\n(ענה ישירות לשאלת הילד/ה שלהלן.)\n\n'+history[0].content}, ...history.slice(1)]; const r=await s(turns,{modelTier:'default', cache:false, onText:({text})=>onText&&onText(text)}); return r.text; }
+    if(m==='proxy') return await PX.chat(system, history, 600);
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  },
+  async grade(explanation, prompt){              // explain-it-back: the app grades server-side; the kit modes build the prompt here
+    const m=await this.init();
+    if(m==='proxy' && PROXY.app) return await PX.grade(explanation);
+    return await this.json(prompt);
+  },
+  async json(prompt){
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; return await s.json(prompt,{modelTier:'quick', cache:false}); }
+    if(m==='proxy'){ const t=await PX.chat('אתה מחזיר JSON תקין בלבד — בלי טקסט לפני או אחרי, בלי סימוני קוד.', [{role:'user', content:prompt}], 400); const mm=t.match(/\{[\s\S]*\}/); return JSON.parse(mm?mm[0]:t); }
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  }
+};
+function artoError(e){
+  const c=e&&e.code;
+  if(c==='daily_limit') return 'ארטו כבר ענה על הרבה שאלות היום, ועכשיו הוא נח. מחר הוא חוזר! בינתיים אפשר לשאול את אבא או אמא.';
+  if(c==='cap' && e.data && e.data.demo) return 'ההדגמה נותנת '+(e.data.cap||3)+' שאלות. עם הרשמה, ארטו עונה לילדים עד 30 שאלות ביום — והשיעור תמיד חינם.';
+  if(c==='cap') return (e.data&&e.data.subscribed) ? 'ארטו סיים להיום — נמשיך מחר.' : 'ארטו ענה על '+((e.data&&e.data.cap)||3)+' שאלות היום. רוצה עוד? ההורים יכולים להפעיל אותו.';
+  if(c==='off_closed') return 'ארטו חוזר מחר עם השיעור הבא.';
+  if(c==='bad_kid'||c==='no_kid') return 'הקישור הזה לא מזוהה — בקשו מההורים קישור חדש.';
+  if(c==='session_limit') return 'ארטו צריך הפסקה — נסו שוב עוד כמה דקות.';
+  if(c==='wrong_password'||c==='password_not_configured') return 'משהו לא מסתדר עם סיסמת הכניסה — אמרו לאבא.';
+  if(c==='too_many_attempts') return 'יותר מדי ניסיונות — נסו שוב בעוד שעה.';
+  if(c==='network') return 'אין חיבור לארטו — בדקו את האינטרנט ונסו שוב.';
+  if(c==='rate_limited'||c==='upstream_error') return 'ארטו צריך לנוח דקה — נסו שוב עוד רגע.';
+  if(c==='cancelled') return 'בוטל.';
+  if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='no_ai') return 'ארטו לא זמין בדפדפן הזה.';
+  return 'משהו השתבש ('+(c||'שגיאה')+'). נסו שוב.';
+}
+const ARTO_OFF = c => ['daily_limit','cap','off_closed','bad_kid','no_kid','wrong_password','password_not_configured','too_many_attempts','not_granted','sampling_disabled','capability_disabled','no_ai'].includes(c);
+async function gradeExplain(){
+  const txt=explain.value.trim(); S.explainText=txt; const fb=document.getElementById('explainFb'); fb.classList.add('show');
+  if(txt.length<15){ fb.innerHTML=G('כתוב או הקלט עוד קצת — לפחות שני משפטים. אתה יודע את זה!','כתבי או הקליטי עוד קצת — לפחות שני משפטים. את יודעת את זה!'); return; }
+  explainBtn.disabled=true; fb.innerHTML='בודקים את ההסבר...'; S.explainGraded=true;
+  const mode = await AI.init();
+  if(mode!=='none'){
+    try{
+      /* lint-ignore: math */
+      const who = (F()?'ילדה בכיתה '+KID().grade+' (בת '+KID().age+')':'ילד בכיתה '+KID().grade+' (בן '+KID().age+')') + (KID().level==='advanced'?' — ברמה מתקדמת: דרוש/י הסבר מלא של המנגנון: שני הזיפים נפתחים באוויר היבש ונסגרים בלחות (תנועה היגרוסקופית, בלי שרירים ובלי אנרגיה של הצמח — האנרגיה מהשמש והטל); הכיפוף נובע משתי שכבות של סיבי תאית בסידור שונה, שאחת מהן משנה אורך עם הלחות והשנייה כמעט לא (דו־שכבה); השערות מצביעות הרחק מהחוד ופועלות כרצ׳ט, ולכן תנועה הלוך־וחזור הופכת לתנועה בכיוון אחד — פנימה; ולא רק "הזרע זז" בלי הסיבה':'')
+      /* lint-ignore: math */
+      const prompt = 'את/ה מורה חם/ה ומעודד/ת ל'+who+'. הילד/ה למד/ה היום על "אם החיטה — והסוד של שני הזיפים". הרעיונות המרכזיים: (1) אהרן אהרנסון (1876–1919), שגדל בזכרון יעקב, מצא ב־1906 בגליל העליון (ליד ראש פינה ובמורדות החרמון) את חיטת הבר, "אם החיטה" — הצמח הפראי שממנו באה החיטה המתורבתת; גרגרים ראשונים נאספו ב־1855 ליד החרמון ושכבו באוסף בווינה; (2) השיבולת של חיטת הבר מתפרקת כשהיא מבשילה, וכל זרע נופל לאדמה עם שני זיפים (מלענים); (3) הזיפים נפתחים לצדדים כשהאוויר יבש (יום) ומתיישרים ומתקרבים כשהוא לח (לילה, טל) — תנועה היגרוסקופית, בלי שרירים; רבקה אלבאום ועמיתיה (Science, 2007) הראו שהזרע נכנס עמוק יותר בכל מחזור של יבש ולח; (4) הזיף מתכופף כי הוא בנוי משתי שכבות של סיבי תאית בסידור שונה — באחת הסיבים לאורך והאורך כמעט לא משתנה, באחרת הם מבולגנים והיא משנה אורך — דו־שכבה, כמו באצטרובל ובניסוי נייר וסלוטייפ; (5) שערות זעירות (מסיליקה) מצביעות הרחק מהחוד ופועלות כרצ׳ט: הזרע זז רק פנימה; בלי שערות הוא היה זז הלוך וחזור במקום; (6) מקור החסידה קודח בסיבוב של זיף מתפתל; ב־2023 צוות של לינינג יאו (קרנגי מלון) בנה נשא זרעים מפורניר עם שלושה זנבות — כ־80% הצלחה על אדמה שטוחה, לעומת 0% לזרע הטבעי; (7) החקלאים הראשונים (לפני כ־10,000 שנה) בחרו בלי להתכוון בשיבולים שלא מתפרקות, ולכן החיטה של היום לא שותלת את עצמה. חישובי המבחן: צעיר — 10 × 2 = 20 מ״מ; בוגר — 24 ÷ 1.5 = 16 ימים ולילות; מתקדם — 24 ÷ 2 = 12 לילות עם טל, ו־12 ÷ 3 × 5 = 20 ימים ולילות; אתגר — 136 × 0.8 ≈ 109 נשאים, ו־109 × 72 = 7848 מ״ג ≈ 7.8 גרם.\n\nההסבר של הילד/ה:\n"""'+txt+'"""\n\nהחזר/י JSON בלבד, בלי טקסט נוסף: {"stars": 1|2, "praise": "משפט אחד ספציפי על מה שהיה טוב בהסבר", "missing": ["רעיון חסר או לא מדויק, בקצרה"], "tip": "משפט אחד מעודד שמכוון להשלמה"}. missing: עד 2 פריטים, יכול להיות ריק. stars: 2 אם ההסבר כולל גם מה מזיז את הזרע (הזיפים נפתחים ונסגרים עם היובש והלחות, בלי שרירים) וגם למה הוא זז רק פנימה (השערות שמצביעות לאחור ולא נותנות לו לחזור); 1 אם יש רק אחד מהשניים או רק חלק. הסבר שאומר שלזרע יש שרירים, שהוא "רוצה" או "מחליט", או שהרוח קוברת אותו — לתקן בעדינות. כתוב/כתבי בעברית פשוטה ובגובה העיניים, '+(F()?'בלשון נקבה':'בלשון זכר')+', בלי להעליב. חישובים כותבים משמאל לימין.';
+      const r = await AI.grade(txt, prompt);
+      WOW.emit('item', { id:'explain', kind:'explain', stars: Math.max(1,Math.min(2,Number(r&&r.stars)||1)), graded:'ai', attempt: wowTry('explain') });
+      const stars=Math.max(1,Math.min(2,+r.stars||1)); S.explain=stars;
+      fb.innerHTML='<div class="stars">'+'★'.repeat(stars)+'<span class="off">'+'★'.repeat(2-stars)+'</span></div><p style="margin:8px 0"><b>'+fmtBot(r.praise||'')+'</b></p>'+(r.missing&&r.missing.length?'<p style="margin:0 0 8px">מה עוד אפשר להוסיף: '+r.missing.map(fmtBot).join(' · ')+'</p>':'')+'<p class="small" style="margin:0">'+fmtBot(r.tip||'')+'</p><details style="margin-top:10px"><summary>ההסבר של המורה</summary><p>'+MODEL+'</p></details>';
+      explainBtn.textContent='נבדק'; return;
+    }catch(e){ /* fall through to the self-check rubric */ }
+  }
+  fb.innerHTML='<p style="margin:0 0 8px">'+G('קרא את ההסבר שלך, וסמן מה כתבת:','קראי את ההסבר שלך, וסמני מה כתבת:')+'</p>'+RUBRIC.map((r,i)=>'<label class="chk"><input type="checkbox" data-r="'+i+'" onchange="rubricChange()"><span>'+r+'</span></label>').join('')+'<div class="stars" id="rubStars"><span class="off">★★</span></div><details style="margin-top:10px"><summary>ההסבר של המורה — להשוואה</summary><p>'+MODEL+'</p></details>';
+  explainBtn.textContent='נבדק';
+}
+function rubricChange(){
+  const n=[...document.querySelectorAll('#explainFb input:checked')].length, need = S.track==='younger' ? 3 : 4;
+  S.explain = n>=need ? 2 : n>=2 ? 1 : 0;
+  WOW.emit('item', { id:'explain', kind:'explain', stars: S.explain, graded:'rubric', attempt: wowTry('explain') });
+  rubStars.innerHTML='★'.repeat(S.explain)+'<span class="off">'+'★'.repeat(2-S.explain)+'</span>';
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const mcq=Object.values(S.mcq).filter(Boolean).length, order=S.orderScore||0, num=S.num||0, ex=S.explain||0, chal = (S.track==='older' && S.challenge) ? 2 : 0;
+  const total=mcq+order+num+ex+chal, max=MCQ_N+1+2+2+(S.track==='older'?2:0), pct=Math.round(total/max*100);
+  goTo(10);
+  const ring=document.getElementById('ring'); setTimeout(()=>{ ring.style.setProperty('--p',pct); },50); ringTxt.textContent=pct+'%';
+  wowMeter.style.width='0'; setTimeout(()=>{ wowMeter.style.width=Math.max(30,pct)+'%'; },300);
+  const name=NAME();
+  resTitle.textContent = pct>=80?name+', '+G('בוטנאי אמיתי','בוטנאית אמיתית')+' — בדיוק כמו אהרנסון!':pct>=60?name+', הזרע שלך כבר באדמה!':name+', כל זרע נכנס צעד אחרי צעד!';
+  resLine.innerHTML='<b class="num">'+total+'</b> מתוך '+max+' נקודות.';
+  resDetail.innerHTML='שאלות: <span class="math">'+mcq+'/'+MCQ_N+'</span> · סידור: <span class="math">'+order+'/1</span> · חישוב: <span class="math">'+num+'/2</span> · ההסבר שלי: <span class="math">'+ex+'/2</span>'+(S.track==='older'?' · האתגר: <span class="math">'+chal+'/2</span>'+(S.challenge?'':' · <button class="btn small ghost" onclick="goTo(5)">האתגר בפרק 5 עוד פתוח</button>'):'');
+  const target=3;                                                       // it crawls in by itself, with its two awns
+  const diff = S.guess ? (S.guess===target ? 0 : 9) : 9;               // 0 = the right answer
+  if(!S.guess){ resGuess.innerHTML='לא ניחשתם בהתחלה. התשובה: <b>הזרע זוחל פנימה בעצמו</b> — הזיפים נפתחים ונסגרים עם הלחות, והשערות נותנות לו לזוז רק פנימה.'; }
+  else if(S.guess===target){ resGuess.innerHTML='בהתחלה ניחשתם <b>שהזרע זוחל פנימה בעצמו</b> — וקלעתם. ועכשיו גם יודעים איך: יום יבש, לילה לח, שתי שכבות ושערות שעובדות כמו רצ׳ט.'; }
+  else { resGuess.innerHTML='בהתחלה ניחשתם: <b>'+fmtSigns(S.guess)+'</b>. התשובה: הזרע זוחל פנימה בעצמו — הזיפים נפתחים ונסגרים עם הלחות, והשערות נותנות לו לזוז רק פנימה.'; }
+  S.result={total,max,pct};
+
+  /* completion gate & password vault */
+  const todo = [
+    [Object.keys(S.mcq).length>=MCQ_N, 'לענות על כל '+MCQ_N+' השאלות'],
+    [S.orderScore!==null, 'לבדוק את סידור השלבים'],
+    [S.num!==null, 'לפתור את שאלת החישוב'],
+    [S.explainGraded, 'לכתוב או להקליט הסבר ולבדוק אותו'],
+  ];
+  const complete = todo.every(t=>t[0]);
+  const vault=document.getElementById('vault');
+  if(complete){
+    vault.classList.add('open'); vaultLock.textContent='🔓';
+    vaultTitle.textContent='הסיסמה הסודית של היום היא:';
+    /* in the app the secret never travels in the page: it arrives with the server's answer to the completion */
+    vaultBody.innerHTML='<div class="pw">'+((RT&&RT.kidToken)?'…':esc(decodePw()))+'</div><p class="small" style="margin:0">'+G('ספר','ספרי')+' אותה לאבא או לאמא — הם יודעים מה היא פותחת. הסיסמה מתחלפת כל יום.</p>';
+  } else {
+    vault.classList.remove('open'); vaultLock.textContent='🔒';
+    vaultTitle.textContent='הסיסמה הסודית של היום עדיין נעולה';
+    vaultBody.innerHTML='<p style="margin:0 0 6px">כדי לפתוח אותה צריך לסיים את כל המבחן:</p><div class="todo">'+todo.map(t=>'<span class="'+(t[0]?'ok':'no')+'">'+(t[0]?'✓ ':'○ ')+t[1]+'</span>').join('')+'</div><div style="margin-top:12px"><button class="btn small" onclick="goTo(9)">חזרה למבחן</button></div>';
+  }
+
+  /* XP & level (same formula the nightly bot uses) */
+  const st = STATS[S.kid]||{streak:0,best:0,xp:0,badges:[]};
+  const streakAfter = (complete && !LATE) ? st.streak+1 : st.streak;
+  const xpBase = total*10, xpDone = complete?20:0, xpStreak = (complete && !LATE)?Math.min(50, streakAfter*5):0, xpToday = xpBase+xpDone+xpStreak;
+  document.getElementById('xpToday').textContent='+'+xpToday;
+  xpDetail.innerHTML='<span class="math">'+total+' × 10 = '+xpBase+'</span> על הנקודות'+(complete?' · <span class="math">+20</span> על סיום המבחן'+(LATE?' · השלמה מאוחרת — בלי בונוס רצף':' · <span class="math">+'+xpStreak+'</span> בונוס רצף'):' · (בונוס מחכה למי שמסיים את המבחן)');
+  const xpTotal = st.xp+xpToday, lv=levelFor(xpTotal,F()), prevLv=levelFor(st.xp,F());
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (xpTotal-LEVELS[lv.i][0]) : 1;
+  setTimeout(()=>{ xpBar.style.width=Math.round(into/span*100)+'%'; },200);
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+xpTotal+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-xpTotal)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!')+(lv.i>prevLv.i?' — <b>עלית רמה היום!</b>':'');
+
+  /* streak: last 7 days, labelled by day of month */
+  streakLine.innerHTML = LATE ? 'זה גיליון מ־<b class="num">'+EDITION.date.split('-').reverse().join('.')+'</b>. השלמה מאוחרת נותנת XP, אבל לא נספרת ברצף — הרצף נבנה מהגיליון של היום.' : complete ? '<b class="num">'+streakAfter+'</b> '+(streakAfter===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">'+st.streak+'</b> · היום עוד לא נספר — '+G('סיים','סיימי')+' את המבחן.';
+  const row=document.getElementById('streakRow'); row.innerHTML=''; row.hidden=LATE;
+  const base=new Date(EDITION.date+'T12:00:00');
+  for(let i=6;i>=0;i--){ const d=new Date(base); d.setDate(base.getDate()-i); const s=document.createElement('span'); const hit = i===0 ? complete : (i<=st.streak); s.innerHTML='<span>'+(i===0?'היום':d.getDate()+'.'+(d.getMonth()+1))+'</span>'; if(hit) s.classList.add('hit'); if(i===0) s.classList.add('today'); row.appendChild(s); }
+  const nextMilestone=[3,7,14,30,100].find(m=>m>streakAfter);
+  streakNext.textContent = LATE ? '' : complete ? (nextMilestone?'עוד '+(nextMilestone-streakAfter)+' ימים לתג "רצף '+nextMilestone+'". מחר יש גיליון חדש!':'רצף אגדי.') : '';
+
+  /* badges */
+  const earned=[];
+  if(complete && !LATE && st.streak===0) earned.push(['1','היום הראשון']);
+  if(mcq===MCQ_N) earned.push(['✓','בלי טעויות']);
+  if(ex===2) earned.push(['★','המורה']);
+  if(diff<0.15) earned.push(['≈','ניחוש חד']);
+  if(S.track==='older' && S.challenge) earned.push(['Σ','האתגר']);
+  if(complete && !LATE && [3,7,14,30,100].includes(streakAfter)) earned.push(['🔥','רצף '+streakAfter]);
+  badgesTitle.textContent='תגים שזכית בהם היום';
+  const bb=document.getElementById('badges'); bb.innerHTML = earned.map(b=>'<span class="badge new"><span class="dot">'+b[0]+'</span>'+b[1]+'</span>').join('');
+  badgeNone.textContent = earned.length? '' : 'עוד לא — תגים מחכים למי שמסיים בלי טעויות, מסביר כמו מורה, או שומר על רצף.';
+  S.game={complete, xpToday, streakAfter, badges:earned.map(b=>b[1])};
+  WOW.emit('finish', { score: total, max, complete });
+  reportCompletion();
+
+  /* one-tap report to the parent */
+  mailBtn.href = 'mailto:'+EDITION.parent+'?'+(KID().cc?'cc='+encodeURIComponent(KID().cc)+'&':'')+'subject='+encodeURIComponent('שורשים וכנפיים #'+EDITION.n+' · סיום · '+name)+'&body='+encodeURIComponent(summaryText());
+}
+function summaryText(){
+  const r=S.result||{total:0,max:9,pct:0}, g=S.game||{};
+  return 'שורשים וכנפיים #'+EDITION.n+' · '+EDITION.title+'\n'+NAME()+': '+r.total+'/'+r.max+' נקודות ('+r.pct+'%)'+(g.complete?' · המבחן הושלם ✓':' · המבחן לא הושלם')+'\nXP היום: +'+(g.xpToday||0)+(g.badges&&g.badges.length?' · תגים: '+g.badges.join(', '):'')+'\nהניחוש שלי (איך הזרע נכנס לאדמה?): '+(S.guess?fmtSigns(S.guess):'—')+' (התשובה: הוא זוחל פנימה בעצמו)\n'+(S.explainText?'ההסבר שלי: '+S.explainText+'\n':'')+'\n'+EDITION.code+'|'+(S.kid||'')+'|'+r.total+'|'+r.max+'|'+(g.complete?'done':'partial')+(LATE?'|late':'');
+}
+async function copyResults(){
+  const txt=summaryText();
+  try{ await navigator.clipboard.writeText(txt); toast('הועתק! אפשר להדביק בוואטסאפ לאבא.'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('הועתק!');}catch(err){ toast('לא הצלחנו להעתיק — צלמו מסך!'); } ta.remove(); }
+}
+
+/* ---------- the app: completion POST (replaces the email hack), queued in localStorage when offline ---------- */
+const CQ_KEY='wow-cq';
+function cqLoad(){ try{ return JSON.parse(localStorage.getItem(CQ_KEY)||'[]'); }catch(e){ return []; } }
+function cqSave(q){ try{ localStorage.setItem(CQ_KEY, JSON.stringify(q.slice(-20))); }catch(e){} }
+async function postCompletion(body){
+  const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 10000);
+  try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/complete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status>=500 || r.status===0) throw new Error('server'); return { ok:r.ok, j }; }
+  finally{ clearTimeout(timer); }
+}
+async function flushQueue(){ if(!(RT&&RT.kidToken)) return; const q=cqLoad(); if(!q.length) return; const rest=[]; for(const b of q){ try{ await postCompletion(b); }catch(e){ rest.push(b); } } cqSave(rest); }
+function reportCompletion(){
+  if(!(RT&&RT.kidToken) || !S.result) return;
+  const g=S.game||{}, r=S.result;
+  const body={ token:RT.kidToken, edition_n:EDITION.n, score:r.total, max:r.max, complete:!!g.complete, late:LATE, challenge:!!S.challenge, client_at:new Date().toISOString() };
+  if(RT.profile && RT.profile.keep_explanations && S.explainText) body.answers={ explain:S.explainText };
+  postCompletion(body).then(({ok,j})=>{ if(ok && j && j.stats) applyServerStats(j); }).catch(()=>{ const q=cqLoad(); q.push(body); cqSave(q); const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה במכשיר ותישלח כשיהיה חיבור.'; } const pwEl=document.querySelector('.vault .pw'); if(pwEl && pwEl.textContent==='…') pwEl.textContent='הסיסמה תופיע כשיהיה חיבור'; });
+}
+function applyServerStats(j){   // the server's truth wins on the results screen (streak derived from completions, XP awarded once)
+  const st=j.stats, lv=levelFor(st.xp,F());
+  const pwEl=document.querySelector('.vault .pw'); if(pwEl && j.password) pwEl.textContent=j.password;
+  if(typeof j.xp_awarded==='number' && j.xp_awarded>=0) document.getElementById('xpToday').textContent='+'+j.xp_awarded;
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (st.xp-LEVELS[lv.i][0]) : 1;
+  xpBar.style.width=Math.round(into/span*100)+'%';
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+st.xp+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-st.xp)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!');
+  if(!LATE){ streakLine.innerHTML = st.streak>0 ? '<b class="num">'+st.streak+'</b> '+(st.streak===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">0</b> · '+G('סיים','סיימי')+' את המבחן כדי להתחיל רצף.';
+    const row=document.getElementById('streakRow'); [...row.children].forEach((s,i)=>{ const back=6-i; s.classList.toggle('hit', back===0 ? !!(S.game&&S.game.complete) : back<=st.streak-(S.game&&S.game.complete?1:0)); }); }
+  if(Array.isArray(j.new_badges) && j.new_badges.length){ const bb=document.getElementById('badges'); const have=new Set([...bb.querySelectorAll('.badge')].map(b=>b.textContent.trim())); j.new_badges.forEach(b=>{ if(!have.has(b)){ const s=document.createElement('span'); s.className='badge new'; s.innerHTML='<span class="dot">★</span>'+esc(b); bb.appendChild(s); } }); badgeNone.textContent=''; }
+  const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה. ההורים רואים אותה בלוח.'; }
+}
+
+/* ---------- the app: profile bootstrap ---------- */
+async function bootFromRuntime(){
+  if(!RT) return;
+  document.body.dataset.runtime = RT.kidToken ? 'app' : 'demo';
+  if(!RT.kidToken){ const dl=document.getElementById('demoLevel'); if(dl) dl.hidden=false; return; }
+  const status=document.getElementById('rtStatus'); if(status){ status.hidden=false; status.textContent='טוענים את הפרופיל…'; }
+  let p = RT.profile || null;
+  if(!p){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 8000);
+    try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken}),signal:ac.signal}); if(r.ok) p=await r.json(); }
+    catch(e){} finally{ clearTimeout(timer); }
+  }
+  if(p && p.kid){
+    RT.profile = p;
+    const id = p.kid.id || 'me';
+    setKids({ [id]: kidFromProfile(p.kid) }); STATS[id] = Object.assign({ streak:0, best:0, xp:0, badges:[] }, p.stats||{});
+    buildPicker(); pickKid(id); if(status) status.hidden=true;
+  } else {
+    /* offline profile: the lesson still works; standard level, no assistant, completion queued */
+    setKids({ me: kidFromProfile({ name:(RT.name||'אורח/ת'), feminine:!!RT.feminine, age:'', grade:'', level:'standard' }) }); STATS.me={ streak:0, best:0, xp:0, badges:[] };
+    buildPicker(); pickKid('me'); PROXY.url=''; if(status){ status.hidden=false; status.textContent='אין חיבור לשרת כרגע — אפשר ללמוד; התוצאה תישמר במכשיר ותישלח אחר כך.'; }
+  }
+  flushQueue();
+}
+function demoLevelChange(){ const gi=+document.getElementById('demoGrade').value, g=GRADES_HE[gi]||'ה', lv=['support','standard','advanced'][+document.getElementById('demoLevelSel').value]||'standard';
+  document.getElementById('demoGradeOut').textContent=g; document.getElementById('demoLevelOut').textContent=LEVEL_HE[lv];
+  Object.keys(KIDS).forEach(id=>{ const k=KIDS[id]; Object.assign(k, kidFromProfile({ name:k.name, feminine:k.f, age:String(7+gi), grade:g, level:lv })); }); buildPicker(); if(S.kid){ const id=S.kid; S.kid=null; S.started=false; pickKid(id); } }
+
+
+/* ---------- Arto, the assistant ---------- */
+/* lint-ignore: math */
+const LESSON_CONTEXT = 'השיעור של היום: "אם החיטה — והסוד של שני הזיפים", מהדורה 76, י״ט בכסלו תשפ״ז (יום ראשון, 29 בנובמבר 2026). נושא: ביולוגיה (פיזור זרעים, חיטת הבר וביות החיטה), פיזיקה והנדסה (תנועה היגרוסקופית, דו־שכבה, רצ׳ט, חיקוי הטבע), היסטוריה (אהרן אהרנסון, ראשית החקלאות) ומתמטיקה (קצב × זמן, יחידות, אחוזים), עם קשר לישראל (זכרון יעקב, הגליל, עתלית, אוהלו שעל הכנרת). העובדות: אהרן אהרנסון נולד ב־21 במאי 1876 בבקאו, רומניה; בגיל שש עלה עם משפחתו, שהייתה ממייסדי זכרון יעקב; למד חקלאות בצרפת; ב־1855 אסף החוקר תיאודור קוטשי ליד החרמון שעורת בר ובתוכה כמה גרגרים של חיטת בר, שנשמרו באוסף צמחים בווינה; הבוטנאי הגרמני פרידריך קרניקה זיהה אותם ושלח את אהרנסון לחפש; ב־1906 מצא אהרנסון את חיטת הבר (Triticum dicoccoides) בגליל העליון — המקורות מזכירים את ראש פינה ואת מורדות החרמון — וקרא לה "אם החיטה"; ב־1909 הקים תחנת ניסיונות חקלאית בעתלית; נהרג בתאונת מטוס ב־1919; בית אהרנסון בזכרון יעקב הוא מוזיאון. חיטת הבר היא האב הקדמון של רוב החיטה המתורבתת (חיטת הלחם — כ־95% מהחיטה שאוכלים — וחיטת הדורום). באוהלו שעל שפת הכנרת נמצאו גרגרי חיטת בר שנאספו לפני כ־20,000 שנה (המקורות: 19,000–23,000); הביות התחיל לפני כ־10,000 שנה בסהר הפורה. לחיטת הבר שיבולת שבירה שמתפרקת כשהיא מבשילה (בסוף האביב), ולחיטה המתורבתת שיבולת קשיחה שמחכה לקציר; החקלאים בחרו בלי להתכוון בשיבולים שלא מתפרקות; כמה זמן זה לקח — נתון במחלוקת (מאות עד אלפי שנים). יחידת הפיזור: זרע עם שני זיפים (מלענים). רבקה אלבאום, ליירון זלצמן, אינגו בורגרט ופטר פראצל (מכון מקס פלאנק לקולואידים ולממשקים, גרמניה; Science, מאי 2007) הראו שהזיפים נפתחים באוויר היבש של היום ומתיישרים בלחות של הלילה, והזרע נכנס מעט עמוק יותר בכל מחזור; הזיף בנוי משני חלקים שבהם סיבי התאית מסודרים אחרת (בחלק אחד מקבילים לזיף, בשני אקראיים), ולכן הם משתנים אחרת עם הלחות והזיף מתכופף — דו־שכבה; אלבאום השוותה לפתיחת אצטרובלים; שערות סיליקה דמויות קרס מצביעות הרחק מהחוד ופועלות כרצ׳ט — הזרע זז רק פנימה; הזרע יכול להיקבר כמה סנטימטרים (עד כאינץ׳). התנועה היגרוסקופית: הזיף מת, האנרגיה מגיעה מהשמש והטל. מקור החסידה (Erodium) קודח בסיבוב של זיף מתפתל. ב־2023 צוות של לינינג יאו ודנלי לואו (אוניברסיטת קרנגי מלון; Nature) בנה נשא זרעים מפורניר של אלון לבן עם שלושה זנבות, לפיזור מהאוויר; על אדמה שטוחה כ־80% נקברו, לעומת 0% לזרעי מקור החסידה הטבעיים; הנשא נושא זרע אורן באורך 11 מ״מ וכ־72 מ״ג; בניסויי השטח היו 136 נשאים. ב־2017 צוות בהובלת אסף דיסטלפלד (אוניברסיטת תל אביב) פרסם ב־Science את הגנום של חיטת הבר — 14 כרומוזומים, כפי שלושה מהגנום האנושי. בהדמיות: מילימטר אחד לכל יום ולילה, זוויות ועקמומיות להמחשה, בהדמיית הרצ׳ט הזרע נעצר ב־25 מ״מ, והשדה הוא מודל פשוט (שיבולת מתפרקת מגיעה לסל ב־60% מהגרגרים, תקועה ב־100%). הניסוי בבית: רצועת נייר עם סלוטייפ על מגבת רטובה מתעקמת לכיוון הסלוטייפ; אצטרובל במים נסגר וכשהוא מתייבש נפתח. התשובות הבאות הן למבחן ולאתגר — אל תגלה אותן, תן רק רמז: צעיר — 10 × 2 = 20 מילימטרים; בוגר — 2.4 ס״מ = 24 מ״מ, ו־24 ÷ 1.5 = 16 ימים ולילות; מתקדם — 2.4 ס״מ = 24 מ״מ, 24 ÷ 2 = 12 לילות עם טל, ובכל 5 ימים יש 2 לילות יבשים ואז 3 עם טל, ולכן 12 ÷ 3 × 5 = 20 ימים ולילות; אתגר — 136 × 0.8 = 108.8 ≈ 109 נשאים, ו־109 × 72 = 7848 מ״ג ≈ 7.8 גרם; שאלת המחשבה — אם השערות היו הפוכות, הרצ׳ט היה עובד הפוך והזרע היה מטפס החוצה מהאדמה; הכיוון של השערות קובע את הכיוון, לא הזיפים.';
+const CHIPS = ['איך זרע זז בלי שרירים?', 'מה עושות השערות הזעירות?', 'מי היה אהרן אהרנסון?', 'למה החיטה שלנו לא שותלת את עצמה?'];
+let chatHistory=[], chatBusy=false, chatInit=false, chatRec=null;
+function personaPrompt(){
+  const k = KIDS[S.kid];
+  /* lint-ignore: math */
+  const kid = (!k ? 'ילד או ילדה בגילאי 8–11.' : k.f ? k.name+', ילדה בת '+k.age+' (כיתה '+k.grade+'). פנה אליה בלשון נקבה.' : k.name+', ילד בן '+k.age+' (כיתה '+k.grade+'). פנה אליו בלשון זכר'+(S.track==='younger'?', במשפטים קצרים במיוחד.':'.'))
+    + (k&&k.push==='ontrack' && k.level!=='advanced' ? ' אחרי כל תשובה שאל שאלת המשך אחת קצרה שמזמינה לחשוב צעד אחד קדימה.' : '')
+    /* lint-ignore: math */
+    + (k&&k.level==='advanced' ? ' חשוב: '+(k.f?'היא חדה במיוחד ואוהבת אתגר — אל תפשט בשבילה':'הוא חד במיוחד ואוהב אתגר — אל תפשט בשבילו')+'. תן את ההסבר המלא (כולל המספרים והמנגנון: תנועה היגרוסקופית — הזיפים נפתחים ביובש ומתיישרים בלחות; דו־שכבה — שתי שכבות של סיבי תאית בסידור שונה, אחת משנה אורך והשנייה כמעט לא, ולכן כיפוף; רצ׳ט — שערות שמצביעות הרחק מהחוד הופכות הלוך־וחזור לתנועה פנימה; האנרגיה מהשמש והטל; 80% מול 0% בניסוי של נשא הזרעים; בחירה של החקלאים בשיבולים שלא מתפרקות), שאל שאלות המשך שדורשות חשיבה (למשל: מה היה קורה אם השערות היו הפוכות? למה שתי שכבות זהות לא מתכופפות? מה היה קורה במקום שבו אין טל בלילה? למה החיטה של החקלאים איבדה את המנגנון? איך היית מתכנן זרע שקודח בחול?), הצע את הגרסה הקשה של כל רעיון, והזמן לנמק ולחשב.' : '');
+  /* lint-ignore: math */
+  return 'אתה ארטו — ספרן חכם, סבלני וקצת מצחיק מהספרייה הגדולה של אלכסנדריה, שמלווה ילדים ב"שורשים וכנפיים". המשתמש/ת: '+kid+'\n'+LESSON_CONTEXT+'\n\nכללים: כתוב בעברית פשוטה, חמה, בגובה העיניים. 2–5 משפטים בכל תשובה (יותר רק אם מבקשים סיפור). תמיד הסבר עם דוגמה מהחיים של ילדים (כדורגל, פיצה, חצר, אופניים). כשהילד/ה שואל/ת על שאלה מהמבחן — אל תיתן את התשובה; תן רמז או שאלה מכוונת. אם שואלים מעבר לשיעור (חלל, היסטוריה, מתמטיקה, כל דבר) — ענה בשמחה ובדיוק מדעי, וחבר בחזרה לנושא אם אפשר. דבר רק על נושאים שמתאימים לילדים; אם עולה משהו לא מתאים, החזר בעדינות לשיעור. חישובים כותבים תמיד משמאל לימין, למשל 1240 ÷ 450 ≈ 2.76. אל תשתמש באמוג׳י. סיים לפעמים בשאלה קטנה שמזמינה להמשיך לחשוב. אל תמציא עובדות; אם אינך בטוח, אמור זאת.';
+}
+/* a one-time nudge at the first question: the assistant is here for exactly this */
+function showArtoTip(){ try{ if(localStorage.getItem('wow-artotip')) return; }catch(e){} if(!PROXY.url && !IN_CLAUDE) return; setTimeout(()=>{ if(chat.classList.contains('open') || document.getElementById('artoTip')) return; const t=document.createElement('button'); t.id='artoTip'; t.className='artotip'; t.type='button'; t.innerHTML='<b>'+G('לא בטוח? שאל את ארטו','לא בטוחה? שאלי את ארטו')+'</b><span>הוא כאן בשביל בדיוק זה: להסביר שוב, לתת רמז, לא לתת תשובה.</span>'; t.onclick=()=>{ hideArtoTip(); openChat(); }; document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('on')); try{ localStorage.setItem('wow-artotip','1'); }catch(e){} setTimeout(hideArtoTip, 12000); }, 1500); }
+function hideArtoTip(){ const t=document.getElementById('artoTip'); if(t){ t.classList.remove('on'); setTimeout(()=>t.remove(), 300); } }
+function openChat(){ hideArtoTip(); chat.classList.add('open'); document.body.classList.add('chat-open'); fab.style.display='none'; if(!chatInit){ chatInit=true; initChat(); } chatIn.focus(); setTimeout(()=>{ msgs.scrollTop=msgs.scrollHeight; }, 250); }
+function closeChat(){ chat.classList.remove('open'); document.body.classList.remove('chat-open'); fab.style.display=''; chatIn.blur(); }
+/* when the on-screen keyboard resizes the viewport, keep the latest message in view */
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ if(chat.classList.contains('open')) msgs.scrollTop=msgs.scrollHeight; }); }
+function addMsg(kind, html){ const m=document.createElement('div'); m.className='msg '+kind; m.innerHTML=html; msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m; }
+function renderChips(){ chips.innerHTML=CHIPS.map(c=>'<button onclick="askChip(this)">'+esc(c)+'</button>').join(''); }
+function askChip(b){ chatIn.value=b.textContent; sendChat(); }
+function fmtBot(t){ let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); h=h.replace(/(\d[\d.,]*\s*(?:[÷×+\-−=]\s*[\d.,]*[%°]?\s*)+)/g, m=>'<span class="math">'+m.trim()+'</span>'); return h; }
+function chatOff(placeholder){ chatIn.disabled=true; chatSend.disabled=true; chatMic.disabled=true; chatIn.placeholder=placeholder||'ארטו לא זמין עכשיו'; chips.innerHTML=''; }
+async function initChat(){
+  const name = S.kid?NAME():'';
+  const mode = await AI.init();
+  if(mode==='none'){
+    addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן. בדפדפן הזה אני לא יכול לענות על שאלות, אבל הנה תשובות לשתי השאלות הנפוצות:');
+    addMsg('bot','<b>איך זרע זז בלי שרירים?</b> הזיפים שלו בנויים משתי שכבות. כשהאוויר יבש, שכבה אחת מתקצרת והשנייה לא — והזיף מתכופף. כשיורד טל, הוא מתיישר. ככה הם נפתחים ונסגרים כל יום ולילה.<br><br><b>מה עושות השערות הזעירות?</b> הן מצביעות הרחק מהחוד. כשהזרע נדחף פנימה הן מחליקות, וכשהוא נמשך החוצה הן ננעצות באדמה — אז הוא זז רק פנימה.');
+    return;
+  }
+  addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן של אלכסנדריה. לא הבנתם משהו? מסקרן אתכם עוד משהו? תשאלו — אני כאן.');
+  renderChips();
+}
+async function sendChat(){
+  const txt=chatIn.value.trim(); if(!txt||chatBusy||chatIn.disabled) return;
+  chatIn.value=''; chatBusy=true; chatSend.disabled=true; chips.innerHTML='';
+  addMsg('me', esc(txt));
+  chatHistory.push({role:'user', content: txt});
+  const bubble=addMsg('bot','<span class="typing"><i></i><i></i><i></i></span>');
+  try{
+    const text = await AI.chat(personaPrompt(), chatHistory.slice(), t=>{ bubble.innerHTML=fmtBot(t); msgs.scrollTop=msgs.scrollHeight; });
+    bubble.innerHTML=fmtBot(text); chatHistory.push({role:'assistant', content:text});
+  }catch(e){
+    const code=e&&e.code;
+    bubble.className='msg sys'; bubble.textContent=artoError(e);
+    if(code==='cap' && e.data && e.data.demo && RT){ const a=document.createElement('a'); a.href='/join'; a.textContent='לקבל את השיעור למייל ›'; a.style.cssText='display:block;margin-top:6px;font-weight:700;color:var(--nile)'; bubble.appendChild(a); }
+    if(code==='cap' && e.data && !e.data.demo && !e.data.subscribed && RT && RT.kidToken){ const b=document.createElement('button'); b.className='btn small'; b.style.marginTop='8px'; b.textContent=G('שלח להורים בקשה','שלחי להורים בקשה'); b.onclick=async()=>{ b.disabled=true; b.textContent='שולחים…'; try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/ask-parent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken, edition_n:EDITION.n})}); const j=await r.json().catch(()=>({})); b.replaceWith(Object.assign(document.createElement('div'),{className:'small',style:'margin-top:8px',textContent: j.already ? 'שלחנו להורים מייל היום. כשהם יפעילו, ארטו חוזר.' : 'שלחנו להורים מייל עם קישור. כשהם יפעילו, ארטו חוזר.'})); }catch(err){ b.disabled=false; b.textContent='לא הצלחנו לשלוח — נסו שוב'; } }; bubble.appendChild(b); }
+    chatHistory.pop();
+    if(ARTO_OFF(code)) chatOff((code==='daily_limit'||code==='cap'||code==='off_closed')?'ארטו נח — נתראה מחר!':'ארטו לא זמין עכשיו');
+  }
+  chatBusy=false; if(!chatIn.disabled){ chatSend.disabled=false; renderChips(); chatIn.focus(); }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+chatIn.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+function chatDictate(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ addMsg('sys','ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד.'); return; }
+  if(chatRec){ chatRec.stop(); return; }
+  chatRec=new SR(); chatRec.lang='he-IL'; chatRec.interimResults=true; chatRec.continuous=false;
+  chatRec.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; chatIn.value=t; };
+  chatRec.onend=()=>{ chatMic.classList.remove('rec'); chatRec=null; if(chatIn.value.trim()) sendChat(); };
+  chatRec.onerror=e=>{ chatMic.classList.remove('rec'); chatRec=null; addMsg('sys', e.error==='not-allowed'?'אין הרשאה למיקרופון כאן — אפשר להקליד.':'ההקלטה נעצרה — אפשר להקליד.'); };
+  try{ chatRec.start(); chatMic.classList.add('rec'); }catch(err){ chatRec=null; }
+}
+
+/* hide the Arto button while a field is being typed in, so it never covers a "check" button */
+document.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea') && !chat.contains(e.target)) fab.style.visibility='hidden'; });
+document.addEventListener('focusout', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ if(!document.activeElement || !document.activeElement.matches('input, textarea')) fab.style.visibility=''; },150); });
+
+/* ---------- init ---------- */
+document.querySelectorAll('details.bonus, details.src').forEach(d=>d.addEventListener('toggle', ()=>{ if(d.open) WOW.emit('open', { id: d.classList.contains('src') ? 'sources' : 'bonus' }); }));
+/* this edition's canvases redraw on open (goTo) and on every control; only the field runs a short timer */
+if(RT){ bootFromRuntime().then(restore); } else { restore(); }
+paintProgress(); gateCheck();
+</script>
