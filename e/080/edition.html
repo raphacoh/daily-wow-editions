@@ -1,0 +1,1777 @@
+<title>שורשים וכנפיים #80 · העובש שהציל מיליונים — כי מישהו השאיר צלחת מלוכלכת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700;800&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --bg:#F5F1E6; --card:#FFFFFF; --card2:#F8F5EC; --ink:#1B1F33; --muted:#585C72;
+  --sun:#E0954A; --sun-deep:#874A14; --sun-soft:#FBE6D2;
+  --nile:#2F6F9F; --nile-soft:#DCEAF5; --shadow:#2F7D4F; --shadow-soft:#DDF0E0;
+  --night:#1A2238; --aur:#F6C454; --aur2:#F39A6B;
+  --sand:#DDD4BE; --line:#E5DFCF; --ok:#1F8A5B; --ok-soft:#DDF3E7; --bad:#C8452D; --bad-soft:#FBE3DE;
+  --sky1:#C9E1F2; --sky2:#F4EEDF; --sea:#1B6FA8; --earth:#E3CC9E; --earth2:#B08A55; --leaf:#4DA36A; --leaf2:#2F7D4F; --water:#3E9BD6;
+  --focus:#B5521B;
+  --calpage:#FFFDF6; --calred:#C8452D; --calgold:#E2A21F; --iron:#8C5A3C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+    --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+    --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+    --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+    --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+    --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+  --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+  --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+  --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+  --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+  --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Noto Sans Hebrew",Arial,sans-serif;font-size:18px;line-height:1.65;direction:rtl}
+#app{direction:rtl;text-align:right;overflow-x:hidden}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.hand{font-family:"Amatic SC",Rubik,sans-serif;font-weight:700;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--nile)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Secular One",Rubik,sans-serif;font-size:1.15rem;white-space:nowrap}
+.brand .disc{width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.progress{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.progress span{height:8px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress span.done{background:var(--sun)}
+.progress span.cur{background:var(--sun);box-shadow:0 0 0 2px var(--sun-soft)}
+.who{font-size:.9rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.who b{color:var(--ink)}
+.statpill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.85rem;white-space:nowrap}
+.statpill svg{width:15px;height:15px}
+.flame{color:var(--sun-deep);display:inline-flex}
+@media (max-width:640px){.brand span.t{display:none}.who .lvl{display:none}}
+
+main{max-width:760px;margin:0 auto;padding:0 20px 120px}
+.step{display:none;padding:44px 0 8px;border-bottom:1px dashed var(--line)}
+.step.shown{display:block;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.shown{animation:none} *{transition:none!important}}
+
+/* chapter marker: a tiny calendar page */
+.ch{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px;color:var(--muted);font-size:.95rem;letter-spacing:.06em}
+.ch .stick{position:relative;width:30px;height:32px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--calpage);box-sizing:border-box}
+.ch .stick::before{content:"";position:absolute;right:-2px;left:-2px;top:-2px;height:10px;border-radius:6px 6px 0 0;background:var(--calred);border:2px solid var(--ink);box-sizing:border-box}
+.ch .stick::after{content:"";position:absolute;right:6px;left:6px;top:15px;height:9px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);opacity:.35;box-sizing:border-box}
+
+/* hero: a clock face whose hand loops back */
+.hero{position:relative;padding-top:56px}
+.scaleq{display:grid;gap:8px;margin-top:6px}
+@media (min-width:560px){.scaleq{grid-template-columns:1fr 1fr}}
+.scaleopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.scaleopt b{font-size:1.12rem}
+.scaleopt span{color:var(--muted);font-size:.88rem}
+.scaleopt:hover{border-color:var(--nile)}
+.scaleopt:active{transform:scale(.99)}
+.scaleopt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scaleopt[data-state="picked"]{border-color:var(--nile);background:var(--nile-soft)}
+.scaleopt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
+.scaleopt[data-state="wrong"]{border-color:var(--bad);background:var(--bad-soft)}
+.scaleq.done .scaleopt{cursor:default}
+.hero .skyart{position:absolute;top:8px;left:-40px;width:300px;height:300px;z-index:0;opacity:.9;pointer-events:none}
+.hero > *:not(.skyart){position:relative;z-index:1}
+@media (max-width:640px){.hero .skyart{width:150px;height:150px;left:-30px;top:-6px;opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.hero .skyart .spark{animation:spark 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.hero .skyart .spark2{animation:spark2 3.6s ease-in-out infinite .8s;transform-box:fill-box;transform-origin:center}}
+@keyframes tick{0%{opacity:.95}30%{opacity:.75}100%{opacity:.08}}
+@keyframes spark{0%{transform:translate(110px,143px);opacity:0}15%{opacity:1}100%{transform:translate(40px,150px);opacity:0}}
+@keyframes spark2{0%{transform:translate(195px,203px);opacity:0}15%{opacity:1}100%{transform:translate(265px,210px);opacity:0}}
+/* this edition's widgets */
+[hidden]{display:none!important}   /* reveal notes and control rows stay hidden until earned */
+.calfig{margin:18px 0 24px}
+.cdot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none;align-self:center}
+.cdot.c1{background:var(--nile)} .cdot.c2{background:var(--bad)} .cdot.c3{background:var(--shadow)} .cdot.c4{background:var(--ok)}
+@media (max-width:640px){.seg{border-radius:16px}.seg button{flex:1 1 auto}}
+.calfig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media (max-width:640px){.calfig svg{width:calc(100% + 40px);max-width:none;margin:0 -20px}}   /* phones: figure labels stay ≥18 CSS px */
+.calfig figcaption{color:var(--muted);font-size:.98rem;margin-top:10px;text-align:center}
+sub{font-size:.72em;line-height:0}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow .tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.eyebrow a.tag{text-decoration:none;color:inherit;border-color:var(--sun)}
+.lede{font-size:1.2rem;max-width:34em;margin-top:18px}
+.lede b{color:var(--sun-deep)}
+
+/* cards & panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.panel.instrument{border:2px solid var(--sand);background:var(--card2)}
+.panel h3{margin-bottom:10px}
+.panel .cap{color:var(--muted);font-size:.95rem;margin:0}
+.note{background:var(--sun-soft);border-radius:12px;padding:16px 18px;margin:20px 0;display:flex;gap:14px;align-items:flex-start}
+.note .hand{font-size:1.9rem;line-height:1;color:var(--sun-deep);flex:none;margin-top:2px}
+.note p{margin:0}
+.aha{border-right:6px solid var(--sun);padding:6px 18px;margin:22px 0;font-size:1.15rem}
+.aha b{color:var(--sun-deep)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.twocol{grid-template-columns:1fr} .panel.instrument canvas{width:calc(100% + 44px);margin:0 -22px;border-radius:0}}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--sky2)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.95rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--sun)}
+input[type=number],input[type=text],textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input[type=number]{direction:ltr;text-align:right}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.readout{font-size:1.05rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-flex;gap:8px;align-items:baseline}
+.readout b{font-size:1.5rem;color:var(--sun-deep)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:2px solid var(--sand);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:8px 16px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1E2140;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand);box-shadow:none}
+.btn.ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.95rem;color:#1E2140}   /* .small alone would inherit the muted colour */
+.btn.ghost.small{color:var(--ink)} .btn.ghost.small.on{color:var(--bg)}
+.next{margin:26px 0 12px;display:flex;justify-content:flex-start}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.track{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;text-align:right;display:flex;gap:14px;align-items:center;transition:border-color .2s,transform .1s}
+.track:hover:not(:disabled){transform:translateY(-2px)}
+.track:disabled{cursor:default;opacity:.7}
+.track.on:disabled{opacity:1}
+.track .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Secular One";font-size:1.05rem;color:#fff;flex:none}
+.track[data-trk=younger] .av{background:var(--nile)} .track[data-trk=older] .av{background:var(--shadow)}
+.track[data-trk=younger].on{border-color:var(--nile)} .track[data-trk=older].on{border-color:var(--shadow)}
+.track small{display:block;color:var(--muted)}
+body[data-track=younger] [data-track=older]{display:none!important}
+body[data-track=older] [data-track=younger]{display:none!important}
+body:not([data-track]) [data-track]{display:none!important}
+body:not([data-level=advanced]) [data-level=advanced]{display:none!important}
+body[data-level=advanced] [data-level=standard]{display:none!important}
+/* app levels: body[data-push=ontrack] = 'on track' (standard content, the challenge recommended by name) */
+span[data-push]{display:none!important}
+body[data-push=ontrack] span[data-push=ontrack]{display:inline!important}
+body[data-push=ontrack] .challenge [data-level=standard]{display:none!important}
+body[data-runtime] .tracks{display:none} body[data-runtime=demo] .tracks{display:grid}
+.demo-level{margin:14px 0 0;display:grid;gap:12px;font-size:.95rem;color:var(--muted)} .demo-level label{display:grid;gap:4px} .demo-level label>span:first-child{color:var(--ink)} .demo-level input[type=range]{width:100%;accent-color:var(--ink);direction:rtl} .demo-level .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:0 4px} .demo-level .ticks i{font-style:normal}
+body[data-runtime] #mailBtn{display:none}   /* the app emails the parent itself; no placeholder address on demo pages either */
+.challenge{border:2px dashed var(--shadow);background:var(--shadow-soft)}
+.challenge h3{color:var(--shadow)}
+.trackpill{display:inline-block;font-size:.85rem;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+[data-track=younger] .trackpill{background:var(--nile-soft);color:var(--nile)}
+[data-track=older] .trackpill{background:var(--shadow-soft);color:var(--shadow)}
+
+/* quiz */
+.q{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.q .qt{font-weight:700;font-size:1.08rem;margin-bottom:12px}
+.q .opts{display:grid;gap:8px}
+.q .opt{text-align:right;background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.q .opt .k{width:26px;height:26px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-size:.85rem;flex:none}
+.q .opt:hover{border-color:var(--sun)}
+.q.locked .opt{cursor:default}
+.q .opt.right{border-color:var(--ok);background:var(--ok-soft)} .q .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .q .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.q .fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sun-soft);display:none}
+.q .fb.show{display:block}
+.qc-label{font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+/* ordering */
+.order{display:grid;gap:8px}
+.order .card{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:right}
+.order .card .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.order .card.picked{border-color:var(--sun);background:var(--sun-soft)} .order .card.picked .n{background:var(--sun)}
+.order .card.ok{border-color:var(--ok)} .order .card.ok .n{background:var(--ok);color:#fff}
+.order .card.ko{border-color:var(--bad)} .order .card.ko .n{background:var(--bad);color:#fff}
+
+details.bonus{background:var(--card2);border:2px dashed var(--sand);border-radius:14px;padding:14px 18px;margin:22px 0;color:var(--ink);font-size:1rem}
+details.bonus summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.latbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.98rem}
+.latbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.latbl td:first-child{font-weight:700}
+
+/* connections */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .dom{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.tile h3{margin-bottom:6px;font-size:1.1rem}
+.tile p{margin:0;font-size:1rem}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-family:"Secular One";font-size:2rem}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--shadow),var(--sun));width:0;transition:width 1.2s ease-out}
+.stars{font-size:1.6rem;letter-spacing:.1em;color:var(--sun)}
+.stars .off{color:var(--line)}
+.mic{width:48px;height:48px;border-radius:50%;border:2px solid var(--sand);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.rec{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}
+.mic svg{width:22px;height:22px}
+.small{font-size:.92rem;color:var(--muted)}
+details.src{margin-top:30px;color:var(--muted);font-size:.9rem}
+details.src summary{cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--sun)}
+.pill-ok{color:var(--ok);font-weight:700}
+.pill-bad{color:var(--bad);font-weight:700}
+.wow{font-family:"Amatic SC";font-size:2.6rem;color:var(--sun-deep);line-height:1;transform:rotate(-4deg);display:inline-block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+
+/* game layer */
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width 1s ease-out}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);border-radius:999px;padding:6px 14px 6px 8px;font-weight:500}
+.badge .dot{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:#1E2140;font-family:"Secular One";font-size:.9rem}
+.badge.new{outline:2px solid var(--sun)}
+.vault{position:relative;border:3px dashed var(--sand);border-radius:16px;padding:22px;text-align:center;margin:22px 0;background:var(--card2)}
+.vault.open{border-style:solid;border-color:var(--sun);background:linear-gradient(180deg,var(--sun-soft),var(--card2))}
+.vault .lock{font-size:2.2rem;line-height:1}
+.vault .pw{font-family:"Secular One";font-size:clamp(1.8rem,6vw,2.8rem);letter-spacing:.04em;color:var(--sun-deep);margin:8px 0 4px;user-select:all}
+.vault .todo{display:inline-block;text-align:right;margin-top:8px}
+.vault .todo span{display:block}
+.vault .todo .ok{color:var(--ok)} .vault .todo .no{color:var(--bad)}
+.streakrow{display:flex;gap:6px;margin-top:10px;direction:ltr}
+.streakrow span{flex:1;height:38px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted);line-height:1.1;text-align:center}
+.streakrow span.hit{background:var(--sun);color:#1E2140;font-weight:700}
+.streakrow span.today{outline:2px dashed var(--sun-deep);outline-offset:2px}
+
+/* assistant: Arto the librarian */
+.fab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px 10px 10px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fab .av{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.artotip{position:fixed;left:18px;bottom:calc(var(--rw-h,0px) + 78px);z-index:32;max-width:min(320px,calc(100vw - 36px));background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 14px;text-align:right;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;direction:rtl}
+.artotip.on{opacity:1;transform:none}
+.artotip b{display:block;font-size:1rem;margin-bottom:2px}
+.artotip span{display:block;font-size:.88rem;opacity:.85;line-height:1.4}
+.artotip::after{content:'';position:absolute;left:22px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+body[data-runtime=app] .artotip{bottom:calc(var(--rw-h,0px) + 78px)}
+.fab .av svg{width:20px;height:20px}
+.fab:hover{transform:translateY(-1px)}
+.chat{position:fixed;left:14px;bottom:14px;z-index:31;width:min(430px,calc(100vw - 28px));height:min(640px,calc(100vh - 28px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+/* phones: the chat takes the whole screen and follows the keyboard (dvh shrinks with it; 100vh does not on iOS) */
+@media (max-width:640px){.chat{left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;box-shadow:none} body.chat-open{overflow:hidden;overscroll-behavior:none}}
+.chat header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sun-soft);border-bottom:1px solid var(--line)}
+.chat header .av{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.chat header .av svg{width:24px;height:24px}
+.chat header b{display:block;font-family:"Secular One";font-weight:400;font-size:1.1rem}
+.chat header small{color:var(--muted)}
+.chat header .left{display:block;color:var(--sun-deep);font-size:.85rem}
+.chat header .x{margin-inline-start:auto;background:transparent;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;font-size:1rem}
+.msg.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--nile-soft);align-self:flex-end;border-top-left-radius:4px}
+body[data-track=older] .msg.me{background:var(--shadow-soft)}
+.msg.sys{background:transparent;color:var(--muted);font-size:.9rem;align-self:center;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.chips button{background:var(--card);border:1px solid var(--sand);border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:var(--sun)}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{min-height:44px;max-height:120px;padding:9px 12px;border-radius:12px;resize:none;font-size:max(16px,1rem)}   /* ≥16px: iOS does not zoom the page on focus */
+.composer .send{background:var(--sun);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 var(--sun-deep)}
+.composer .send:disabled{opacity:.4;box-shadow:none}
+.composer .send svg{width:20px;height:20px}
+.composer .mic{width:44px;height:44px;border-radius:12px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:640px){.fab span.lbl{display:none}.fab{padding:8px}}
+
+/* entrance gate (public site only) */
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;direction:rtl;text-align:right}
+.gate.on{display:flex}
+.gate .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;max-width:420px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.gate .disc{width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px var(--sun-soft);margin-bottom:14px}
+.gate h2{margin-bottom:6px}
+.gate p{color:var(--muted);font-size:1rem}
+.gate form{display:flex;gap:8px;margin-top:14px}
+.gate input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);direction:ltr;text-align:center}
+.gate .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="disc"></span><span class="t">שורשים וכנפיים</span></div>
+  <div class="progress" id="progress"></div>
+  <div class="who" id="who">גיליון 80</div>
+</div></header>
+
+
+<main>
+<!-- 0 · HERO -->
+<section class="step hero shown" data-step="0">
+  <svg class="skyart" viewBox="0 0 300 300" aria-hidden="true" focusable="false" style="opacity:.55">
+    <ellipse cx="150" cy="160" rx="128" ry="128" fill="#F3E3B0" stroke="#9AA0B4" stroke-width="8"/>
+    <g fill="#E9C46A" stroke="#B8892B" stroke-width="2">
+      <circle cx="70" cy="120" r="7"/><circle cx="92" cy="210" r="6"/><circle cx="210" cy="230" r="7"/><circle cx="240" cy="150" r="6"/><circle cx="200" cy="80" r="7"/><circle cx="120" cy="250" r="6"/><circle cx="60" cy="180" r="6"/><circle cx="250" cy="200" r="5"/><circle cx="170" cy="250" r="6"/><circle cx="230" cy="105" r="6"/>
+    </g>
+    <circle cx="140" cy="150" r="66" fill="none" stroke="#C8452D" stroke-width="4" stroke-dasharray="9 7"/>
+    <circle cx="140" cy="150" r="30" fill="#3E8E5A"/><circle cx="128" cy="140" r="14" fill="#8BC79B"/>
+  </svg>
+  <div class="eyebrow"><span class="tag">גיליון <span class="num">80</span></span><span class="tag">יום חמישי, <span class="num">3</span> בדצמבר <span class="num">2026</span></span><span class="tag">כ״ג בכסלו תשפ״ז</span><span class="tag">כ־<span class="num">25</span> דקות</span><a class="tag libLink" href="e/" hidden>כל הגיליונות ›</a></div>
+  <h1>העובש שהציל מיליונים — כי מישהו השאיר צלחת מלוכלכת</h1>
+  <p class="lede">לפני פחות ממאה שנה, שריטה קטנה מקוץ או דלקת בגרון יכלו להרוג אדם בריא לגמרי. לא היו תרופות שעוצרות חיידקים. ואז, בקיץ של <span class="num">1928</span>, מדען אחד בלונדון יצא לחופשה והשאיר על השולחן ערימה של צלחות מלוכלכות. כשחזר, על אחת מהן צמח כתם של עובש ירוק — ומסביבו <b>לא היה אף חיידק</b>. השאלה של היום: <b>מה העובש עשה לחיידקים — ואיך זה הפך לתרופה שהצילה מיליוני אנשים?</b></p>
+
+  <div class="panel instrument">
+    <h3>לפני שמתחילים — נחשו!</h3>
+    <p class="cap">בצלחת היו חיידקים בכל מקום — חוץ מעיגול שלם סביב כתם העובש. מה לדעתכם קרה לחיידקים שליד העובש?</p>
+    <div class="scaleq" id="scaleQ" role="group" aria-label="בחירת ניחוש">
+      <button type="button" class="scaleopt" data-scale="1"><b>העובש אכל אותם</b><span>כמו שאנחנו אוכלים לחם</span></button>
+      <button type="button" class="scaleopt" data-scale="2"><b>העובש הפריש חומר שהרג אותם</b><span>חומר שהתפשט סביבו בצלחת</span></button>
+      <button type="button" class="scaleopt" data-scale="3"><b>העובש הסתיר מהם את האור</b><span>בלי אור הם לא יכלו לגדול</span></button>
+      <button type="button" class="scaleopt" data-scale="4"><b>סתם מקרה</b><span>החיידקים שם פשוט מתו לבד</span></button>
+    </div>
+    <div class="fb" id="scaleFb"></div>
+  </div>
+
+  <h3>מי כאן היום?</h3>
+  <div class="tracks">
+    <!-- one button per kid, generated from KIDS -->
+  </div>
+  <div class="demo-level" id="demoLevel" hidden>
+    <label><span>כיתה <b id="demoGradeOut">ה</b></span><input type="range" id="demoGrade" min="0" max="6" step="1" value="3" oninput="demoLevelChange()" aria-label="כיתה"><span class="ticks" aria-hidden="true"><i>ב</i><i>ג</i><i>ד</i><i>ה</i><i>ו</i><i>ז</i><i>ח</i></span></label>
+    <label><span>רמה <b id="demoLevelOut">רגיל</b></span><input type="range" id="demoLevelSel" min="0" max="2" step="1" value="1" oninput="demoLevelChange()" aria-label="רמה"><span class="ticks" aria-hidden="true"><i>צריך/ה עזרה</i><i>רגיל</i><i>מתקדם/ת</i></span></label>
+  </div>
+  <p class="small" id="rtStatus" hidden></p>
+  <div class="next"><button class="btn" id="startBtn" disabled onclick="startLesson()">מתחילים לגלות ←</button></div>
+</section>
+
+<!-- 1 · THE HOLIDAY AND THE DISH (figure) -->
+<section class="step" data-step="1">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">1</span></div>
+  <h2>החופשה, והצלחת שלא נשטפה</h2>
+  <p><b>אלכסנדר פלמינג</b> היה חוקר חיידקים בבית החולים סנט מרי בלונדון. הוא גידל חיידקים ב<b>צלחות פטרי</b>: צלחות שטוחות ועגולות עם מכסה, ובתוכן שכבה של ג׳לי מזין שחיידקים אוהבים. חיידק אחד קטן מכדי לראות, אבל אחרי יום הוא כבר נהיה נקודה שלמה בצלחת — מיליוני חיידקים צפופים יחד. לנקודה כזאת קוראים <b>מושבה</b>.</p>
+  <p>בקיץ של <span class="num">1928</span> פלמינג יצא לחופשה של כמה שבועות, והשאיר ערימת צלחות על השולחן. ב־<span class="num">3</span> בספטמבר הוא חזר, התחיל לסדר — ושם לב למשהו מוזר באחת מהן.</p>
+
+  <figure class="calfig" aria-label="צלחת פטרי גדולה, מבט מלמעלה. בכל הצלחת נקודות צהובות קטנות, מושבות של חיידקים. למעלה משמאל כתם ירוק ופרוותי של עובש, ומסביבו עיגול מקווקו אדום שבתוכו אין אף נקודה צהובה">
+    <svg viewBox="0 0 640 560" role="img" aria-hidden="true" focusable="false" style="direction:ltr">
+      <rect x="0" y="0" width="640" height="560" rx="14" fill="#F4EEDF"/>
+      <circle cx="320" cy="270" r="232" fill="#F3E3B0" stroke="#9AA0B4" stroke-width="10"/>
+      <circle cx="320" cy="270" r="214" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".6"/>
+      <g fill="#E9C46A" stroke="#B8892B" stroke-width="3">
+        <circle cx="430" cy="150" r="11"/><circle cx="470" cy="210" r="9"/><circle cx="500" cy="280" r="12"/><circle cx="455" cy="330" r="10"/><circle cx="490" cy="380" r="9"/>
+        <circle cx="400" cy="400" r="11"/><circle cx="340" cy="440" r="10"/><circle cx="270" cy="450" r="12"/><circle cx="200" cy="420" r="9"/><circle cx="150" cy="360" r="11"/>
+        <circle cx="420" cy="250" r="9"/><circle cx="380" cy="330" r="12"/><circle cx="320" cy="380" r="9"/><circle cx="250" cy="390" r="10"/><circle cx="430" cy="440" r="8"/>
+        <circle cx="530" cy="330" r="8"/><circle cx="120" cy="300" r="9"/><circle cx="360" cy="110" r="9"/><circle cx="400" cy="200" r="10"/><circle cx="350" cy="260" r="8"/>
+        <circle cx="300" cy="480" r="8"/><circle cx="180" cy="460" r="7"/><circle cx="470" cy="420" r="8"/><circle cx="520" cy="240" r="9"/><circle cx="210" cy="350" r="7"/>
+      </g>
+      <circle cx="230" cy="205" r="112" fill="none" stroke="#C8452D" stroke-width="5" stroke-dasharray="14 10"/>
+      <circle cx="230" cy="205" r="52" fill="#3E8E5A"/>
+      <circle cx="214" cy="190" r="26" fill="#8BC79B"/>
+      <circle cx="252" cy="222" r="16" fill="#8BC79B"/>
+      <g font-family="Rubik,Arial" font-weight="700" font-size="32" text-anchor="middle" direction="rtl">
+        <rect x="160" y="36" width="140" height="48" rx="10" fill="#FFFFFF" opacity=".92"/>
+        <text x="230" y="70" fill="#2F7D4F">עובש</text>
+        <path d="M230 86 L230 140" stroke="#2F7D4F" stroke-width="5"/>
+        <rect x="70" y="482" width="220" height="48" rx="10" fill="#FFFFFF" opacity=".92"/>
+        <text x="180" y="516" fill="#C8452D">עיגול ריק</text>
+        <path d="M180 480 L170 318" stroke="#C8452D" stroke-width="5"/>
+        <rect x="400" y="482" width="200" height="48" rx="10" fill="#FFFFFF" opacity=".92"/>
+        <text x="500" y="516" fill="#874A14">חיידקים</text>
+        <path d="M500 480 L492 394" stroke="#874A14" stroke-width="5"/>
+      </g>
+    </svg>
+    <figcaption>מה שפלמינג ראה (ציור): מושבות של חיידקים בכל הצלחת — וסביב כתם העובש, עיגול שלם בלי אף אחת.</figcaption>
+  </figure>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>בכל הצלחת גדלו חיידקים, כמו נקודות צהובות קטנות. אבל במקום אחד נחת גרגר זעיר של עובש. אולי הוא עף מהמעבדה שבקומה למטה, שבה חקרו עובשים. העובש גדל לכתם ירוק ופרוותי. וסביבו? עיגול ריק, בלי אף חיידק.</p>
+    <p>מדען אחר אולי היה שוטף את הצלחת ושוכח ממנה. פלמינג לא. הוא שאל את עצמו שאלה פשוטה: <b>מה העובש הזה עושה לחיידקים?</b> לפעמים התגלית הכי חשובה מתחילה ממישהו שמסתכל טוב על משהו "מלוכלך".</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>החיידקים בצלחת נקראים <b>סטפילוקוקוס</b> — הם גורמים לפצעים מזוהמים ולזיהומים מסוכנים. והעובש? כנראה הגיע כנבג (גרגר זעיר שממנו עובש צומח) מהמעבדה של חוקר עובשים בקומה שמתחת. והיה גם מזל בתזמון: מחקר מאוחר יותר מצא שבזמן החופשה היו בלונדון ימים קרירים, שבהם העובש גדל טוב והחיידקים גדלו לאט. כך העובש הספיק להתבסס ולהפריש את החומר שלו לפני שהחיידקים כיסו את הצלחת. אם הסדר היה הפוך, לא הייתה שום טבעת.</p>
+    <p>פלמינג גידל את העובש בנפרד, וגילה שהוא מהסוג <b>פֶּנִיצִילְיוּם</b> — מלטינית "מכחול קטן", כי במיקרוסקופ הוא נראה כמו מכחול. את החומר שהעובש מפריש הוא קרא <b>פֶּנִיצִילִין</b>.</p>
+  </div>
+
+  <div class="q qc" id="goalQ"></div>
+  <p class="small" id="hint1" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next1" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 2 · THE DISH (interactive 1) -->
+<section class="step" data-step="2">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">2</span></div>
+  <h2>הטבעת הריקה</h2>
+  <p>בואו נעשה שוב את הניסוי של פלמינג. יש לכם שתי צלחות עם אותם חיידקים: אחת עם עובש, ואחת בלי. לצלחת שבלי עובש קוראים <b>צלחת ביקורת</b>: משווים אליה, כדי לדעת בוודאות מה העובש שינה.</p>
+
+  <!-- ===== INTERACTIVE 1 — הצלחת של פלמינג ===== -->
+  <div class="panel instrument">
+    <h3>הצלחת של פלמינג</h3>
+    <p class="cap">בחרו צלחת, והזיזו את הימים. הנקודות הצהובות הן מושבות של חיידקים, והכתם הירוק הוא העובש. נחשו קודם: מה יקרה עם הזמן לעיגול הריק שסביב העובש?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="drP0" onclick="drPredict(0)">יגדל עד שיכסה את כל הצלחת</button>
+        <button id="drP1" onclick="drPredict(1)">יגדל קצת — ואז ייעצר</button>
+        <button id="drP2" onclick="drPredict(2)">יישאר קטן כמו בהתחלה</button>
+      </div>
+    </div>
+    <canvas role="img" id="drCv" width="640" height="560" aria-label="צלחת פטרי גדולה, מבט מלמעלה. נקודות צהובות של חיידקים, ובצלחת עם העובש כתם ירוק ופרוותי. סביב העובש ענן ירוק־תכלת של פניצילין שמתפשט, ועיגול מקווקו אדום מסמן את הטבעת שבה אין חיידקים"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="איזו צלחת">
+        <button id="drM0" onclick="drMode(0)">צלחת עם עובש</button>
+        <button id="drM1" onclick="drMode(1)">צלחת ביקורת — בלי עובש</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>הימים שעברו
+        <input type="range" id="drS" min="0" max="5" step="1" value="0" oninput="drSet()" aria-label="ימים" style="direction:ltr">
+      </label>
+      <button class="btn small" onclick="drSpin()">הריצו את הימים ▶</button>
+    </div>
+    <div class="controls">
+      <div class="readout">יום: <b id="drOutS">?</b></div>
+      <div class="readout">מה רואים: <b id="drOutState">?</b></div>
+    </div>
+    <p class="cap" id="drMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="drReveal" hidden><span class="hand">!</span><p><b>העובש מפריש חומר — פניצילין — שמתפשט בג׳לי לכל הכיוונים.</b> קרוב לעובש יש ממנו הרבה, והוא הורג את החיידקים. רחוק יותר הוא מתפזר ונעשה חלש מדי, ושם החיידקים ממשיכים לגדול. לכן העיגול הריק גדל קצת — ונעצר. ובצלחת הביקורת? חיידקים בכל מקום. רק ההשוואה בין שתי הצלחות מוכיחה שהעובש הוא שעשה את ההבדל.</p></div>
+
+  <div id="drAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>תחשבו על טיפה של צבע מאכל שנופלת לכוס מים. ליד הטיפה המים צבועים חזק. רחוק יותר, הצבע מתפזר ונעשה בהיר, עד שכמעט לא רואים אותו. ככה גם הפניצילין בצלחת: חזק ליד העובש, חלש בקצוות. וחיידק נהרג רק אם יש סביבו מספיק פניצילין.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>החומר מתפשט החוצה במעגלים שהולכים וגדלים, ולכן הוא נמהל: אותה כמות מתפזרת על שטח גדול יותר. בכל חומר נגד חיידקים יש <b>ריכוז מינימלי</b> — הכמות הקטנה ביותר שעוד מספיקה כדי להרוג. הקצה של הטבעת הריקה הוא בדיוק המקום שבו הריכוז יורד מתחת למינימום הזה.</p>
+    <p>וזה לא רק היסטוריה: במעבדות של בתי חולים בודקים עד היום איזו תרופה תעבוד על חיידק של חולה בדיוק ככה. מניחים על צלחת עם החיידק עיגולי נייר קטנים, ספוגים בתרופות שונות, ומודדים את הטבעת הריקה סביב כל אחד. טבעת גדולה — התרופה חזקה נגד החיידק הזה. בלי טבעת — היא לא תעזור.</p>
+  </div>
+
+  <div class="q qc" id="beatQ"></div>
+  </div>
+  <p class="small" id="hint2" style="text-align:center">כדי להמשיך, נחשו, ואז בדקו את צלחת הביקורת אחרי <span class="num">3</span> ימים או יותר, ואת הצלחת עם העובש גם ביום <span class="num">1</span>–<span class="num">3</span> וגם ביום <span class="num">4</span> ומעלה.</p>
+  <div class="next"><button class="btn" id="next2" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 3 · DOUBLING (interactive 2) -->
+<section class="step" data-step="3">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">3</span></div>
+  <h2>למה שריטה קטנה הייתה כל כך מסוכנת</h2>
+  <p>חיידק לא מטיל ביצים ולא יולד תינוקות. הוא פשוט גדל — ומתחלק לשניים. ואז כל אחד מהשניים גדל ומתחלק שוב. בתנאים הכי טובים, יש חיידקים שמתחלקים בערך כל <span class="num">20</span> דקות. בואו נראה מה זה עושה.</p>
+
+  <!-- ===== INTERACTIVE 2 — מכונת ההכפלה ===== -->
+  <div class="panel instrument">
+    <h3>מכונת ההכפלה</h3>
+    <p class="cap">מתחילים מחיידק אחד. כל <span class="num">20</span> דקות כל חיידק מתחלק לשניים. למעלה — החיידקים עצמם. למטה — עמודה לכל <span class="num">20</span> דקות: כמה חיידקים יש. נחשו קודם: כמה חיידקים יהיו אחרי <span class="num">5</span> שעות?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="whP0" onclick="whPredict(0)">בערך <span class="num">15</span></button>
+        <button id="whP1" onclick="whPredict(1)">בערך <span class="num">300</span></button>
+        <button id="whP2" onclick="whPredict(2)">יותר מ־<span class="num">30,000</span></button>
+      </div>
+    </div>
+    <canvas role="img" id="whCv" width="640" height="560" aria-label="למעלה מלבן שבו מצוירים החיידקים כנקודות קטנות, ומספר גדול שמראה כמה הם. למטה תרשים עמודות: עמודה לכל עשרים דקות, משעה אפס ועד חמש שעות. העמודות כמעט לא נראות בהתחלה, ובסוף מזנקות למעלה"></canvas>
+    <div class="controls">
+      <label>הזמן שעבר (בדקות)
+        <input type="range" id="whW" min="0" max="300" step="20" value="0" oninput="whSet()" aria-label="דקות" style="direction:ltr">
+      </label>
+      <button class="btn small" onclick="whRelease()">הפעילו ▶</button>
+    </div>
+    <div class="controls">
+      <div class="readout">זמן: <b id="whOutM">?</b></div>
+      <div class="readout">חיידקים: <b id="whOutT">?</b></div>
+    </div>
+    <p class="cap" id="whMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="whReveal" hidden><span class="hand">!</span><p><b>אחרי <span class="num">5</span> שעות: <span class="num">32,768</span> חיידקים — מחיידק אחד!</b> כל <span class="num">20</span> דקות המספר מוכפל: <span class="math">1, 2, 4, 8, 16…</span> בהתחלה זה נראה כמו כלום, ואז זה מזנק. ואחרי עוד <span class="num">5</span> שעות, באותו קצב, היו יותר ממיליארד. בגוף, מערכת החיסון נלחמת בחיידקים, ולא תמיד יש להם מספיק מזון — אבל לפעמים זה לא מספיק. לכן לפני הפניצילין, פצע מזוהם יכול היה להפוך בתוך ימים לזיהום מסוכן.</p></div>
+
+  <div id="whAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>יש סיפור ישן על מלך שהבטיח לממציא השחמט פרס: גרגר אורז אחד על המשבצת הראשונה, שניים על השנייה, ארבעה על השלישית — וכל פעם פי שניים. המלך צחק, כי זה נשמע מעט. אבל עוד לפני אמצע הלוח היו צריכים יותר ממיליון גרגרים. זה בדיוק מה שחיידקים עושים: הם לא מוסיפים עוד אחד בכל פעם — הם <b>מכפילים</b>.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>כשמשהו מוכפל שוב ושוב, קוראים לזה <b>גדילה מעריכית</b>. בשעה יש <span class="math">60 ÷ 20 = 3</span> הכפלות, ולכן מספר החיידקים גדל בכל שעה פי <span class="math">2 × 2 × 2 = 8</span>. ב־<span class="num">5</span> שעות יש <span class="math">5 × 3 = 15</span> הכפלות: <span class="math">2¹⁵ = 32,768</span>.</p>
+    <p class="small">טריק שימושי להמשך: <b><span class="math">2¹⁰ = 1,024</span></b> — כלומר <span class="num">10</span> הכפלות הן בערך פי <span class="num">1,000</span>. ומספר ההכפלות = הזמן שעבר ÷ הזמן של חלוקה אחת.</p>
+  </div>
+
+  <div class="q qc" id="frameQ"></div>
+  </div>
+  <p class="small" id="hint3" style="text-align:center">כדי להמשיך, נחשו, הזיזו את הזמן לכמה נקודות באמצע, ועד הסוף — <span class="num">300</span> דקות.</p>
+  <div class="next"><button class="btn" id="next3" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 4 · THE WALL (interactive 3) -->
+<section class="step" data-step="4">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">4</span></div>
+  <h2>איך פניצילין מפוצץ חיידק — ולמה הוא לא נוגע בנו</h2>
+  <p>לכל חיידק כזה יש <b>קיר</b>: דופן קשיחה שעוטפת אותו, כמו רשת חזקה סביב בלון. בתוך החיידק יש הרבה מים, והם לוחצים החוצה כל הזמן. הקיר הוא מה שמחזיק אותם. וכשהחיידק גדל, הוא חייב להרחיב את הקיר שלו: לפתוח חיבור, להוסיף חתיכה חדשה, ולחבר שוב. את העבודה הזאת עושים "בנאים" זעירים בתוך החיידק. ובתאים של הגוף שלנו? אין קיר בכלל — רק קרום רך.</p>
+
+  <!-- ===== INTERACTIVE 3 — הקיר של החיידק ===== -->
+  <div class="panel instrument">
+    <h3>הקיר של החיידק</h3>
+    <p class="cap">בחרו תא, בחרו אם יש פניצילין, ולחצו "תנו לו לגדול". נחשו קודם: מה יעשה פניצילין לתא של הגוף שלנו?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="twP0" onclick="twPredict(0)">יפוצץ אותו, כמו חיידק</button>
+        <button id="twP1" onclick="twPredict(1)">כלום — אין לו קיר</button>
+        <button id="twP2" onclick="twPredict(2)">יגרום לו לגדול מהר</button>
+      </div>
+    </div>
+    <canvas role="img" id="twCv" width="640" height="560" aria-label="ציור גדול של תא. חיידק נראה כמו קפסולה עם קיר של לבנים חומות, ובפנים מים כחולים וחצים שלוחצים החוצה. עיגולים כתומים קטנים הם הבנאים של הקיר. עם פניצילין, נקודות ירוקות נתקעות בבנאים, הקיר נפתח והחיידק מתפוצץ. תא של אדם הוא עיגול ורוד רך בלי קיר"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="איזה תא">
+        <button id="twC0" onclick="twCell(0)">חיידק</button>
+        <button id="twC1" onclick="twCell(1)">תא של הגוף שלנו</button>
+      </div>
+      <div class="seg" role="group" aria-label="פניצילין">
+        <button id="twN0" onclick="twPen(0)">בלי פניצילין</button>
+        <button id="twN1" onclick="twPen(1)">עם פניצילין</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn small" onclick="twSet()">תנו לו לגדול ▶</button>
+      <button class="btn small ghost" onclick="twReset()">מהתחלה</button>
+    </div>
+    <div class="controls">
+      <div class="readout">התא: <b id="twOutW">?</b></div>
+      <div class="readout">מה קרה: <b id="twOutA">?</b></div>
+    </div>
+    <p class="cap" id="twMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="twReveal" hidden><span class="hand">!</span><p><b>פניצילין תוקע את הבנאים של הקיר.</b> החיידק ממשיך לגדול, הקיר נפתח ולא נסגר, והמים שבפנים לוחצים עד שהחיידק מתפוצץ. בתאים של הגוף שלנו אין קיר, ולכן לפניצילין אין במה לפגוע בהם. זה הסוד של תרופה טובה: היא פוגעת במשהו שיש רק לחיידק.</p></div>
+
+  <div id="twAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>תדמיינו שאתם מגדילים גדר סביב חצר, ובחצר כלב גדול שדוחף אותה כל הזמן. כדי להגדיל, פותחים קטע, מוסיפים לוח וסוגרים. ועכשיו מישהו מדביק לכם את הידיים. הגדר פתוחה — והכלב בורח. זה מה שפניצילין עושה לחיידק.</p>
+    <p>ומה עם הצטננות? הצטננות ושפעת נגרמות מ<b>נגיפים</b>, לא מחיידקים. לנגיפים אין קיר כזה, ולכן פניצילין לא עוזר נגדם בכלל.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>הקיר של החיידק עשוי חומר שנקרא <b>פֶּפְּטִידוֹגְלִיקָן</b>: שרשראות ארוכות, וביניהן "בריחים" קצרים שמחברים אותן לרשת אחת חזקה. ה"בנאים" הם אנזימים — חלבונים שעושים עבודה — והם אלה שמחברים את הבריחים. החלק החשוב של מולקולת הפניצילין דומה בצורה שלו לחתיכה שהאנזים תופס כשהוא מחבר בריח. האנזים תופס את הפניצילין במקום — ונתקע איתו. הוא כבר לא יכול לעבוד.</p>
+    <p>שני דברים נובעים מזה. ראשית, פניצילין הורג בעיקר חיידקים <b>שגדלים</b>: חיידק שלא גדל לא פותח את הקיר שלו, ולכן הוא כמעט לא נפגע. שנית, הוא לא עובד על נגיפים, כמו הצטננות ושפעת — אין להם קיר כזה בכלל.</p>
+  </div>
+
+  <div class="q qc" id="lineQ"></div>
+  </div>
+  <p class="small" id="hint4" style="text-align:center">כדי להמשיך, נחשו, ותנו לגדול: חיידק בלי פניצילין, חיידק עם פניצילין, ותא של הגוף שלנו עם פניצילין.</p>
+  <div class="next"><button class="btn" id="next4" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 5 · THE DEEP DIVE: TEN YEARS IN A DRAWER + challenge -->
+<section class="step" data-step="5">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">5</span></div>
+  <h2>עשר שנים במגירה — ואז אמבטיות, עכברים ומלון מהשוק</h2>
+  <p>פלמינג פרסם את הגילוי ב־<span class="num">1929</span>. אבל הייתה בעיה: העובש מייצר מעט מאוד פניצילין, והחומר מתפרק מהר. פלמינג לא הצליח להפיק ממנו תרופה, ובמשך כעשר שנים כמעט אף אחד לא המשיך את העבודה.</p>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>ב־<span class="num">1939</span>, באוניברסיטת אוקספורד, צוות קטן החליט לנסות: <b>הווארד פלורי</b>, <b>ארנסט חיין</b> — מדען יהודי שברח מגרמניה הנאצית עם <span class="num">10</span> לירות שטרלינג בכיס — ו<b>נורמן הִיטלי</b>, שבנה מפעל קטן לגידול עובש מאמבטיות, סירים, כדי חלב ואפילו סירי לילה של בית חולים.</p>
+    <p>ב־<span class="num">25</span> במאי <span class="num">1940</span> הם עשו ניסוי: הדביקו <span class="num">8</span> עכברים בחיידקים מסוכנים, ורק <span class="num">4</span> מהם קיבלו זריקות פניצילין. בבוקר, ארבעת העכברים שלא קיבלו פניצילין מתו. אלה שקיבלו — חיו.</p>
+    <p>ב־<span class="num">1941</span> ניסו פניצילין על אדם ראשון: שוטר בשם <b>אלברט אלכסנדר</b>, עם זיהום קשה בפנים. אחרי יום הוא כבר הרגיש טוב יותר! אבל הפניצילין נגמר. הם אפילו אספו את הפניצילין מהשתן שלו כדי להשתמש בו שוב — ועדיין לא היה מספיק, והוא מת. עכשיו כולם הבינו: התרופה עובדת, רק צריך המון ממנה.</p>
+    <p>אז העבודה עברה לאמריקה, למעבדה בעיר פיאוריה. שם מצאו בשוק מלון רקוב, ועליו עובש פניציליום שייצר פי <span class="num">200</span> יותר פניצילין מהעובש של פלמינג. עד הנחיתה הגדולה של בעלות הברית בצרפת ב־<span class="num">1944</span> הכינו כ־<span class="num">2.3</span> מיליון מנות. וב־<span class="num">1945</span> קיבלו פלמינג, פלורי וחיין את פרס נובל.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>הצוות.</b> ב־<span class="num">1939</span> באוקספורד חזרו לגילוי של פלמינג <b>הווארד פלורי</b>, הביוכימאי <b>ארנסט חיין</b> — יהודי שנולד בברלין וברח מגרמניה ב־<span class="num">1933</span> עם <span class="num">10</span> לירות בכיס — ו<b>נורמן היטלי</b>, שבנה מפס ייצור מאמבטיות, כדי חלב וסירי לילה. ב־<span class="num">25</span> במאי <span class="num">1940</span>: <span class="num">8</span> עכברים הודבקו בחיידקים קטלניים, <span class="num">4</span> קיבלו פניצילין. בבוקר ארבעת העכברים שלא טופלו מתו, והמטופלים שרדו. שוב <b>קבוצת ביקורת</b>.</p>
+    <p><b>בעיית הגודל.</b> אדם כבד בערך פי <span class="num">3,000</span> מעכבר, ולכן צריך בערך פי <span class="num">3,000</span> פניצילין. לפי ההערכות, כדי לטפל בחולה אחד היו צריכים כ־<span class="num">2,000</span> ליטר של נוזל שבו גדל העובש. ב־<span class="num">12</span> בפברואר <span class="num">1941</span> קיבל פניצילין המטופל הראשון, השוטר <b>אלברט אלכסנדר</b>. תוך יממה הוא השתפר מאוד, אבל המלאי נגמר — אפילו אחרי שמיצו פניצילין מהשתן שלו — והוא מת כמה שבועות אחר כך. (הסיפור המפורסם אומר שהזיהום התחיל משריטה של קוץ ורד; מסמכים מאוחרים יותר מרמזים שהוא נפצע בהפצצה. ההיסטוריונים עוד לא בטוחים.)</p>
+    <p><b>הפתרון.</b> באמריקה, במעבדה של משרד החקלאות בפיאוריה, גידלו את העובש במכלים ענקיים, וחיפשו זנים טובים יותר. ב־<span class="num">1943</span> הגיע למעבדה מלון רקוב מהשוק, ועליו זן שייצר פי <span class="num">200</span> יותר פניצילין. אחרי שהקרינו אותו בקרני רנטגן ובחרו את הצאצאים הטובים ביותר — פי <span class="num">1,000</span>. לקראת הנחיתה בנורמנדי ב־<span class="num">1944</span> יוצרו כ־<span class="num">2.3</span> מיליון מנות, וב־<span class="num">1945</span> חילקו פלמינג, פלורי וחיין את פרס נובל. היטלי, שבלעדיו כנראה שום דבר מזה לא היה קורה, נשאר בלי פרס.</p>
+
+    <div class="panel challenge">
+      <h3>אתגר <span data-level="standard">(לא חובה — למי שרוצה עוד)</span><span data-push="ontrack">— <span data-kidname></span>, מומלץ בשבילך</span><span data-level="advanced">— <span data-kidname></span>, זה בשבילך</span></h3>
+      <p><b><span class="num">1</span>. שאלה כמותית:</b> עם העובש של פלמינג, חולה אחד דרש כ־<span class="num">2,000</span> ליטר של נוזל עובש. (א) הזן מהמלון ייצר פי <span class="num">200</span> יותר פניצילין מאותה כמות נוזל. כמה ליטרים היו צריכים לחולה אחד עם הזן הזה? (ב) הזן המשופר, אחרי קרני הרנטגן, ייצר פי <span class="num">1,000</span> יותר מהעובש של פלמינג. כמה ליטרים צריך עם הזן הזה כדי לטפל ב־<span class="num">500</span> חולים?</p>
+      <div class="controls">
+        <label>(א) ליטרים לחולה אחד <input type="number" id="chalA" inputmode="decimal" step="any" placeholder="?"></label>
+        <label>(ב) ליטרים ל־<span class="num">500</span> חולים <input type="number" id="chalB" inputmode="decimal" step="any" placeholder="?"></label>
+        <button class="btn small" onclick="checkChallenge()">בדקו</button>
+      </div>
+      <div class="fb" id="chalFb"></div>
+      <p style="margin-top:14px"><b><span class="num">2</span>. שאלה למחשבה:</b> נניח שפלמינג היה מניח את העובש על הצלחת רק <b>אחרי</b> שהחיידקים כבר גדלו לשכבה עבה והפסיקו לגדול. האם הייתה נוצרת טבעת ריקה? למה?</p>
+      <details><summary>רמז</summary><p>חזרו לפרק <span class="num">4</span>: על אילו חיידקים פניצילין עובד הכי טוב?</p></details>
+      <details><summary>התשובה</summary><p>כנראה שלא, או שהטבעת הייתה חלשה מאוד. פניצילין תוקע את הבנאים שמרחיבים את הקיר, ולכן הוא הורג רק חיידקים שגדלים ופותחים את הקיר שלהם. חיידקים שכבר הפסיקו לגדול כמעט לא נפגעים. לכן המזל של פלמינג היה כפול: העובש הספיק לגדול ולהפריש פניצילין <b>לפני</b> שהחיידקים התחילו לגדול סביבו.</p></details>
+    </div>
+  </div>
+
+  <div class="q qc" id="deepQ"></div>
+  <p class="small" id="hint5" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next5" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 6 · TRY AT HOME (shared) -->
+<section class="step" data-step="6">
+  <div class="ch"><span class="stick"></span>לנסות בבית</div>
+  <h2>לנסות בבית: מרוץ העובש בשקיות סגורות</h2>
+  <p>צריך: שלוש פרוסות לחם (עדיף לחם בלי חומרים משמרים), שלוש שקיות שנסגרות היטב, מעט מים, סלוטייפ וטוש. <b>כלל ברזל: את השקיות לא פותחים אף פעם.</b> עובש אפשר לראות דרך הפלסטיק, ולא מריחים אותו. בסוף הניסוי זורקים את השקיות לפח — סגורות.</p>
+
+  <div class="panel">
+    <h3>חלק א׳ — שלוש שקיות (<span class="num">5</span> דקות, ואז הצצה כל יום)</h3>
+    <p>שקית <span class="num">1</span>: פרוסה יבשה. שקית <span class="num">2</span>: פרוסה עם כמה טיפות מים. שקית <span class="num">3</span>: פרוסה עם כמה טיפות מים, שנגעתם בה עם הידיים לפני שטפתם אותן. סוגרים, מסמנים תאריך, ומניחים במקום חמים. כל יום מציירים כל פרוסה: איפה יש נקודות, ובאיזה צבע. אחרי שבוע משווים. זו בדיוק השיטה של מדענים: משנים רק דבר אחד בכל פעם.</p>
+    <details><summary>מה אמור לקרות?</summary><p>בדרך כלל הפרוסה היבשה נשארת נקייה הכי הרבה זמן, כי עובש צריך לחות. בפרוסות הלחות מופיעים כתמים: לבנים ופרוותיים בהתחלה, ואחר כך ירוקים, כחולים או שחורים. נבגים של עובש מרחפים באוויר בכל מקום — כמו הנבג שנחת אצל פלמינג — ולכן גם הפרוסה שלא נגעתם בה יכולה להתעבש. אם בפרוסה מהידיים הופיעו יותר כתמים או מוקדם יותר — זו עוד סיבה טובה לשטוף ידיים.</p></details>
+  </div>
+
+  <div class="panel">
+    <h3>חלק ב׳ — הקרוב של העובש של פלמינג (<span class="num">2</span> דקות)</h3>
+    <p>אם בקערת הפירות מתעבש פעם תפוז או לימון — הסתכלו עליו (בלי לגעת!) לפני שזורקים. האבקה הירוקה־כחלחלה שמכסה אותו היא בדרך כלל עובש מהסוג פניציליום — אותו סוג כמו העובש של פלמינג, אבל מין אחר.</p>
+    <details><summary>מה כדאי לשים לב</summary><p>סביב הכתם הירוק יש לרוב שוליים לבנים: אלה חוטי העובש הצעירים, שעוד לא יצרו נבגים. הצבע הירוק הוא מיליוני נבגים. נשיפה קלה מפזרת אותם באוויר — ולכן לא מנערים פרי מעובש וזורקים אותו בשקית.</p></details>
+  </div>
+
+  <div class="next"><button class="btn" onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 7 · THE BIG PICTURE: RESISTANCE (interactive 4) -->
+<section class="step" data-step="7">
+  <div class="ch"><span class="stick"></span>התמונה הגדולה</div>
+  <h2>המרוץ שהחיידקים מנצחים</h2>
+  <p>בנאום שלו בטקס פרס נובל, ב־<span class="num">1945</span>, פלמינג הזהיר: אם אנשים ייקחו כמות קטנה מדי של פניצילין, החיידקים שישרדו יהיו <b>עמידים</b> לו. כבר ב־<span class="num">1940</span> חיין ועמיתו אדוארד אברהם גילו חיידקים עם אנזים שמפרק פניצילין. איך זה קורה? בואו נראה.</p>
+
+  <!-- ===== INTERACTIVE 4 — המרוץ ===== -->
+  <div class="panel instrument">
+    <h3>מה קורה אחרי הרבה מנות</h3>
+    <p class="cap">בצלחת <span class="num">120</span> חיידקים. רובם רגילים (צהובים), ומעטים עמידים (סגולים, עם "שריון"). כל מנה של התרופה הורגת כמעט את כל הרגילים, אבל רק מעט מהעמידים. אחרי כל מנה, מי ששרד מתחלק וממלא שוב את הצלחת. נחשו קודם: אחרי הרבה מנות, החיידקים בצלחת יהיו...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="skP0" onclick="skPredict(0)">מעטים וחלשים</button>
+        <button id="skP1" onclick="skPredict(1)">ברובם מהסוג העמיד</button>
+        <button id="skP2" onclick="skPredict(2)">ייעלמו לגמרי, לתמיד</button>
+      </div>
+    </div>
+    <canvas role="img" id="skCv" width="640" height="560" aria-label="צלחת עגולה ובה מאה ועשרים חיידקים קטנים. הצהובים רגילים, והסגולים עמידים, עם קו עבה סביבם. ככל שנותנים יותר מנות של התרופה, יש בצלחת יותר חיידקים סגולים. למטה מקרא ופס שמראה כמה אחוזים מהם עמידים"></canvas>
+    <div class="controls">
+      <label>כמה מנות של התרופה נתנו
+        <input type="range" id="skY" min="0" max="5" step="1" value="0" oninput="skSet()" aria-label="מנות" style="direction:ltr">
+      </label>
+      <button class="btn small" onclick="skDose()">עוד מנה ▶</button>
+    </div>
+    <div class="controls">
+      <div class="readout">מנות: <b id="skOutY">?</b></div>
+      <div class="readout">חיידקים עמידים: <b id="skOutS">?</b></div>
+    </div>
+    <p class="cap" id="skMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="skReveal" hidden><span class="hand">!</span><p><b>התרופה לא "מלמדת" את החיידקים להיות חזקים — היא בוחרת.</b> הרגילים מתים, והעמידים המעטים שורדים ומתחלקים. אחרי כמה פעמים, כמעט כל הצלחת עמידה, והתרופה כבר לא עוזרת. לכן כל שימוש מיותר באנטיביוטיקה עוזר לחיידקים העמידים לנצח.</p></div>
+
+  <div id="skAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p><b>מה למדנו היום:</b> פלמינג ראה עיגול בלי חיידקים סביב עובש, והבין שהעובש מפריש חומר — פניצילין. חיידקים מתרבים מהר מאוד, כי הם מכפילים את עצמם. פניצילין תוקע את הבנאים של הקיר שלהם, והם מתפוצצים — ולנו אין קיר כזה, אז הוא לא פוגע בנו. ועכשיו התפקיד שלנו: לוקחים אנטיביוטיקה רק כשרופא אומר, בדיוק כמו שהוא אמר, לא נותנים אותה לאחרים, ולא מבקשים אותה בשביל הצטננות. שאלה לחקור: איפה עוד בטבע מישהו נלחם בחיידקים?</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>רעיון אחד, ארבעה מקומות.</b> בצלחת: פניצילין מתפשט, נמהל, והורג רק איפה שהריכוז מספיק — וזו הטבעת. בגוף: חיידקים מכפילים את עצמם, ולכן זיהום מתפשט מהר. בתוך החיידק: פניצילין תוקע את האנזימים שבונים את הקיר, והמים מפוצצים אותו. ובעולם כולו: כל שימוש בתרופה בוחר בחיידקים העמידים, וזו <b>ברירה טבעית</b> שקורית לנגד עינינו. חיידקים כמו MRSA — סטפילוקוקוס, בדיוק כמו בצלחת של פלמינג — כבר עמידים לפניצילין ולעוד הרבה תרופות, ומדענים מחפשים כל הזמן אנטיביוטיקות חדשות. שאלה לחקור: למה כדאי לחפש תרופות חדשות דווקא באדמה?</p>
+  </div>
+  </div>
+
+  <p class="small" id="hint7" style="text-align:center">כדי להמשיך, נחשו, ותנו לפחות <span class="num">4</span> מנות.</p>
+  <div class="next"><button class="btn" id="next7" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 8 · CONNECTIONS + BONUS -->
+<section class="step" data-step="8">
+  <div class="ch"><span class="stick"></span>החיבורים</div>
+  <h2>איפה עוד מסתתר העובש?</h2>
+  <div class="grid2">
+    <div class="tile"><div class="dom">ישראל · מדע</div><h3>המדען שברח — ומכון ויצמן</h3><p>ארנסט חיין הגיע לאנגליה ב־<span class="num">1933</span> כפליט. אמו ואחותו נרצחו בשואה. אחרי המלחמה הוא נקשר למכון ויצמן למדע ברחובות, ומ־<span class="num">1954</span> היה חבר בחבר הנאמנים שלו.</p></div>
+    <div class="tile"><div class="dom">כימיה · פיזיקה</div><h3>לראות מולקולה בקרני רנטגן</h3><p>איך נראית מולקולת פניצילין? <b>דורותי הודג׳קין</b> מאוקספורד פענחה את המבנה שלה ב־<span class="num">1945</span>, בעזרת קרני רנטגן שעוברות דרך גביש של החומר. מאוחר יותר קיבלה על עבודתה פרס נובל בכימיה.</p></div>
+    <div class="tile"><div class="dom">ביולוגיה · מטבח</div><h3>עובש שאוכלים</h3><p>הפסים הכחולים בגבינה כחולה, כמו רוקפור, הם עובש מאותו סוג בדיוק — פניציליום, אבל מין אחר. הוא נותן לגבינה את הטעם החריף שלה, ומכינים אותה כך כבר מאות שנים.</p></div>
+    <div class="tile"><div class="dom">טבע · כדור הארץ</div><h3>מלחמה בתוך האדמה</h3><p>בכל חופן אדמה חיים מיליארדי חיידקים ופטריות, והם נלחמים על מזון ומקום — גם בעזרת חומרים שהורגים את השכנים. רבות מהאנטיביוטיקות החשובות התגלו אצל יצורים זעירים כאלה, שחיים באדמה.</p></div>
+  </div>
+
+  <details class="bonus" id="giantBox">
+    <summary>בונוס (<span class="num">2</span> דקות): איזו תרופה תבחרו?</summary>
+    <p>במעבדה של בית חולים הניחו על צלחת עם החיידק של חולה שלושה עיגולי נייר, כל אחד עם תרופה אחרת. אחרי יום רואים: סביב עיגול א׳ — טבעת ריקה רחבה. סביב עיגול ב׳ — טבעת צרה. סביב עיגול ג׳ — אין טבעת בכלל, והחיידקים צמודים לנייר. איזו תרופה כדאי לתת לחולה? ומה אפשר להגיד על החיידק הזה ועל תרופה ג׳?</p>
+    <details><summary>התשובה</summary>
+      <p>תרופה א׳: טבעת רחבה אומרת שגם כמות קטנה ממנה, רחוק מהנייר, עוד מספיקה כדי לעצור את החיידק. ובלי טבעת — החיידק הזה <b>עמיד</b> לתרופה ג׳, והיא לא תעזור לחולה. (רופאים בודקים גם עוד דברים, כמו לאן התרופה מגיעה בגוף. אבל הטבעת היא הצעד הראשון — אותה טבעת שפלמינג ראה.)</p>
+    </details>
+  </details>
+
+  <div class="next"><button class="btn" onclick="next()">למבחן! ←</button></div>
+</section>
+
+<!-- 9 · TEST -->
+<section class="step" data-step="9">
+  <div class="ch"><span class="stick"></span>המבחן</div>
+  <h2>בואו נראה מה נשאר בראש</h2>
+  <p>ארבע שאלות, סידור אחד, חישוב אחד — ובסוף אתם המורים. על כל שאלה תקבלו מיד הסבר.</p>
+
+  <div id="mcqs"></div>
+
+  <div class="q">
+    <div class="qt">סדרו את האירועים לפי הזמן, מהמוקדם למאוחר. לחצו על הכרטיסים לפי הסדר (לחיצה נוספת מבטלת):</div>
+    <div class="order" id="order"></div>
+    <div class="controls" style="margin-top:12px">
+      <button class="btn small" id="orderCheck" onclick="checkOrder()" disabled>בדקו את הסדר</button>
+      <button class="btn small ghost" onclick="resetOrder()">מהתחלה</button>
+    </div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+
+  <div class="q" data-track="younger">
+    <div class="qt">חישוב: חיידק אחד מתחלק לשניים כל <span class="num">20</span> דקות. כמה חיידקים יהיו אחרי שעה אחת?</div>
+    <div class="controls"><label>חיידקים <input type="number" id="numYounger" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('younger')">בדקו</button></div>
+    <div class="fb" id="numFbYounger"></div>
+  </div>
+  <div class="q" data-track="older" data-level="advanced">
+    <div class="qt">חישוב: חיידק סטפילוקוקוס מתחלק לשניים בערך כל <span class="num">24</span> דקות. מתחילים מחיידק אחד. (א) כמה חיידקים יהיו אחרי שעתיים ו־<span class="num">24</span> דקות? (ב) אחרי כמה דקות (מההתחלה) יהיו לראשונה יותר מ־<span class="num">1,000</span> חיידקים?</div>
+    <div class="controls"><label>(א) חיידקים <input type="number" id="numAdvR" inputmode="decimal" step="any" placeholder="?"></label><label>(ב) דקות <input type="number" id="numAdv" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('adv')">בדקו</button></div>
+    <div class="fb" id="numFbAdv"></div>
+  </div>
+  <div class="q" data-track="older" data-level="standard">
+    <div class="qt">חישוב: חיידק אחד מתחלק לשניים כל <span class="num">20</span> דקות. כמה חיידקים יהיו אחרי <span class="num">3</span> שעות?</div>
+    <div class="controls"><label>חיידקים <input type="number" id="numOlder" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('older')">בדקו</button></div>
+    <div class="fb" id="numFbOlder"></div>
+  </div>
+
+  <div class="q">
+    <div class="qt">עכשיו אתם המורים. הסבירו לחבר או לחברה, ב־<span class="math">3–4</span> משפטים: <b>מה פלמינג ראה בצלחת — ואיך פניצילין הורג חיידקים בלי לפגוע בנו?</b> אפשר להקליד — או ללחוץ על המיקרופון ולדבר.</div>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <textarea id="explain" placeholder="פלמינג ראה ש..."></textarea>
+      <button class="mic" id="micBtn" onclick="toggleDictation()" title="הקלטה בעברית" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <p class="small" id="micMsg" style="margin:8px 0 0"></p>
+    <div class="controls"><button class="btn small" id="explainBtn" onclick="gradeExplain()">בדקו את ההסבר שלי</button></div>
+    <div class="fb" id="explainFb"></div>
+  </div>
+
+  <p class="small" data-track="older">תזכורת: האתגר שבפרק <span class="num">5</span> שווה שתי נקודות ותג. אפשר לחזור אליו גם אחרי המבחן.</p>
+  <div class="next"><button class="btn" id="finishBtn" onclick="finish()">סיימתי — לתוצאות ←</button></div>
+</section>
+<section class="step" data-step="10">
+  <div class="ch"><span class="stick"></span>הסיכום</div>
+  <h2 id="resTitle">כל הכבוד!</h2>
+  <div class="panel">
+    <div class="score">
+      <div class="ring" id="ring" style="--p:0"><b class="num" id="ringTxt"><span class="num">0</span></b></div>
+      <div style="flex:1;min-width:220px">
+        <p id="resLine" style="font-size:1.15rem"></p>
+        <p class="small" id="resDetail"></p>
+        <div class="small">מד הוואו</div>
+        <div class="meter"><i id="wowMeter"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vault" id="vault">
+    <div class="lock" id="vaultLock" aria-hidden="true">🔒</div>
+    <h3 id="vaultTitle">הסיסמה הסודית של היום</h3>
+    <div id="vaultBody"></div>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>הנקודות שלי</h3>
+      <p style="margin:0"><b class="num" id="xpToday">+<span class="num">0</span></b> XP היום</p>
+      <p class="small" id="xpDetail" style="margin:4px 0 0"></p>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <p class="small" id="xpLevel" style="margin:6px 0 0"></p>
+    </div>
+    <div class="panel">
+      <h3>הרצף שלי</h3>
+      <p style="margin:0" id="streakLine"></p>
+      <div class="streakrow" id="streakRow"></div>
+      <p class="small" id="streakNext" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 id="badgesTitle">תגים שזכית בהם היום</h3>
+    <div class="badges" id="badges"></div>
+    <p class="small" id="badgeNone" style="margin:8px 0 0"></p>
+    <div data-wow="progress"></div>
+  </div>
+
+  <div class="panel">
+    <h3>הניחוש מול המציאות</h3>
+    <p id="resGuess" style="margin:0"></p>
+  </div>
+  <div class="panel">
+    <h3><span class="num">3</span> דברים לספר בארוחת ערב</h3>
+    <p style="margin:0"><span class="num">1</span>. התרופה הכי חשובה במאה העשרים התגלתה כי אלכסנדר פלמינג השאיר צלחת מלוכלכת לפני חופשה. כשחזר, על הצלחת צמח עובש — ומסביבו לא היה אף חיידק.<br>
+    <span class="num">2</span>. פניצילין לא מרעיל את החיידק: הוא תוקע את ה"בנאים" שמרחיבים את הקיר שלו, והחיידק מתפוצץ. לתאים שלנו אין קיר — ולכן הוא לא פוגע בנו, וגם לא עוזר נגד הצטננות.<br>
+    <span class="num">3</span>. המלאי הגדול של פניצילין התחיל ממלון רקוב בשוק באמריקה. אחד משלושת זוכי פרס הנובל, ארנסט חיין, היה פליט יהודי מגרמניה, ואחר כך נקשר למכון ויצמן ברחובות.</p>
+  </div>
+  <div class="controls">
+    <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">שלחו את התוצאה לאבא במייל</a>
+    <button class="btn ghost" onclick="copyResults()">או העתיקו לוואטסאפ</button>
+    <button class="btn ghost small" onclick="restart()">להתחיל מחדש</button>
+    <a class="btn ghost small libLink" href="e/" hidden style="text-decoration:none">כל הגיליונות ›</a>
+  </div>
+
+  <details class="src"><summary>למבוגרים: מקורות ודיוק</summary>
+    <p>הגילוי: Wikipedia, "Discovery of penicillin" — פלמינג חזר למעבדה ב־<span class="num">3</span> בספטמבר <span class="num">1928</span>; צלחות של <i>Staphylococcus aureus</i>; הנבג הגיע כנראה מהמעבדה של C. J. La Touche בקומה מתחת (פלמינג עצמו הציע חלון — עמיתיו חלקו עליו); Ronald Hare (<span class="num">1970</span>): גל חום ואחריו ימים קרירים מ־<span class="num">28</span> באוגוסט <span class="num">1928</span> העדיפו את העובש; פרסום ב־British Journal of Experimental Pathology (<span class="num">1929</span>); העובש — וריאנט של <i>Penicillium notatum</i> (היום <i>P. rubens</i>); פלמינג "כמעט נטש" את העבודה הכימית. PBS NewsHour, "The real story behind the world's first antibiotic". מקום החופשה שונה בין המקורות (סקוטלנד / סאפוק) — לכן בשיעור "חופשה של כמה שבועות".</p>
+    <p>אוקספורד: University of Oxford, "Penicillin: the Oxford story" — "ב־<span class="num">25</span> במאי <span class="num">1940</span> הודבקו שמונה עכברים... ארבעה קיבלו פניצילין... בבוקר העכברים שלא טופלו מתו"; תהליך של היטלי עם "סירי לילה, כדי חלב ואמבטיות"; "אדם גדול פי <span class="num">3000</span> בערך". אלברט אלכסנדר: Wikipedia ו־Oxford — מנה ראשונה ב־<span class="num">12</span> בפברואר <span class="num">1941</span>, שיפור תוך <span class="num">24</span> שעות, המלאי נגמר גם אחרי מיצוי מהשתן; מת במרץ/אפריל <span class="num">1941</span> (המקורות חלוקים בתאריך — לכן "כמה שבועות"); סיפור קוץ הוורד מוטל בספק (ייתכן שנפצע בהפצצה). "כ־<span class="num">2,000</span> ליטר נוזל עובש לחולה אחד" — PBS (הערכה).</p>
+    <p>פיאוריה: PBS — הזן מהמלון "הניב פי <span class="num">200</span>", ואחרי מוטציה ברנטגן "פי <span class="num">1,000</span>" מהאצוות הראשונות של פלמינג; USDA ARS, "The Enduring Mystery of 'Moldy Mary'" — הזן <i>P. rubens</i> NRRL <span class="num">1951</span>, ומי מצאה את המלון "לא ברור" (Mary Hunt או אישה אחרת). National Geographic (<span class="num">2020</span>), "How World War II put penicillin into every pharmacy" — "<span class="num">2.3</span> מיליון מנות יוצרו לקראת D-Day" (מקור יחיד שמצאנו). נובל <span class="num">1945</span> לפלמינג, פלורי וחיין (nobelprize.org); היטלי לא נכלל (PBS). אזהרת פלמינג על עמידות: נאום הנובל, <span class="num">11</span> בדצמבר <span class="num">1945</span> (מצוטט אצל PBS ו־nobelprize.org).</p>
+    <p>חיין: Wikipedia, "Ernst Chain" — נולד בברלין ב־<span class="num">1906</span>, הגיע לאנגליה ב־<span class="num">1933</span> "עם <span class="num">10</span> לירות בכיס", אמו ואחותו נרצחו בידי הנאצים, חבר מועצת הנאמנים של מכון ויצמן מ־<span class="num">1954</span> (וגם JTA, <span class="num">26</span>.<span class="num">2</span>.<span class="num">1954</span>); JTA (<span class="num">1949</span>) — מונה לראש מכון ביולוגי מתוכנן במכון ויצמן, הפתיחה נדחתה. פניצילינאז: E. P. Abraham &amp; E. Chain, Nature <span class="num">146</span>, <span class="num">837</span> (<span class="num">1940</span>), "An enzyme from bacteria able to destroy penicillin". הודג׳קין: nobelprize.org, "Enhancing X-ray vision" — מבנה הפניצילין (<span class="num">1945</span>), נובל בכימיה <span class="num">1964</span>.</p>
+    <p>מנגנון: NCBI StatPearls, "Penicillin" — פניצילין נקשר לחלבונים קושרי־פניצילין (טרנספפטידאזות) ומונע את הקישור הצולב של הפפטידוגליקן, והחיידק מתפרק; לתאים אנושיים אין דופן תא. פועל בעיקר על חיידקים בשלב גדילה (Wikipedia, על עבודת Margaret Jennings). זמן הכפלה: LibreTexts Microbiology, "Generation time" — כ־<span class="num">20</span> דקות ל־<i>E. coli</i> בתנאים אופטימליים; לסטפילוקוקוס כ־<span class="math">24–30</span> דקות (לכן <span class="num">24</span> במשימה המתקדמת). פניציליום על פירות הדר (<i>P. digitatum</i>, <i>P. italicum</i>) ובגבינה כחולה (<i>P. roqueforti</i>) — ידוע. ההדמיות מפושטות: גודל הטבעת, קצב הגדילה ומודל העמידות (מנה הורגת <span class="num">90%</span> מהרגילים ו־<span class="num">10%</span> מהעמידים) להמחשה.</p>
+    <p>במבחן: צעיר — <span class="math">1 → 2 → 4 → 8</span> (שעה = <span class="num">3</span> חלוקות); בוגר — <span class="math">180 ÷ 20 = 9</span> הכפלות, <span class="math">2⁹ = 512</span>; מתקדם — <span class="math">144 ÷ 24 = 6</span>, <span class="math">2⁶ = 64</span>; ויותר מ־<span class="num">1,000</span> לראשונה אחרי <span class="num">10</span> הכפלות (<span class="math">2⁹ = 512</span>, <span class="math">2¹⁰ = 1,024</span>): <span class="math">10 × 24 = 240</span> דקות; אתגר — <span class="math">2,000 ÷ 200 = 10</span> ליטר, ו־<span class="math">2,000 ÷ 1,000 = 2</span> ליטר לחולה, <span class="math">2 × 500 = 1,000</span> ליטר ל־<span class="num">500</span> חולים.</p>
+  </details>
+</section>
+</main>
+<button class="fab" id="fab" onclick="openChat()" aria-label="שאלו את ארטו"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span><span class="lbl">לא הבנתי? שאלו את ארטו</span></button>
+<section class="chat" id="chat" dir="rtl" lang="he" aria-label="שיחה עם ארטו">
+  <header>
+    <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span>
+    <div><b>ארטו</b><small>הספרן של אלכסנדריה · כאן בשבילכם</small><small class="left" id="artoLeft" hidden></small></div>
+    <button class="x" onclick="closeChat()" aria-label="סגירה">×</button>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="composer">
+    <button class="mic" id="chatMic" onclick="chatDictate()" title="לדבר במקום להקליד" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="chatIn" rows="1" placeholder="מה לא הבנתם? או — מה עוד מסקרן אתכם?"></textarea>
+    <button class="send" id="chatSend" onclick="sendChat()" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+  </div>
+</section>
+</div>
+<div class="gate" id="gate" dir="rtl" lang="he" aria-label="כניסה">
+  <div class="card">
+    <div class="disc" aria-hidden="true"></div>
+    <h2>שורשים וכנפיים</h2>
+    <p>הדף הזה הוא רק <span id="gateNames"></span>. מה סיסמת הכניסה? היא כתובה במייל של שורשים וכנפיים (זו לא הסיסמה הסודית של היום).</p>
+    <form onsubmit="return gateSubmit(event)">
+      <input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="סיסמת כניסה" aria-label="סיסמת כניסה">
+      <button class="btn" type="submit">כניסה</button>
+    </form>
+    <p class="err" id="gateErr"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- edition data (the nightly bot fills these from the parents' ledger) ---------- */
+const EDITION = { n:80, code:'WOW-080', date:'2026-12-03', title:'העובש שהציל מיליונים — כי מישהו השאיר צלחת מלוכלכת', parent:'parent@example.com' };
+/* kids: id → name, gender (f), age, grade, which CONTENT TRACK they use ('younger' and 'older' — several kids can share a track), an optional cc for their parent on the completion mail, and an optional level:'advanced' (elements with data-level="advanced" replace their data-level="standard" twins; the assistant and the grader push harder). Track ids are fixed; kids are not. */
+const KIDS = {
+  younger: { name:'יובל', f:false, age:'8–9',   grade:'ג–ד', track:'younger' },
+  older:   { name:'נועה', f:true,  age:'10–11', grade:'ה–ו', track:'older' },
+  // more kids can share a track — e.g. a cousin on the older track whose parent gets a cc of the completion mail,
+  // and an especially strong kid on the ADVANCED level (harder twin of the numeric task, the challenge addressed to them, a pushier assistant/grader):
+  // dani: { name:'דני', f:false, age:'11', grade:'ו', track:'older', cc:'their.parent@example.com', level:'advanced' },
+};
+const STATS = { younger:{ streak:0, best:0, xp:0, badges:[] }, older:{ streak:0, best:0, xp:0, badges:[] } };
+const PW_ENC = '16nXkdeV16Ig153XoiDXn9eV15zXng=='; // base64 of the reversed password
+const LEVELS = [ [0,'סקרן','סקרנית'], [150,'חוקר צעיר','חוקרת צעירה'], [400,'מגלה','מגלה'], [800,'מדען','מדענית'], [1500,'פרופסור','פרופסורית'], [2500,'גאון','גאונית'], [4000,'אגדה','אגדה'] ];
+/* public-site access: PROXY.url = the assistant proxy (Vercel Functions; config.proxy_url, ends with /api); PROXY.pwHash = SHA-256 hex of the kids' entrance password (config.gate_pw_hash).
+   Both empty → no gate, ארטו only inside Claude. The gate never shows inside the Claude viewer. */
+/* THE APP (runtime mode): the server prepends `window.RUNTIME = { api, kidToken, edition, profile?, library }` before this fragment.
+   With a kid token the profile is loaded (server-injected or fetched), the kid is picked automatically, there is no picker and no gate,
+   completions are POSTed to the app, and the assistant is the app's own /api/arto (system prompt server-side). Without a token → demo profile. */
+const RT = (typeof window!=='undefined' && window.RUNTIME && typeof window.RUNTIME==='object') ? window.RUNTIME : null;
+const PROXY = RT ? { url: String(RT.api||'/api').replace(/\/+$/,'')+'/arto', pwHash:'', app:true } : { url:'', pwHash:'' };
+/* app level → engine mapping: support→younger track; advanced→data-level=advanced; on_track|advanced→push */
+const GRADES_HE = ['ב','ג','ד','ה','ו','ז','ח'];
+const APP_LEVELS = { support:{level:'standard',push:'none'}, standard:{level:'standard',push:'ontrack'}, advanced:{level:'advanced',push:'advanced'} };   // 'on_track' (legacy) = standard
+const LEVEL_HE = { support:'צריך/ה עזרה', standard:'רגיל', advanced:'מתקדם/ת' };
+function normLevel(l){ return l==='on_track' ? 'standard' : (APP_LEVELS[l] ? l : 'standard'); }
+/* the content track follows the grade (ב–ד → younger, ה–ח → older); 'support' always takes the younger track, 'advanced' always the older one */
+function trackFor(grade, level){ let t = level==='support' ? 'younger' : level==='advanced' ? 'older' : ((()=>{ const gi=GRADES_HE.indexOf(String(grade||'').trim()); return (gi>=0 && gi<=2) ? 'younger' : 'older'; })());
+  /* an edition may ship a single track (or legacy track ids): fall back to what exists in the markup */
+  const avail=[...new Set([...document.querySelectorAll('[data-track]')].map(e=>e.dataset.track))]; if(avail.length && !avail.includes(t)) t = avail.includes('older') ? 'older' : avail[0]; return t; }
+function kidFromProfile(p){ const lv=normLevel(p.level), m=APP_LEVELS[lv]; return { name:p.name, f:!!p.feminine, age:String(p.age||''), grade:String(p.grade||''), track:trackFor(p.grade, lv), level:m.level, push:m.push, appLevel:lv }; }
+function setKids(obj){ Object.keys(KIDS).forEach(k=>delete KIDS[k]); Object.assign(KIDS, obj); }
+if(RT && !RT.kidToken){ /* demo: a guest of either gender, level chosen under the picker */
+  setKids({ guest_m: kidFromProfile({name:'אורח', feminine:false, age:'10', grade:'ה', level:'standard'}), guest_f: kidFromProfile({name:'אורחת', feminine:true, age:'10', grade:'ה', level:'standard'}) });
+  STATS.guest_m = { streak:0, best:0, xp:0, badges:[] }; STATS.guest_f = { streak:0, best:0, xp:0, badges:[] };
+}
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use==='function');   // opened inside Claude (review copy) vs. the public site
+
+/* ---------- state ---------- */
+const S = { kid:null, track:null, started:false, challenge:false, step:0, guess:0, qc:{}, mcq:{}, order:[], orderScore:null, num:null, explain:0, explainText:'', explainGraded:false };
+/* ---------- the app: gamification hooks (keep byte-for-byte; the app serves window.WOW, elsewhere these are no-ops) ---------- */
+const ENGINE_VERSION = '2';
+/* WOW_META — what this edition grows (roots, weights), the collectible card, and a skill tag + difficulty (1–5) per test item. Rewrite it for every new topic; keep the structural item ids. */
+const WOW_META = {
+  v: 1,
+  roots: [ { id:'biology', w:3 }, { id:'chemistry', w:2 }, { id:'history', w:2 }, { id:'math', w:2 } ],
+  hero: { name:'פניצילין — העובש שהציל מיליונים', fact:'פניצילין תוקע את בניית הקיר של החיידק, והחיידק מתפוצץ. לתאים שלנו אין קיר — ולכן הוא לא פוגע בנו.' },
+  items: {
+    'predict':        { skill:'estimation',                 d:2 },
+    'qc:scale':       { skill:'prior-knowledge',            d:1 },
+    'qc:goalQ':       { skill:'scientific-observation',     d:1 },
+    'qc:beatQ':       { skill:'diffusion-concentration',    d:2 },
+    'qc:frameQ':      { skill:'exponential-growth',         d:2 },
+    'qc:lineQ':       { skill:'selective-toxicity',         d:2 },
+    'qc:deepQ':       { skill:'history-of-science',         d:1 },
+    'mcq:shared:0':   { skill:'diffusion-concentration',    d:1 },
+    'mcq:shared:1':   { skill:'cell-wall-mechanism',        d:2 },
+    'mcq:shared:2':   { skill:'bacteria-vs-viruses',        d:2 },
+    'mcq:younger:0':  { skill:'controlled-experiment',      d:1 },
+    'mcq:older:0':    { skill:'natural-selection',          d:3 },
+    'order':          { skill:'timeline-reasoning',         d:2 },
+    'num:younger':    { skill:'doubling',                   d:1 },
+    'num:older':      { skill:'powers-of-two',              d:2 },
+    'num:adv':        { skill:'exponential-growth-two-step',d:4 },
+    'challenge':      { skill:'ratios-and-scale',           d:4 },
+    'explain':        { skill:'mechanism-explanation',      d:4 }
+  }
+};
+const WOW = (typeof window!=='undefined' && window.WOW && window.WOW.emit) ? window.WOW : { emit(){}, mount(){} };
+S.tries = {};
+function wowTry(id){ S.tries[id]=(S.tries[id]||0)+1; return S.tries[id]; }
+const KEY='wow-'+EDITION.code+(RT&&RT.kidToken?'-'+String(RT.kidToken).slice(0,8):'');
+const fmt = n => Math.round(n).toLocaleString('he-IL');
+const FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 3 2 3c2 0 1-4 2-10z"/></svg>';
+const KID = () => KIDS[S.kid] || KIDS.younger;
+const F = () => !!KID().f;                          // feminine?
+const G = (m,f) => F()? f : m;                     // gendered string
+const NAME = () => KID().name;
+/* names in the static markup come from KIDS */
+function buildPicker(){ document.querySelector('.tracks').innerHTML = Object.entries(KIDS).map(([id,k])=>'<button class="track" data-pick="'+id+'" data-trk="'+k.track+'" onclick="pickKid(\''+id+'\')"><span class="av">'+esc(k.name)+'</span><span><b>'+esc(k.name)+'</b><small>'+(RT?(k.f?'בת':'בן'):(k.track==='younger'?'המסלול הצעיר':'המסלול הבוגר'))+'</small></span></button>').join(''); }
+buildPicker();
+function fillKidStrings(){ const k=KID(); document.querySelectorAll('[data-kidpill]').forEach(el=>{ el.textContent='המסלול של '+k.name; }); document.querySelectorAll('[data-kidname]').forEach(el=>{ el.textContent=k.name; }); document.querySelectorAll('[data-g]').forEach(el=>{ const [m,f]=el.dataset.g.split('|'); el.textContent = k.f ? f : m; }); }
+document.getElementById('gateNames').textContent = (()=>{ const n=Object.values(KIDS).map(k=>'ל'+k.name); return n.length>1 ? n.slice(0,-1).join(', ')+' ו'+n[n.length-1] : (n[0]||''); })();
+/* the library of past editions lives at <site>/e/ — from an archived copy (…/e/NNN/) that is ../, from the root it is e/ */
+const LIB_URL = RT ? String(RT.library||'/library') : (/\/e\/\d{3}\/?(index\.html)?$/.test(location.pathname) ? '../' : 'e/');
+document.querySelectorAll('.libLink').forEach(a=>{ a.href=LIB_URL; a.hidden=IN_CLAUDE; });
+const TODAY = new Date().toLocaleDateString('en-CA');                                     // YYYY-MM-DD, device local time
+const LATE = TODAY > ((RT&&RT.edition&&RT.edition.date)||EDITION.date);                   // an old edition completed on a later day: XP yes, streak no (the app's date wins)
+function decodePw(){ try{ return decodeURIComponent(escape(atob(PW_ENC))).split('').reverse().join(''); }catch(e){ return '—'; } }
+function levelFor(xp, f){ let L=LEVELS[0], i=0; LEVELS.forEach((l,k)=>{ if(xp>=l[0]){ L=l; i=k; } }); return { i, name: f?L[2]:L[1], next: LEVELS[i+1]?LEVELS[i+1][0]:null }; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+/* ---------- progress / navigation ---------- */
+const prog = document.getElementById('progress');
+for(let i=0;i<10;i++){ prog.appendChild(document.createElement('span')); }
+function paintProgress(){ [...prog.children].forEach((s,i)=>{ const k=i+1; s.className = k<S.step?'done':(k===S.step?'cur':''); }); }
+function next(){ goTo(S.step+1); }
+function goTo(n){
+  const sec = document.querySelector(`.step[data-step="${n}"]`);
+  if(!sec) return;
+  S.step = n; sec.classList.add('shown'); paintProgress();
+  requestAnimationFrame(()=>{ sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); });
+  if(n===1){ showArtoTip(); } if(n===2) drUpdate(); if(n===3) whUpdate(); if(n===4) twUpdate(); if(n===7) skUpdate(); if(n===9) buildTest();
+  save();
+}
+function pickKid(id){
+  if(S.started || !KIDS[id]) return;
+  S.kid = id; S.track = KIDS[id].track; document.body.dataset.track = S.track; document.body.dataset.kid = id; document.body.dataset.level = KIDS[id].level||'standard'; document.body.dataset.push = KIDS[id].push||'none';
+  document.querySelectorAll('.track').forEach(b=>b.classList.toggle('on', b.dataset.pick===id));
+  fillKidStrings();
+  const st=STATS[id]||{streak:0,xp:0}, lv=levelFor(st.xp, F());
+  document.getElementById('who').innerHTML = '<b>'+NAME()+'</b><span class="statpill" title="רצף ימים"><span class="flame">'+FLAME+'</span><span class="num">'+st.streak+'</span></span><span class="statpill lvl" title="רמה">'+lv.name+'</span>';
+  document.getElementById('startBtn').disabled = false;
+  save();
+}
+function startLesson(){ if(!S.kid) return; S.started=true; document.querySelectorAll('.track').forEach(b=>b.disabled=true); document.getElementById('startBtn').disabled=true; next(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({kid:S.kid, guess:S.guess})); }catch(e){} }
+function restore(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    if(d.guess){ const b=scaleQ.querySelector('.scaleopt[data-scale="'+d.guess+'"]'); if(b) pickScale(b); }
+    if(d.kid && KIDS[d.kid] && !(RT&&RT.kidToken)){ pickKid(d.kid); } }catch(e){}
+}
+function restart(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- entrance gate (public site) ---------- */
+const GATE_KEY='wow-gate';
+async function sha256(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function gatePw(){ try{ return localStorage.getItem(GATE_KEY)||''; }catch(e){ return ''; } }
+async function gateCheck(){
+  if(IN_CLAUDE || RT || !PROXY.pwHash) return;                 // gate only on the legacy public site (the app uses personal links)
+  gate.classList.add('on');                                    // cover the page at once, then check the remembered password
+  const saved=gatePw();
+  if(saved && (await sha256(saved))===PROXY.pwHash){ gate.classList.remove('on'); return; }   // remembered on this device
+  setTimeout(()=>gateIn.focus(),50);
+}
+async function gateSubmit(ev){
+  ev.preventDefault();
+  const v=gateIn.value.trim(); if(!v) return false;
+  if((await sha256(v))===PROXY.pwHash){ try{ localStorage.setItem(GATE_KEY, v); }catch(e){} gate.classList.remove('on'); toast('ברוכים הבאים!'); }
+  else { gateErr.textContent='לא נכון — נסו שוב, או בקשו מאבא ואמא.'; gateIn.select(); }
+  return false;
+}
+
+
+/* ---------- hero guess: what happened to the bacteria next to the mould? ----------
+   Four choices. The right answer: 2 — the mould released a substance (penicillin) that killed them. */
+const SCALE_ANS = 2;
+const fmtSigns = n => ({1:'העובש אכל אותם',2:'העובש הפריש חומר שהרג אותם',3:'העובש הסתיר מהם את האור',4:'סתם מקרה'})[n] || String(n);
+const SCALE_FB_RIGHT = '<span class="pill-ok">קלעתם!</span> העובש הפריש חומר שהתפשט בצלחת והרג את החיידקים שסביבו. איך החומר הזה הורג חיידק — ולמה הוא לא פוגע בנו? על זה השיעור.';
+const SCALE_FB = {
+  1: '<span class="pill-bad">לא אכל.</span> העובש בכלל לא נגע בהם — היה ביניהם רווח ריק. הוא הפריש חומר שהתפשט סביבו והרג אותם. על זה השיעור.',
+  2: SCALE_FB_RIGHT,
+  3: '<span class="pill-bad">לא האור.</span> החיידקים האלה גדלים מצוין גם בחושך — למשל בתוך הגוף שלנו. העובש הפריש חומר שהתפשט סביבו והרג אותם. על זה השיעור.',
+  4: '<span class="pill-bad">לא מקרה.</span> פלמינג חזר על הניסוי שוב ושוב, ותמיד נוצר עיגול ריק סביב העובש. העובש הפריש חומר שהרג אותם. על זה השיעור.'
+};
+const scaleQ = document.getElementById('scaleQ'), scaleFb = document.getElementById('scaleFb');
+function pickScale(btn){
+  if(scaleQ.classList.contains('done')) return;
+  const v = +btn.dataset.scale, ok = v===SCALE_ANS;
+  S.guess = v;
+  scaleQ.classList.add('done');
+  for(const b of scaleQ.querySelectorAll('.scaleopt')){
+    const bv = +b.dataset.scale;
+    b.dataset.state = bv===SCALE_ANS ? 'right' : (bv===v ? 'wrong' : '');
+    b.setAttribute('aria-disabled','true');
+  }
+  scaleFb.innerHTML = SCALE_FB[v] + (ok ? '' : ' התשובה מסומנת בירוק.');
+  scaleFb.classList.add('show');
+  WOW.emit('item', { id:'qc:scale', kind:'quick', correct: ok, attempt: wowTry('qc:scale') });
+  save();
+}
+scaleQ.addEventListener('click', e => { const b = e.target.closest('.scaleopt'); if(b) pickScale(b); });
+</script>
+<script>
+/* ---------- shared canvas helpers for this edition ---------- */
+const XREDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function xArrow(c,x,y,dx,dy,s){ const a=Math.atan2(dy,dx); c.beginPath(); c.moveTo(x,y);
+  c.lineTo(x-s*Math.cos(a-0.42), y-s*Math.sin(a-0.42)); c.lineTo(x-s*Math.cos(a+0.42), y-s*Math.sin(a+0.42)); c.closePath(); c.fill(); }
+function xPlate(c,x,y,w,h,alpha){ c.fillStyle=css('--card'); c.globalAlpha=alpha||.86; c.beginPath(); c.roundRect(x,y,w,h,9); c.fill(); c.globalAlpha=1; }
+function xText(c,txt,x,y,size,col,align,weight){ size=Math.max(24,size)*LS(); c.font=(weight||'700')+' '+size+'px Rubik, Arial'; c.direction='rtl'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); c.direction='ltr'; }
+/* a text label on its own plate (Hebrew), centred at x */
+function xLabel(c,txt,x,y,size,col,alpha){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='rtl'; const w=c.measureText(txt).width; x=clamp(x, w/2+12, c.canvas.width-w/2-12); xPlate(c,x-w/2-10,y-size*0.9,w+20,size*1.8,alpha); xText(c,txt,x,y,size/LS(),col,'center'); return w; }
+/* ---------- small helpers for this edition ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function isDark(){ const t=document.documentElement.dataset.theme; return t==='dark' || (t!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+/* phones: the 640px canvas is shown at ~346 CSS px, so every label is drawn ~1.55× bigger there (22px → ≈18 CSS px) (and the panel lets the canvas bleed to the screen edges) */
+const LS = () => (window.innerWidth<=640 ? 1.55 : 1);
+const PI = Math.PI, DEG = PI/180;
+/* ---------- this edition's colours ---------- */
+const GOOD = () => isDark() ? '#4FD08F' : '#1F8A5B';
+const DANG = () => isDark() ? '#F2806F' : '#C8452D';
+const GOLD = () => isDark() ? '#F6C454' : '#E2A21F';
+const BLUE = () => isDark() ? '#6FB2E8' : '#2F6F9F';
+const INK = () => css('--ink');
+const GREY = () => isDark() ? '#8C90AE' : '#9AA0B4';
+const SEAD = () => isDark() ? '#0B1F3A' : '#123A63';      // the dark deep sea
+const SEAL = () => isDark() ? '#1B4F7E' : '#9CCBEA';      // a lighter, map-style sea
+const LANDC = () => isDark() ? '#5E4E33' : '#E3CC9E';
+const ROCK = () => isDark() ? '#8A7047' : '#B08A55';
+const SKY = () => isDark() ? '#1D3266' : '#C9E1F2';
+function predictFirst(msgEl, verb){ msgEl.innerHTML='<b>נחשו קודם</b> (למעלה), ואז '+(verb||'נסו')+'.'; }
+function segOn(prefix, n, k){ for(let i=0;i<n;i++){ const b=document.getElementById(prefix+i); if(b) b.classList.toggle('on', i===k); } }
+function xMath(c,txt,x,y,size,col,align){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='ltr'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); }
+const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = id => document.getElementById(id);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt1 = v => (Math.round(v*10)/10).toString();
+const fmtK = v => Math.round(v).toLocaleString('en-US');
+const NOW = () => (window.performance && performance.now) ? performance.now() : Date.now();
+
+/* ---------- this edition's colours ---------- */
+const AGAR = () => isDark() ? '#5A4A2A' : '#F3E3B0';      // the jelly in the dish
+const GLASS = () => isDark() ? '#8C90AE' : '#9AA0B4';     // the dish rim
+const COL = () => isDark() ? '#F6C454' : '#E9C46A';       // a bacterial colony
+const COLD = () => isDark() ? '#FBD9A0' : '#9A6B12';      // its outline
+const MOULD = () => isDark() ? '#5FBF7F' : '#3E8E5A';     // the mould
+const MOULDL = () => isDark() ? '#A8E0B8' : '#8BC79B';    // its fuzzy light part
+const PEN = () => isDark() ? '#5FD3C6' : '#1C9A8C';       // penicillin
+const RES = () => isDark() ? '#C79BF2' : '#7B3FB8';       // a resistant bacterium
+const RESD = () => isDark() ? '#EBD9FF' : '#3E1A66';      // its "armour"
+const WALL = () => isDark() ? '#D9A27E' : '#8C5A3C';      // the bacterial wall bricks
+const WATERC = () => isDark() ? '#2D5F8F' : '#BFE0F5';    // the water inside
+const BUILD = () => isDark() ? '#F2B65A' : '#E0954A';     // the wall builders (enzymes)
+const HUMAN = () => isDark() ? '#E79A93' : '#F4B6AE';     // a human cell
+const HUMAND = () => isDark() ? '#FFD3CE' : '#B5524A';
+const PANELBG = () => css('--sky2');
+/* a curved arrow around (x,y), radius r, from angle a0 to a1 (radians, canvas angles) */
+function curvedArrow(c,x,y,r,a0,a1,col,lw){ c.strokeStyle=col; c.fillStyle=col; c.lineWidth=lw||7; c.lineCap='round'; c.beginPath(); c.arc(x,y,r,a0,a1,a1<a0); c.stroke();
+  const ex=x+r*Math.cos(a1), ey=y+r*Math.sin(a1), dir=a1>a0?1:-1, tx=-Math.sin(a1)*dir, ty=Math.cos(a1)*dir; xArrow(c,ex+tx*10,ey+ty*10,tx,ty,24); c.lineCap='butt'; }
+function bigArrow(c,x0,y0,x1,y1,col,lw){ c.strokeStyle=col; c.fillStyle=col; c.lineWidth=lw||7; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); xArrow(c,x1,y1,x1-x0,y1-y0,24); }
+/* a seeded random generator, so every redraw puts the colonies in the same places */
+function seeded(seed){ let s=seed; return ()=>{ s=(s*16807)%2147483647; return s/2147483647; }; }
+const heNum = n => Math.round(n).toLocaleString('en-US');
+function dish(c,cx,cy,r){ c.fillStyle=AGAR(); c.beginPath(); c.arc(cx,cy,r,0,2*PI); c.fill(); c.strokeStyle=GLASS(); c.lineWidth=10; c.stroke(); c.globalAlpha=.35; c.strokeStyle='#FFFFFF'; c.lineWidth=4; c.beginPath(); c.arc(cx,cy,r-16,0,2*PI); c.stroke(); c.globalAlpha=1; }
+/* a bacterium as a small capsule */
+function bug(c,x,y,len,wd,ang,fill,stroke,lw){ c.save(); c.translate(x,y); c.rotate(ang); c.fillStyle=fill; c.strokeStyle=stroke; c.lineWidth=lw||2; c.beginPath(); c.roundRect(-len/2,-wd/2,len,wd,wd/2); c.fill(); c.stroke(); c.restore(); }
+
+/* ---------- step 2 (interactive 1): Fleming's dish — the clear ring ---------- */
+const drCv=$('drCv'), drctx=drCv.getContext('2d');
+const DR={ opened:0, pred:-1, s:0, mode:0, run:0, seenC:0, seenMid:0, seenLate:0, revealed:0 };
+const drS_=$('drS');
+const DR_CX=320, DR_CY=284, DR_R=232, DR_MX=270, DR_MY=250;
+const DR_COL=(()=>{ const r=seeded(11), a=[]; while(a.length<190){ const ang=r()*2*PI, d=Math.sqrt(r())*(DR_R-24); a.push({ x:DR_CX+d*Math.cos(ang), y:DR_CY+d*Math.sin(ang), b:0.4+r()*0.9, g:0.8+r()*0.5 }); } return a; })();
+const drMouldR = d => d<=0 ? 10 : 14+9*Math.min(d,5);                   // the mould colony grows
+const drRing = d => d<=0 ? 0 : drMouldR(d) + 78*(1-Math.exp(-d/1.3));   // where penicillin is still strong enough: grows, then stops
+function drPredict(k){ DR.pred=k; segOn('drP',3,k); WOW.emit('item', { id:'dish:predict', kind:'quick', correct:k===1, attempt: wowTry('dish:predict') });
+  drMsg.innerHTML='רשמנו את הניחוש. עכשיו הזיזו את הימים — ובדקו גם את צלחת הביקורת.'; segOn('drM',2,DR.mode); drNote(); drUpdate(); }
+function drOpen(){ if(!DR.opened){ DR.opened=1; WOW.emit('open', { id:'dish' }); } }
+function drNote(){ const d=DR.s; if(DR.mode===1){ if(d>=3) DR.seenC=1; } else { if(d>=1&&d<=3) DR.seenMid=1; if(d>=4) DR.seenLate=1; } }
+function drMode(m){ if(DR.pred<0){ predictFirst(drMsg,'בחרו צלחת'); return; } drOpen(); DR.mode=m; segOn('drM',2,m); drNote(); drMsgSet(); drUpdate(); }
+function drSet(){ if(DR.pred<0){ drS_.value=DR.s; predictFirst(drMsg,'הזיזו'); return; } drOpen(); DR.s=+drS_.value; drNote(); drMsgSet(); drUpdate(); }
+function drSpin(){ if(DR.pred<0){ predictFirst(drMsg,'הריצו'); return; } drOpen(); if(DR.run) return;
+  if(RM()){ DR.s=5; drS_.value=5; drNote(); drMsgSet(); drUpdate(); return; }
+  DR.run=1; let d=0; DR.s=0; drS_.value=0; drUpdate();
+  const tick=()=>{ d++; DR.s=d; drS_.value=d; drNote(); drMsgSet(); drUpdate(); if(d<5 && document.body.contains(drCv)) setTimeout(tick,650); else DR.run=0; };
+  setTimeout(tick,650); }
+function drMsgSet(){ const d=DR.s;
+  drMsg.innerHTML = d===0 ? '<b>יום <span class="num">0</span>:</b> רק ג׳לי. החיידקים עוד קטנים מכדי לראות.'
+    : DR.mode===1 ? (d<=1 ? '<b>צלחת ביקורת:</b> מופיעות נקודות קטנות — מושבות של חיידקים.' : '<b>צלחת ביקורת:</b> חיידקים בכל מקום. אין עובש — ואין עיגול ריק.')
+    : d<=2 ? '<b>העובש גדל, ומפריש פניצילין</b> שמתפשט סביבו (הענן הירוק־תכלת). קרוב אליו — אין חיידקים.'
+    : '<b>העיגול הריק כמעט לא גדל יותר:</b> רחוק מהעובש הפניצילין נעשה חלש מדי, והחיידקים שם גדלים כרגיל.'; }
+function drUpdate(){ const known=DR.pred>=0, d=DR.s;
+  drOutS.innerHTML = known ? '<span class="num">'+d+'</span>' : '?';
+  drOutState.textContent = !known ? '?' : d===0 ? 'רק ג׳לי' : DR.mode===1 ? 'חיידקים בכל מקום' : d<=2 ? 'העיגול הריק גדל' : 'העיגול הריק נעצר';
+  drDraw(); drCheck(); }
+function drCheck(){ if(DR.pred>=0 && !DR.revealed && DR.seenC && DR.seenMid && DR.seenLate){ DR.revealed=1; drReveal.hidden=false; drAfter.hidden=false; hint2.textContent='ענו על השאלה כדי להמשיך.'; } }
+function drDraw(){ const c=drctx, W=640, H=560, known=DR.pred>=0, d=known?DR.s:0, mould=DR.mode===0;
+  c.fillStyle=PANELBG(); c.fillRect(0,0,W,H);
+  dish(c,DR_CX,DR_CY,DR_R);
+  const mr=drMouldR(d), ring=mould?drRing(d):0;
+  /* penicillin cloud: strong near the mould, fading outwards */
+  if(mould && d>0){ const pr=mr+60+34*d, g=c.createRadialGradient(DR_MX,DR_MY,mr*0.6,DR_MX,DR_MY,pr); g.addColorStop(0, PEN()); g.addColorStop(1, 'rgba(28,154,140,0)');
+    c.save(); c.beginPath(); c.arc(DR_CX,DR_CY,DR_R-6,0,2*PI); c.clip(); c.globalAlpha=.42; c.fillStyle=g; c.beginPath(); c.arc(DR_MX,DR_MY,pr,0,2*PI); c.fill(); c.restore(); c.globalAlpha=1; }
+  /* colonies */
+  DR_COL.forEach(k=>{ const age=d-k.b; if(age<=0) return; const rr=Math.min(13, 3+age*4)*k.g; const dist=Math.hypot(k.x-DR_MX,k.y-DR_MY);
+    if(mould && dist<ring+rr*0.4) return;                 /* killed before it could grow */
+    c.fillStyle=COL(); c.strokeStyle=COLD(); c.lineWidth=2; c.beginPath(); c.arc(k.x,k.y,rr,0,2*PI); c.fill(); c.stroke(); });
+  if(mould){
+    /* the mould: a fuzzy green patch */
+    const r=seeded(5); c.fillStyle=MOULD(); c.beginPath(); c.arc(DR_MX,DR_MY,mr,0,2*PI); c.fill();
+    c.fillStyle=MOULDL(); for(let i=0;i<9;i++){ const a=r()*2*PI, q=r()*mr*0.6; c.beginPath(); c.arc(DR_MX+q*Math.cos(a),DR_MY+q*Math.sin(a),mr*(0.18+r()*0.18),0,2*PI); c.fill(); }
+    if(d>0){ c.save(); c.beginPath(); c.arc(DR_CX,DR_CY,DR_R-6,0,2*PI); c.clip(); c.strokeStyle=DANG(); c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.arc(DR_MX,DR_MY,ring,0,2*PI); c.stroke(); c.setLineDash([]); c.restore();
+      /* penicillin spreading: little arrows */
+      if(d<=3){ c.save(); c.globalAlpha=.9; for(let i=0;i<6;i++){ const a=i*PI/3+0.4, r0=mr+14, r1=Math.min(ring-8, mr+46); if(r1>r0+12) bigArrow(c,DR_MX+r0*Math.cos(a),DR_MY+r0*Math.sin(a),DR_MX+r1*Math.cos(a),DR_MY+r1*Math.sin(a),PEN(),5); } c.restore(); }
+      xLabel(c,'עיגול ריק',470,96,26,DANG(),.95); c.strokeStyle=DANG(); c.lineWidth=4; c.beginPath(); c.moveTo(420,116); const ea=-0.35; c.lineTo(DR_MX+ring*Math.cos(ea)+6, DR_MY+ring*Math.sin(ea)-4); c.stroke(); }
+    xLabel(c,'עובש',DR_MX,DR_MY+mr+30,26,MOULD(),.95);
+    if(d>=1 && d<=3) xLabel(c,'פניצילין מתפשט',300,515,26,PEN(),.95);
+  }
+  if(d>=1) xLabel(c,'חיידקים',505,450,26,COLD(),.95);
+  xLabel(c, mould?'צלחת עם עובש':'צלחת ביקורת', 130, 40, 26, INK(), .92);
+  xLabel(c, 'יום '+d, 540, 40, 28, INK(), .92);
+  if(!known) xLabel(c,'נחשו קודם',320,284,32,INK(),.95);
+}
+
+/* ---------- step 3 (interactive 2): the doubling machine ---------- */
+const whCv=$('whCv'), whctx=whCv.getContext('2d');
+const WH={ opened:0, pred:-1, w:0, run:0, mid:0, revealed:0 };
+const whW_=$('whW');
+const whCount = t => Math.pow(2, Math.round(t/20));
+function whPredict(k){ WH.pred=k; segOn('whP',3,k); WOW.emit('item', { id:'double:predict', kind:'quick', correct:k===2, attempt: wowTry('double:predict') });
+  whMsg.innerHTML='רשמנו את הניחוש. עכשיו הזיזו את הזמן — או לחצו "הפעילו".'; whUpdate(); }
+function whOpen(){ if(!WH.opened){ WH.opened=1; WOW.emit('open', { id:'doubling' }); } }
+function whSet(){ if(WH.pred<0){ whW_.value=WH.w; predictFirst(whMsg,'הזיזו'); return; } whOpen(); WH.w=+whW_.value; if(WH.w>0 && WH.w<300) WH.mid=1; whMsgSet(); whUpdate(); }
+function whRelease(){ if(WH.pred<0){ predictFirst(whMsg,'הפעילו'); return; } whOpen(); if(WH.run) return;
+  if(RM()){ WH.w=300; whW_.value=300; WH.mid=1; whMsgSet(); whUpdate(); return; }
+  WH.run=1; WH.w=0; whW_.value=0; whUpdate();
+  const tick=()=>{ WH.w+=20; whW_.value=WH.w; if(WH.w<300) WH.mid=1; whMsgSet(); whUpdate(); if(WH.w<300 && document.body.contains(whCv)) setTimeout(tick,380); else WH.run=0; };
+  setTimeout(tick,380); }
+function whTime(t){ const h=Math.floor(t/60), m=t%60; return h===0 ? '<span class="num">'+m+'</span> דקות' : (h===1?'שעה':h===2?'שעתיים':'<span class="num">'+h+'</span> שעות')+(m?' ו־<span class="num">'+m+'</span> דקות':''); }
+function whMsgSet(){ const t=WH.w, n=whCount(t), k=Math.round(t/20);
+  whMsg.innerHTML = t===0 ? 'חיידק אחד. עוד לא קרה כלום.'
+    : '<b>'+(k===1?'הכפלה אחת':'<span class="num">'+k+'</span> הכפלות')+'</b>: <span class="math">'+Array(Math.min(k,4)).fill('2').join(' × ')+(k>4?' × …':'')+' = '+heNum(n)+'</span> חיידקים.'+(t<=120?' עדיין נראה כמו מעט.':t<300?' שימו לב לעמודות — הן מזנקות.':' מחיידק אחד!'); }
+function whUpdate(){ const known=WH.pred>=0, n=whCount(WH.w);
+  whOutM.innerHTML = known ? whTime(WH.w) : '?';
+  whOutT.innerHTML = known ? '<span class="num">'+heNum(n)+'</span>' : '?';
+  whDraw(); whCheck(); }
+function whCheck(){ if(WH.pred>=0 && !WH.revealed && WH.w>=300 && WH.mid){ WH.revealed=1; whReveal.hidden=false; whAfter.hidden=false; hint3.textContent='ענו על השאלה כדי להמשיך.'; } }
+function whDraw(){ const c=whctx, W=640, H=560, known=WH.pred>=0, t=known?WH.w:0, n=whCount(t), k=Math.round(t/20);
+  c.fillStyle=PANELBG(); c.fillRect(0,0,W,H);
+  /* top: the bacteria themselves (up to 256 drawn) */
+  c.fillStyle=AGAR(); c.beginPath(); c.roundRect(20,20,600,210,14); c.fill(); c.strokeStyle=GLASS(); c.lineWidth=4; c.stroke();
+  const shown=Math.min(n,256), cols=32, gx=18, gy=24, ox=36, oy=58;
+  const big = n<=8;   /* few: draw them large, right to left */
+  if(big){ for(let i=0;i<n;i++){ bug(c, 320+((n-1)/2-i)*(n<=4?110:70), 140, n<=4?70:52, n<=4?34:26, 0.3, COL(), COLD(), 4); } }
+  else { for(let i=0;i<shown;i++){ const x=ox+(i%cols)*gx, y=oy+Math.floor(i/cols)*gy; bug(c,x,y,14,8,(i%3)*0.5,COL(),COLD(),1.5); } }
+  xLabel(c, heNum(n)+' חיידקים', 320, 36, 30, INK(), .94);
+  if(n>256) xLabel(c,'ועוד '+heNum(n-256)+'…',200,206,24,DANG(),.95);
+  /* bottom: one bar per 20 minutes, ordinary (linear) scale */
+  const bx=60, bw=30, gap=4, by=500, hmax=210, MAX=32768;
+  c.strokeStyle=INK(); c.lineWidth=3; c.beginPath(); c.moveTo(bx-8,by); c.lineTo(bx+16*(bw+gap),by); c.stroke();
+  for(let i=0;i<=15;i++){ const v=Math.pow(2,i), h=Math.max(2, v/MAX*hmax), x=bx+i*(bw+gap);
+    if(i<=k && known){ c.fillStyle= i===k ? DANG() : GOLD(); c.fillRect(x,by-h,bw,h); }
+    else { c.strokeStyle=GREY(); c.lineWidth=1.5; c.setLineDash([4,4]); c.strokeRect(x,by-hmax*0.02-2,bw,2); c.setLineDash([]); } }
+  const AX = LS()>1 ? [[0,'התחלה'],[9,'3 שעות'],[15,'5 שעות']] : [[0,'התחלה'],[3,'שעה'],[6,'שעתיים'],[9,'3 שעות'],[12,'4 שעות'],[15,'5 שעות']];
+  AX.forEach(([i,t])=>{ const sz=22*LS(); c.font='700 '+sz+'px Rubik, Arial'; const w=c.measureText(t).width; xText(c, t, clamp(bx+i*(bw+gap)+bw/2, w/2+6, W-w/2-6), by+18+sz*0.6, 22, INK(), 'center'); });
+  if(known && k>=1){ const x=bx+k*(bw+gap)+bw/2, h=Math.max(2,n/MAX*hmax); xLabel(c, heNum(n), clamp(x,90,560), Math.max(by-h-26, 262), 24, DANG(), .95); }
+  if(!known) xLabel(c,'נחשו קודם',320,380,32,INK(),.95);
+}
+
+/* ---------- step 4 (interactive 3): the wall — how penicillin bursts a bacterium ---------- */
+const twCv=$('twCv'), twctx=twCv.getContext('2d');
+const TW={ opened:0, pred:-1, cell:0, pen:0, p:0, run:0, played:new Set(), revealed:0 };
+function twPredict(k){ TW.pred=k; segOn('twP',3,k); WOW.emit('item', { id:'wall:predict', kind:'quick', correct:k===1, attempt: wowTry('wall:predict') });
+  segOn('twC',2,TW.cell); segOn('twN',2,TW.pen); twMsg.innerHTML='רשמנו את הניחוש. בחרו תא, בחרו אם יש פניצילין, ולחצו "תנו לו לגדול".'; twUpdate(); }
+function twOpen(){ if(!TW.opened){ TW.opened=1; WOW.emit('open', { id:'wall' }); } }
+function twCell(k){ if(TW.pred<0){ predictFirst(twMsg,'בחרו'); return; } if(TW.run) return; twOpen(); TW.cell=k; TW.p=0; segOn('twC',2,k); twMsgSet(); twUpdate(); }
+function twPen(k){ if(TW.pred<0){ predictFirst(twMsg,'בחרו'); return; } if(TW.run) return; twOpen(); TW.pen=k; TW.p=0; segOn('twN',2,k); twMsgSet(); twUpdate(); }
+function twReset(){ if(TW.pred<0){ predictFirst(twMsg,'נסו'); return; } if(TW.run) return; TW.p=0; twMsgSet(); twUpdate(); }
+function twSet(){ if(TW.pred<0){ predictFirst(twMsg,'לחצו'); return; } twOpen(); if(TW.run) return;
+  const key=(TW.cell?'h':'b')+TW.pen;
+  if(RM()){ TW.p=1; TW.played.add(key); twMsgSet(); twUpdate(); return; }
+  TW.run=1; TW.p=0; const t0=NOW(), dur=3600;
+  const loop=()=>{ TW.p=Math.min(1,(NOW()-t0)/dur); twDraw(); if(TW.p<1 && document.body.contains(twCv)) requestAnimationFrame(loop); else { TW.run=0; TW.played.add(key); twMsgSet(); twUpdate(); } };
+  requestAnimationFrame(loop); }
+function twMsgSet(){ const done=TW.p>=1;
+  twMsg.innerHTML = !done ? (TW.cell ? 'תא של הגוף שלנו, '+(TW.pen?'עם':'בלי')+' פניצילין. לחצו "תנו לו לגדול".' : 'חיידק, '+(TW.pen?'עם':'בלי')+' פניצילין. לחצו "תנו לו לגדול".')
+    : TW.cell ? (TW.pen ? '<b>כלום לא קרה לתא.</b> אין לו קיר, ולפניצילין אין במה להיתקע.' : '<b>התא גדל כרגיל.</b> אין לו קיר — רק קרום רך.')
+    : TW.pen ? '<b>פוף!</b> הבנאים נתקעו, הקיר נפתח ולא נסגר, והמים שבפנים פוצצו את החיידק.' : '<b>הבנאים פתחו, הוסיפו וסגרו</b> — והחיידק גדל והתחלק לשניים.'; }
+function twUpdate(){ const known=TW.pred>=0, done=TW.p>=1;
+  twOutW.textContent = known ? (TW.cell?'תא של הגוף שלנו':'חיידק')+(TW.pen?' + פניצילין':'') : '?';
+  twOutA.textContent = !known ? '?' : !done ? 'עוד לא גדל' : TW.cell ? 'בסדר גמור' : TW.pen ? 'התפוצץ' : 'התחלק לשניים';
+  twDraw(); twCheck(); }
+function twCheck(){ if(TW.pred>=0 && !TW.revealed && TW.played.has('b0') && TW.played.has('b1') && TW.played.has('h1')){ TW.revealed=1; twReveal.hidden=false; twAfter.hidden=false; hint4.textContent='ענו על השאלה כדי להמשיך.'; } }
+/* the outline of a capsule of half-length a and radius r, as points (for the bricks) */
+function capPts(cx,cy,a,r,n){ const per=4*a+2*PI*r, pts=[]; for(let i=0;i<n;i++){ let s=i/n*per, x, y, ang;
+  if(s<2*a){ x=cx-a+s; y=cy-r; ang=-PI/2; } else if((s-=2*a)<PI*r){ const t=-PI/2+s/r; x=cx+a+r*Math.cos(t); y=cy+r*Math.sin(t); ang=t; } else if((s-=PI*r)<2*a){ x=cx+a-s; y=cy+r; ang=PI/2; } else { s-=2*a; const t=PI/2+s/r; x=cx-a+r*Math.cos(t); y=cy+r*Math.sin(t); ang=t; }
+  pts.push([x,y,ang]); } return pts; }
+function pill(c,x,y){ c.fillStyle=PEN(); c.beginPath(); for(let i=0;i<6;i++){ const a=i*PI/3; c.lineTo(x+9*Math.cos(a), y+9*Math.sin(a)); } c.closePath(); c.fill(); }
+function twBacterium(c,cx,cy,a,r,p,pen){
+  const N=34, pts=capPts(cx,cy,a,r,N), gapIdx=[3,11,20,28];
+  /* the inside: water pushing out */
+  c.fillStyle=WATERC(); c.beginPath(); c.roundRect(cx-a-r+8,cy-r+8,2*a+2*r-16,2*r-16,r-8); c.fill();
+  const open = pen ? Math.min(1, p*1.6) : (p<0.5 ? Math.sin(p/0.5*PI) : 0);   /* how wide the gaps are */
+  /* bulges where the wall stays open */
+  if(pen && open>0.2){ gapIdx.forEach(gi=>{ const [x,y,ang]=pts[gi]; c.fillStyle=WATERC(); c.strokeStyle=BLUE(); c.lineWidth=3; c.beginPath(); c.arc(x+Math.cos(ang)*open*16, y+Math.sin(ang)*open*16, 10+open*18, 0, 2*PI); c.fill(); c.stroke(); }); }
+  /* bricks */
+  pts.forEach(([x,y,ang],i)=>{ const isGap=gapIdx.includes(i); if(isGap && open>0.15) return; c.save(); c.translate(x,y); c.rotate(ang+PI/2); c.fillStyle=WALL(); c.strokeStyle=INK(); c.lineWidth=1.5; c.beginPath(); c.roundRect(-11,-8,22,16,4); c.fill(); c.stroke(); c.restore(); });
+  /* builders at the gaps */
+  const bl=[]; gapIdx.forEach(gi=>{ const [x,y,ang]=pts[gi], bx=x-Math.cos(ang)*30, by=y-Math.sin(ang)*30; bl.push([bx,by]); c.fillStyle=pen?GREY():BUILD(); c.strokeStyle=INK(); c.lineWidth=2; c.beginPath(); c.arc(bx,by,13,0,2*PI); c.fill(); c.stroke();
+    if(pen){ pill(c,bx+10,by-10); c.strokeStyle=DANG(); c.lineWidth=4; c.beginPath(); c.moveTo(bx-9,by-9); c.lineTo(bx+9,by+9); c.moveTo(bx+9,by-9); c.lineTo(bx-9,by+9); c.stroke(); } });
+  /* water pressure arrows */
+  c.save(); c.globalAlpha=.85; [[0,-1],[0,1],[1,0],[-1,0]].forEach(([dx,dy])=>{ const x0=cx+dx*(a*0.3), y0=cy+dy*8; bigArrow(c,x0,y0,x0+dx*(a*0.55+r*0.35),y0+dy*(r*0.5),BLUE(),5); }); c.restore();
+  return bl;
+}
+function twDraw(){ const c=twctx, W=640, H=560, known=TW.pred>=0, p=known?TW.p:0;
+  c.fillStyle=PANELBG(); c.fillRect(0,0,W,H);
+  const cx=320, cy=290;
+  /* floating penicillin around */
+  if(known && TW.pen){ const r=seeded(3); for(let i=0;i<14;i++){ const x=40+r()*560, y=90+r()*400, ph=r()*6; pill(c, x+Math.sin(p*6+ph)*10, y+Math.cos(p*5+ph)*10); } }
+  if(!known || TW.cell===0){
+    if(known && TW.pen && p>=0.85){ /* burst */
+      const r=seeded(9); for(let i=0;i<22;i++){ const a=r()*2*PI, d=60+r()*180*(p-0.8)*5; c.save(); c.translate(cx+d*Math.cos(a), cy+d*0.7*Math.sin(a)); c.rotate(a); c.fillStyle=WALL(); c.strokeStyle=INK(); c.lineWidth=1.5; c.beginPath(); c.roundRect(-11,-8,22,16,4); c.fill(); c.stroke(); c.restore(); }
+      c.fillStyle=WATERC(); for(let i=0;i<10;i++){ const a=r()*2*PI, d=40+r()*140; c.beginPath(); c.arc(cx+d*Math.cos(a), cy+d*0.7*Math.sin(a), 8+r()*8, 0, 2*PI); c.fill(); }
+      xLabel(c,'פוף!',cx,cy,44,DANG(),.95);
+    } else if(known && !TW.pen && p>=0.75){ /* divided into two */
+      const q=Math.min(1,(p-0.75)/0.25); twBacterium(c,cx-135-20*q,cy,55,70,0.9,0); twBacterium(c,cx+135+20*q,cy,55,70,0.9,0);
+      xLabel(c,'התחלק לשניים!',cx,470,30,GOOD(),.95);
+    } else {
+      const a=110+(known?p:0)*90*(TW.pen?0.7:1);
+      const bl=twBacterium(c,cx,cy,a,92,known?p:0,known?TW.pen:0), b2=bl[2], pen=known&&TW.pen;
+      c.strokeStyle=pen?DANG():BUILD(); c.lineWidth=4; c.beginPath(); c.moveTo(470,505); c.lineTo(b2[0]+8,b2[1]+12); c.stroke();
+      xLabel(c,'קיר',cx-a-40,cy-120,26,WALL(),.95);
+      xLabel(c,'מים לוחצים החוצה',190,cy+140,24,BLUE(),.95);
+      xLabel(c, pen?'הבנאים תקועים':'בנאי של הקיר', 470, 520, 24, pen?DANG():BUILD(), .95);
+    }
+    xLabel(c,'חיידק',100,40,28,INK(),.92);
+  } else {
+    /* a human cell: soft membrane, a nucleus, no wall */
+    const R=150+p*25, wob=t=>1+0.04*Math.sin(t*5+p*8);
+    c.fillStyle=HUMAN(); c.strokeStyle=HUMAND(); c.lineWidth=4; c.beginPath(); for(let i=0;i<=60;i++){ const t=i/60*2*PI; c.lineTo(cx+R*wob(t)*Math.cos(t), cy+R*0.85*wob(t)*Math.sin(t)); } c.closePath(); c.fill(); c.stroke();
+    c.fillStyle=HUMAND(); c.globalAlpha=.55; c.beginPath(); c.arc(cx+20,cy-10,46,0,2*PI); c.fill(); c.globalAlpha=1;
+    xLabel(c,'קרום רך — בלי קיר',cx,cy+R*0.85+40,26,HUMAND(),.95);
+    xLabel(c,'תא של הגוף שלנו',140,40,28,INK(),.92);
+    if(TW.pen) xLabel(c,'לפניצילין אין במה לפגוע',cx,96,26,GOOD(),.95);
+  }
+  if(known && TW.pen) xLabel(c,'פניצילין',540,40,26,PEN(),.95);
+  if(!known) xLabel(c,'נחשו קודם',320,500,32,INK(),.95);
+}
+
+/* ---------- step 7 (interactive 4): the race the bacteria win — resistance ---------- */
+const skCv=$('skCv'), skctx=skCv.getContext('2d');
+const SK={ opened:0, pred:-1, y:0, max:0, revealed:0, kill:0, run:0 };
+const skY_=$('skY');
+const SK_N=120, SK_CX=320, SK_CY=250, SK_R=208;
+/* each dose kills 90% of the ordinary bacteria and 10% of the resistant ones; the survivors refill the dish */
+const skFrac = u => { let f=3/SK_N; for(let i=0;i<u;i++){ const r=f*0.9, n=(1-f)*0.1; f=r/(r+n); } return f; };
+const SK_BUGS=(()=>{ const r=seeded(21), a=[]; while(a.length<SK_N){ const ang=r()*2*PI, d=Math.sqrt(r())*(SK_R-26); const x=SK_CX+d*Math.cos(ang), y=SK_CY+d*Math.sin(ang); if(a.every(b=>Math.hypot(b.x-x,b.y-y)>26)) a.push({x,y,ang:r()*PI,o:r()}); } return a.sort((p,q)=>p.o-q.o); })();
+function skPredict(k){ SK.pred=k; segOn('skP',3,k); WOW.emit('item', { id:'resist:predict', kind:'quick', correct:k===1, attempt: wowTry('resist:predict') });
+  skMsg.innerHTML='רשמנו את הניחוש. עכשיו לחצו "עוד מנה" כמה פעמים — או הזיזו את הסליידר.'; skUpdate(); }
+function skOpen(){ if(!SK.opened){ SK.opened=1; WOW.emit('open', { id:'resistance' }); } }
+function skSet(){ if(SK.pred<0){ skY_.value=SK.y; predictFirst(skMsg,'הזיזו'); return; } skOpen(); SK.kill=0; SK.y=+skY_.value; SK.max=Math.max(SK.max,SK.y); skMsgSet(); skUpdate(); }
+function skDose(){ if(SK.pred<0){ predictFirst(skMsg,'תנו מנה'); return; } skOpen(); if(SK.run) return; if(SK.y>=5){ skMsg.innerHTML='זהו — אחרי <span class="num">5</span> מנות כמעט כל הצלחת עמידה. אפשר להזיז את הסליידר אחורה ולהתחיל מחדש.'; return; }
+  if(RM()){ SK.y++; skY_.value=SK.y; SK.max=Math.max(SK.max,SK.y); skMsgSet(); skUpdate(); return; }
+  SK.run=1; SK.kill=1; skMsg.innerHTML='<b>מנה!</b> הרגילים מתים — ורוב העמידים שורדים…'; skDraw();
+  setTimeout(()=>{ SK.kill=0; SK.y++; skY_.value=SK.y; SK.max=Math.max(SK.max,SK.y); SK.run=0; skMsgSet(); skUpdate(); }, 1300); }
+function skMsgSet(){ const u=SK.y, f=Math.round(skFrac(u)*100);
+  skMsg.innerHTML = u===0 ? 'לפני התרופה: רק <span class="num">3</span> חיידקים עמידים מתוך <span class="num">120</span>.'
+    : '<b>אחרי '+(u===1?'מנה אחת':'<span class="num">'+u+'</span> מנות')+':</b> השורדים התחלקו ומילאו שוב את הצלחת — ועכשיו <span class="num">'+f+'%</span> מהם עמידים.'; }
+function skUpdate(){ const known=SK.pred>=0;
+  skOutY.innerHTML = known ? '<span class="num">'+SK.y+'</span>' : '?';
+  skOutS.innerHTML = known ? '<span class="num">'+Math.round(skFrac(SK.y)*100)+'%</span>' : '?';
+  skDraw(); skCheck(); }
+function skCheck(){ if(SK.pred>=0 && !SK.revealed && SK.max>=4){ SK.revealed=1; skReveal.hidden=false; skAfter.hidden=false; hint7.hidden=true; next7.disabled=false; } }
+function skDraw(){ const c=skctx, W=640, H=560, known=SK.pred>=0, u=known?SK.y:0, nr=Math.round(skFrac(u)*SK_N);
+  c.fillStyle=PANELBG(); c.fillRect(0,0,W,H);
+  dish(c,SK_CX,SK_CY,SK_R);
+  const r=seeded(31+u);
+  SK_BUGS.forEach((b,i)=>{ const res=i<nr; let dead=false; if(SK.kill){ const q=r(); dead = res ? q<0.1 : q<0.9; }
+    if(dead){ c.globalAlpha=.3; bug(c,b.x,b.y,24,12,b.ang,GREY(),GREY(),1.5); c.globalAlpha=1; return; }
+    if(res) bug(c,b.x,b.y,24,13,b.ang,RES(),RESD(),4); else bug(c,b.x,b.y,24,12,b.ang,COL(),COLD(),2); });
+  if(SK.kill) xLabel(c,'מנה של התרופה!',SK_CX,SK_CY,32,DANG(),.95);
+  /* legend + share bar */
+  bug(c,600,512,26,13,0,COL(),COLD(),2); xText(c,'רגיל',575,512,22,INK(),'right');
+  bug(c,470,512,26,13,0,RES(),RESD(),4); xText(c,'עמיד',445,512,22,INK(),'right');
+  xText(c,'כמה עמידים',170,478,22,INK(),'center'); const f=skFrac(u); c.fillStyle=COL(); c.fillRect(40,500,260,24); c.fillStyle=RES(); c.fillRect(40,500,260*f,24); c.strokeStyle=INK(); c.lineWidth=2; c.strokeRect(40,500,260,24);
+  xLabel(c, (u===0?'לפני התרופה':(u===1?'אחרי מנה אחת':'אחרי '+u+' מנות')), 130, 36, 26, INK(), .92);
+  if(!known) xLabel(c,'נחשו קודם',SK_CX,SK_CY,32,INK(),.95);
+}
+</script>
+<script>
+/* ---------- questions ---------- */
+const QC = {
+  goalQ:{ q:'מה פלמינג ראה בצלחת כשחזר מהחופשה?', opts:['עובש שאכל את כל החיידקים בצלחת','חיידקים שגדלו במיוחד ליד העובש','עיגול בלי חיידקים סביב כתם של עובש','צלחת נקייה לגמרי, בלי כלום'], a:2, fb:'סביב כתם העובש היה עיגול שלם בלי אף מושבה, ובשאר הצלחת היו חיידקים כרגיל. העובש לא כיסה את כל הצלחת, ליד העובש היו פחות חיידקים — לא יותר — והצלחת בהחלט לא הייתה נקייה.', btn:'next1' },
+  beatQ:{ q:'למה העיגול הריק סביב העובש גדל קצת — ואז נעצר?', opts:['העובש מת אחרי יומיים','רחוק מהעובש הפניצילין מתפזר ונעשה חלש מדי','החיידקים קופצים מעל העיגול','העיגול מגיע לקצה הצלחת'], a:1, fb:'הפניצילין מתפשט בג׳לי ונמהל. איפה שיש מספיק ממנו, החיידקים מתים; רחוק יותר הוא חלש מדי. העובש דווקא ממשיך לגדול, חיידקים לא קופצים, והעיגול נעצר הרבה לפני הקצה.', btn:'next2' },
+  frameQ:{ q:'חיידק מתחלק לשניים כל <span class="num">20</span> דקות. מתחילים מ־<span class="num">4</span> חיידקים. כמה יהיו אחרי שעה?', opts:['<span class="num">7</span>','<span class="num">12</span>','<span class="num">16</span>','<span class="num">32</span>'], a:3, fb:'בשעה יש <span class="num">3</span> הכפלות: <span class="math">4 → 8 → 16 → 32</span>. <span class="num">7</span> יוצא אם מוסיפים אחד בכל פעם, <span class="num">12</span> אם מוסיפים <span class="num">4</span> בכל פעם, ו־<span class="num">16</span> אם עוצרים אחרי שתי הכפלות.', btn:'next3' },
+  lineQ:{ q:'למה פניצילין לא פוגע בתאים של הגוף שלנו?', opts:['כי התאים שלנו גדולים מדי','כי פניצילין פועל רק מחוץ לגוף','כי אין להם קיר — ופניצילין תוקע רק את מי שבונה קיר','כי התאים שלנו לא גדלים אף פעם'], a:2, fb:'פניצילין תוקע את הבנאים של קיר החיידק, ולתאים שלנו אין קיר כזה. הגודל לא קשור, פניצילין עובד גם בתוך הגוף (בזריקה או בכדור), והתאים שלנו כן גדלים ומתחלקים — רק בלי קיר.', btn:'next4' },
+  deepQ:{ q:'מה הייתה הבעיה הגדולה אחרי הגילוי של פלמינג?', opts:['העובש ייצר מעט מאוד פניצילין, והיה קשה להפיק ממנו תרופה','הפניצילין לא הרג חיידקים','אף אחד לא האמין שיש עובש','הפניצילין היה רעיל לבני אדם'], a:0, fb:'הפניצילין עבד, אבל היה ממנו מעט מאוד והוא התפרק מהר. רק הצוות באוקספורד ואחר כך המעבדה בפיאוריה פתרו את זה. הוא כן הרג חיידקים, כולם הכירו עובש, והניסויים הראו שהוא לא רעיל לבני אדם.', btn:'next5' }
+};
+const MCQ = {
+  shared:[
+    { q:'למה נוצר עיגול ריק סביב העובש בצלחת של פלמינג?', opts:['העובש אכל את החיידקים','העובש הפריש פניצילין, שהתפשט והרג את החיידקים הקרובים','החיידקים ברחו מהריח של העובש','פלמינג ניקה את המקום הזה בצלחת'], a:1, fb:'החומר שהעובש מפריש — פניצילין — מתפשט בג׳לי והורג את החיידקים שקרובים מספיק. העובש לא נגע בהם, לחיידקים האלה אין איך לברוח, ופלמינג לא ניקה — הוא פשוט הסתכל טוב.' },
+    { q:'למה פניצילין הורג חיידקים, אבל לא פוגע בתאים שלנו?', opts:['כי הוא פועל רק על דברים קטנים','כי לחיידקים אין מים בפנים','כי התאים שלנו חזקים יותר','כי הוא תוקע את הבנאים של הקיר של החיידק — ולתאים שלנו אין קיר'], a:3, fb:'חיידק שגדל חייב להרחיב את הקיר. פניצילין תוקע את הבנאים, הקיר נפתח, והמים שבפנים מפוצצים את החיידק. לתאים שלנו אין קיר בכלל. זה לא עניין של גודל או של כוח — ולחיידקים דווקא יש הרבה מים בפנים: זה מה שמפוצץ אותם.' },
+    { q:'לילד בכיתה יש הצטננות, שנגרמת מנגיף. האם פניצילין יעזור לו?', opts:['לא — לנגיפים אין קיר שפניצילין יכול לתקוע','כן — פניצילין הורג כל מחלה','רק אם ייקח מנה כפולה','כן, אבל רק אם ייקח אותו בלילה'], a:0, fb:'פניצילין פועל על הקיר של חיידקים. הצטננות נגרמת מנגיף, ולנגיף אין קיר כזה — אז התרופה לא תעזור, גם לא במנה כפולה או בשעה אחרת. ושימוש מיותר באנטיביוטיקה רק עוזר לחיידקים עמידים.' }
+  ],
+  younger:[
+    { q:'ב־<span class="num">1940</span> באוקספורד הדביקו <span class="num">8</span> עכברים בחיידקים, ורק <span class="num">4</span> מהם קיבלו פניצילין. מה קרה בבוקר?', opts:['כל העכברים מתו','כל העכברים חיו','העכברים שקיבלו פניצילין חיו, והאחרים מתו','העכברים שקיבלו פניצילין מתו'], a:2, fb:'ארבעת העכברים שלא קיבלו פניצילין מתו, והמטופלים שרדו. בזכות העכברים שלא קיבלו כלום — קבוצת הביקורת — אפשר היה לדעת בוודאות שהפניצילין הוא שהציל את האחרים.' }
+  ],
+  older:[
+    { q:'משתמשים באנטיביוטיקה שוב ושוב, ובסוף רוב החיידקים עמידים לה. למה?', opts:['כל חיידק לומד להתרגל לתרופה','התרופה מתקלקלת עם הזמן','התרופה הופכת חיידקים רגילים לעמידים','התרופה הורגת את הרגילים, והעמידים המעטים שורדים ומתחלקים'], a:3, fb:'זו ברירה: העמידים היו שם מההתחלה, מעטים. כל מנה מחסלת את הרגילים ומפנה להם מקום, והם מתחלקים וממלאים את הצלחת. חיידק בודד לא "לומד", התרופה לא מתקלקלת, והיא לא יוצרת את העמידות — היא בוחרת מי ישרוד.' }
+  ]
+};
+function renderQ(el, d, onDone, isQuick){
+  el.innerHTML = (isQuick?'<div class="qc-label">בדיקה מהירה</div>':'')+'<div class="qt">'+d.q+'</div><div class="opts">'+d.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+['א','ב','ג','ד'][i]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="fb"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(el.classList.contains('locked')) return; el.classList.add('locked');
+    const i=+b.dataset.i, ok=i===d.a;
+    b.classList.add(ok?'right':'wrong'); if(!ok) el.querySelector('.opt[data-i="'+d.a+'"]').classList.add('right');
+    const fb=el.querySelector('.fb'); fb.innerHTML=(ok?'<span class="pill-ok">נכון! </span>':'<span class="pill-bad">לא בדיוק. </span>')+d.fb; fb.classList.add('show');
+    WOW.emit('item', { id: isQuick ? 'qc:'+el.id : 'mcq:'+(el.dataset.wow||'?'), kind: isQuick ? 'quick' : 'mcq', correct: ok, attempt: 1 });
+    onDone(ok);
+  });
+}
+Object.entries(QC).forEach(([id,d])=>{ renderQ(document.getElementById(id), d, ok=>{ S.qc[id]=ok; if(d.btn) document.getElementById(d.btn).disabled=false; }, true); });
+
+/* ---------- test ---------- */
+let testBuilt=false;
+const MCQ_N = 4;
+function buildTest(){
+  if(testBuilt) return; testBuilt=true;
+  const list=[...MCQ.shared, ...(MCQ[S.track]||MCQ.younger)]; const box=document.getElementById('mcqs'); box.innerHTML='';
+  list.forEach((d,i)=>{ const el=document.createElement('div'); el.className='q'; el.dataset.wow = i<MCQ.shared.length ? 'shared:'+i : S.track+':'+(i-MCQ.shared.length); box.appendChild(el); renderQ(el, {...d, q:(i+1)+'. '+d.q}, ok=>{ S.mcq[i]=ok; }); });
+  buildOrder();
+}
+const ORDER=[
+  {id:'a', t:'פלמינג חוזר מחופשה, ומוצא עיגול ריק סביב עובש בצלחת.'},
+  {id:'b', t:'ארנסט חיין בורח מגרמניה הנאצית ומגיע לאנגליה.'},
+  {id:'c', t:'באוקספורד נותנים פניצילין לארבעה עכברים מתוך שמונה.'},
+  {id:'d', t:'השוטר אלברט אלכסנדר הוא האדם הראשון שמקבל פניצילין.'},
+  {id:'e', t:'במעבדה בפיאוריה מוצאים זן חזק של עובש על מלון רקוב.'},
+  {id:'f', t:'פלמינג, פלורי וחיין מקבלים את פרס נובל.'},
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildOrder(){ const cards=shuffle([...ORDER]); const box=document.getElementById('order'); box.innerHTML='';
+  cards.forEach(c=>{ const el=document.createElement('button'); el.className='card'; el.dataset.id=c.id; el.innerHTML='<span class="n"></span><span>'+c.t+'</span>'; el.onclick=()=>pickOrder(c.id); box.appendChild(el); }); }
+function pickOrder(id){ if(S.orderScore!==null) return; const i=S.order.indexOf(id);
+  if(i>=0){ S.order.splice(i,1); } else S.order.push(id);
+  document.querySelectorAll('#order .card').forEach(c=>{ const k=S.order.indexOf(c.dataset.id); c.classList.toggle('picked',k>=0); c.querySelector('.n').textContent=k>=0?k+1:''; });
+  orderCheck.disabled = S.order.length!==ORDER.length; }
+function resetOrder(){ S.order=[]; S.orderScore=null; orderFb.classList.remove('show'); buildOrder(); orderCheck.disabled=true; }
+function checkOrder(){
+  const o=S.order, correct=ORDER.map(c=>c.id);
+  const ok = o.length===correct.length && o.every((id,i)=>id===correct[i]);
+  if(S.orderFirst==null) S.orderFirst = ok?1:0;   /* a retry after the per-card marks keeps the first score */
+  S.orderScore = S.orderFirst;
+  WOW.emit('item', { id:'order', kind:'order', correct: ok, attempt: wowTry('order') });
+  document.querySelectorAll('#order .card').forEach(c=>{ const id=c.dataset.id, good = o.indexOf(id)===correct.indexOf(id); c.classList.add(good?'ok':'ko'); });
+  orderFb.innerHTML = ok ? (S.orderFirst===0 ? '<span class="pill-ok">עכשיו הסדר נכון!</span> הנקודה נקבעת בניסיון הראשון, אבל עכשיו זה אצלכם: ' : '<span class="pill-ok">בדיוק ככה!</span>')+' הצלחת של פלמינג (<span class="num">1928</span>) ← חיין מגיע לאנגליה (<span class="num">1933</span>) ← העכברים (<span class="num">1940</span>) ← אלברט אלכסנדר (<span class="num">1941</span>) ← המלון מפיאוריה (<span class="num">1943</span>) ← פרס נובל (<span class="num">1945</span>). <span class="num">17</span> שנה מצלחת מלוכלכת ועד פרס נובל.' : '<span class="pill-bad">לא בדיוק.</span> שני רמזים: (1) קודם בודקים תרופה על בעלי חיים, ורק אחר כך על אדם. (2) חיין הגיע לאנגליה כמה שנים לפני שהצוות באוקספורד התחיל לעבוד על פניצילין.';
+  orderFb.classList.add('show');
+}
+function checkChallenge(){
+  const a=+chalA.value, b=+chalB.value, fb=document.getElementById('chalFb'); fb.classList.add('show');
+  const hasA=chalA.value!=='', hasB=chalB.value!=='';
+  const aOk = hasA && Math.abs(a-10)<0.01, bOk = hasB && Math.abs(b-1000)<0.5;   /* 2,000 ÷ 200 = 10 L per patient; 2,000 ÷ 1,000 = 2 L per patient, × 500 patients = 1,000 L */
+  const allOk = aOk && bOk; S.challenge = S.challenge || allOk;
+  const hintA = (hasA && Math.abs(a-400000)<1) ? '(א): כפלתם. זן חזק יותר צריך <b>פחות</b> נוזל: <span class="math">2,000 ÷ 200 = ?</span>'
+    : (hasA && (Math.abs(a-100)<0.01 || Math.abs(a-1)<0.01)) ? '(א): כמעט — בדקו את האפסים: <span class="math">2,000 ÷ 200 = ?</span>'
+    : '(א): רמז — <span class="math">2,000 ÷ 200 = ?</span> (אפשר לחלק קודם את שניהם ב־<span class="num">100</span>: <span class="math">20 ÷ 2</span>)';
+  const hintB = (hasB && Math.abs(b-2)<0.01) ? '(ב): זה לחולה <b>אחד</b>. וכמה ל־<span class="num">500</span> חולים? <span class="math">2 × 500 = ?</span>'
+    : (hasB && Math.abs(b-1000000)<1) ? '(ב): כפלתם בלי לחלק קודם. כמה ליטרים לחולה אחד, עם זן שחזק פי <span class="num">1,000</span>? <span class="math">2,000 ÷ 1,000 = ?</span>'
+    : (hasB && Math.abs(b-5000)<1) ? '(ב): השתמשתם בזן מהמלון (<span class="num">10</span> ליטרים). בסעיף (ב) הזן חזק פי <span class="num">1,000</span>: <span class="math">2,000 ÷ 1,000 = ?</span>'
+    : '(ב): רמז — קודם לחולה אחד: <span class="math">2,000 ÷ 1,000 = ?</span>, ואחר כך כפול <span class="num">500</span> חולים.';
+  fb.innerHTML = allOk ? '<span class="pill-ok">מרשים.</span> (א) <span class="math">2,000 ÷ 200 = 10</span> ליטרים — דלי גדול במקום בריכה. (ב) לחולה אחד <span class="math">2,000 ÷ 1,000 = 2</span> ליטרים, ול־<span class="num">500</span> חולים <span class="math">2 × 500 = 1,000</span> ליטרים. כלומר: חצי מהנוזל שפעם הספיק בקושי לחולה אחד, מספיק עכשיו ל־<span class="num">500</span> חולים. עכשיו פתחו את השאלה למחשבה שלמטה.'
+    : aOk ? '<span class="pill-ok">(א) נכון — <span class="num">10</span> ליטרים.</span> '+hintB
+    : bOk ? '<span class="pill-ok">(ב) נכון — <span class="num">1,000</span> ליטרים.</span> '+hintA
+    : '<span class="pill-bad">עוד לא.</span> '+hintA+(hasB?' '+hintB:'');
+  WOW.emit('item', { id:'challenge', kind:'challenge', correct: allOk, attempt: wowTry('challenge') });
+}
+function checkNum(t){
+  if(t==='adv'){ const mr=+numAdvR.value, mn=+numAdv.value, fb=document.getElementById('numFbAdv');
+    if(numAdv.value==='' && numAdvR.value===''){ fb.innerHTML='<span class="pill-bad">השדות ריקים.</span> כתבו מספרים.'; fb.classList.add('show'); return; }
+    const hasD=numAdvR.value!=='', hasY=numAdv.value!=='';
+    const dOk=(hasD && Math.abs(mr-64)<0.01), yOk=(hasY && Math.abs(mn-240)<=2), sc = dOk&&yOk?2:((dOk||yOk)?1:0);   /* 144 ÷ 24 = 6 doublings, 2^6 = 64; first above 1,000 at 2^10 = 1,024: 10 × 24 = 240 minutes */
+    S.num=Math.max(S.num||0, sc);
+    WOW.emit('item', { id:'num:adv', kind:'num', correct: dOk&&yOk, partial: sc, attempt: wowTry('num:adv') });
+    const hintD = (hasD && Math.abs(mr-6)<0.01) ? 'ב־(א): <span class="num">6</span> זה מספר ההכפלות. כמה חיידקים יש אחרי <span class="num">6</span> הכפלות? <span class="math">2 × 2 × 2 × 2 × 2 × 2 = ?</span>'
+      : (hasD && Math.abs(mr-12)<0.01) ? 'ב־(א): כפלתם <span class="math">6 × 2</span>. אבל כל הכפלה מכפילה את <b>כל</b> החיידקים: <span class="math">1 → 2 → 4 → …</span>'
+      : (hasD && (Math.abs(mr-32)<0.01 || Math.abs(mr-128)<0.01)) ? 'ב־(א): קרוב! בדקו שוב כמה הכפלות: שעתיים ו־<span class="num">24</span> דקות הן <span class="num">144</span> דקות, ו־<span class="math">144 ÷ 24 = ?</span>'
+      : 'רמז ל־(א): שעתיים ו־<span class="num">24</span> דקות הן <span class="num">144</span> דקות. <span class="math">144 ÷ 24 = ?</span> הכפלות — ואז מכפילים ב־<span class="num">2</span> כל פעם.';
+    const hintY = (hasY && Math.abs(mn-216)<=2) ? 'ב־(ב): אחרי <span class="num">9</span> הכפלות יש <span class="num">512</span> — עוד לא יותר מ־<span class="num">1,000</span>. צריך עוד הכפלה אחת.'
+      : (hasY && Math.abs(mn-24000)<=10) ? 'ב־(ב): לא צריך אלף הכפלות! כמה הכפלות עד שעוברים את <span class="num">1,000</span>? זכרו: <span class="math">2¹⁰ = 1,024</span>.'
+      : (hasY && Math.abs(mn-4)<0.01) ? 'ב־(ב): נכון בשעות — אבל כתבו את התשובה בדקות.'
+      : 'רמז ל־(ב): המשיכו להכפיל: <span class="math">64, 128, 256…</span> באיזו הכפלה עוברים את <span class="num">1,000</span>? כפלו את מספר ההכפלות ב־<span class="num">24</span> דקות.';
+    fb.innerHTML = (dOk&&yOk) ? '<span class="pill-ok">מדויק!</span> (א) <span class="math">144 ÷ 24 = 6</span> הכפלות, ו־<span class="math">2⁶ = 64</span> חיידקים. (ב) <span class="math">2⁹ = 512</span> — עוד לא; <span class="math">2¹⁰ = 1,024</span> — יותר מאלף! <span class="math">10 × 24 = 240</span> דקות, כלומר <span class="num">4</span> שעות: מחיידק אחד לאלף, בזמן של יום לימודים קצר.'
+      : dOk ? '<span class="pill-ok">(א) נכון — <span class="num">64</span>.</span> '+hintY
+      : yOk ? '<span class="pill-ok">(ב) נכון — <span class="num">240</span> דקות.</span> '+hintD
+      : '<span class="pill-bad">עוד לא.</span> '+hintD+(hasY?' '+hintY:'');
+    fb.classList.add('show'); return; }
+  const v=+document.getElementById(t==='younger'?'numYounger':'numOlder').value, fb=document.getElementById(t==='younger'?'numFbYounger':'numFbOlder');
+  if(t==='younger'){ const raw=document.getElementById('numYounger').value; const ok=Math.abs(v-8)<0.01; if(raw!=='') S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:younger', kind:'num', correct: ok, attempt: wowTry('num:younger') }); fb.innerHTML= (raw==='')?'<span class="pill-bad">השדה ריק.</span> כתבו מספר.':ok?'<span class="pill-ok">נכון!</span> בשעה יש <span class="num">3</span> חלוקות: <span class="math">1 → 2 → 4 → 8</span> חיידקים.':(Math.abs(v-6)<0.01||Math.abs(v-7)<0.01?'<span class="pill-bad">עוד לא.</span> הוספתם בכל פעם. אבל חיידקים <b>מכפילים</b>: <span class="math">1 → 2 → 4 → ?</span>':(Math.abs(v-3)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">3</span> זה מספר החלוקות בשעה. כמה חיידקים יש אחריהן? <span class="math">1 → 2 → 4 → ?</span>':(Math.abs(v-4)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">4</span> חיידקים יש אחרי <span class="num">40</span> דקות. עוד <span class="num">20</span> דקות: <span class="math">4 × 2 = ?</span>':'<span class="pill-bad">עוד לא.</span> רמז: בשעה יש <span class="num">3</span> פעמים <span class="num">20</span> דקות. <span class="math">1 → 2 → 4 → ?</span>'))); }
+  else { const rawO=document.getElementById('numOlder').value; if(rawO===''){ fb.innerHTML='<span class="pill-bad">השדה ריק.</span> כתבו מספר.'; fb.classList.add('show'); return; } const ok=Math.abs(v-512)<0.01; S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:older', kind:'num', correct: ok, attempt: wowTry('num:older') }); fb.innerHTML= ok?'<span class="pill-ok">מדויק!</span> <span class="math">180 ÷ 20 = 9</span> הכפלות, ו־<span class="math">2⁹ = 512</span> חיידקים. (או: בכל שעה פי <span class="num">8</span>, ו־<span class="math">8 × 8 × 8 = 512</span>.)':(Math.abs(v-9)<0.01?'<span class="pill-bad">עוד לא.</span> <span class="num">9</span> זה מספר ההכפלות. עכשיו: <span class="math">2 × 2 × 2 × …</span> תשע פעמים = ?':(Math.abs(v-18)<0.01?'<span class="pill-bad">עוד לא.</span> כפלתם <span class="math">9 × 2</span>. אבל כל הכפלה מכפילה את <b>כל</b> החיידקים: <span class="math">1 → 2 → 4 → 8 → …</span>':(Math.abs(v-256)<0.01||Math.abs(v-1024)<0.01?'<span class="pill-bad">כמעט!</span> בדקו שוב כמה הכפלות: <span class="math">180 ÷ 20 = ?</span>':(Math.abs(v-24)<0.01?'<span class="pill-bad">עוד לא.</span> בכל שעה פי <span class="num">8</span> — ובשלוש שעות מכפילים שלוש פעמים: <span class="math">8 × 8 × 8 = ?</span>':'<span class="pill-bad">עוד לא.</span> רמז: <span class="num">3</span> שעות הן <span class="num">180</span> דקות. <span class="math">180 ÷ 20 = ?</span> הכפלות.')))); }
+  fb.classList.add('show'); }
+/* ---------- dictation ---------- */
+let rec=null, recOn=false;
+function toggleDictation(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg.textContent='ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד. (עובד בכרום ובאדג׳.)'; return; }
+  if(recOn){ rec.stop(); return; }
+  rec = new SR(); rec.lang='he-IL'; rec.interimResults=true; rec.continuous=true; const base=explain.value? explain.value.trim()+' ' : '';
+  rec.onresult=e=>{ let fin='', tmp=''; for(const r of e.results){ (r.isFinal?fin+=r[0].transcript+' ':tmp+=r[0].transcript); } explain.value=base+fin+tmp; };
+  rec.onerror=e=>{ micMsg.textContent = e.error==='not-allowed'||e.error==='service-not-allowed' ? 'אין הרשאה למיקרופון כאן — אפשר להקליד את ההסבר.' : 'ההקלטה נעצרה ('+e.error+'). אפשר לנסות שוב או להקליד.'; stopRec(); };
+  rec.onend=stopRec;
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micMsg.textContent='מקליט... דברו ברור, ולחצו שוב כדי לעצור.'; }catch(err){ micMsg.textContent='לא הצלחנו להתחיל הקלטה — אפשר להקליד.'; }
+}
+function stopRec(){ recOn=false; micBtn.classList.remove('rec'); if(micMsg.textContent.startsWith('מקליט')) micMsg.textContent='ההקלטה נעצרה. אפשר לערוך את הטקסט.'; }
+
+
+/* ---------- explain-back grading ---------- */
+const RUBRIC=[
+  'כתבתי שפלמינג ראה עיגול בלי חיידקים סביב כתם של עובש.',
+  'הסברתי שהעובש מפריש חומר — פניצילין — שמתפשט בצלחת והורג את החיידקים שקרובים אליו.',
+  'הסברתי איך פניצילין הורג: הוא תוקע את הבנייה של הקיר של החיידק, והחיידק מתפוצץ.',
+  'הסברתי למה הוא לא פוגע בנו: לתאים של הגוף שלנו אין קיר.',
+  'הוספתי פרט מדויק: <span class="num">1928</span>, הצוות באוקספורד, העכברים, המלון מפיאוריה, או שפניצילין לא עוזר נגד נגיפים.',
+];
+const MODEL='פלמינג חזר מחופשה ומצא צלחת עם חיידקים, ועליה כתם של עובש. מסביב לעובש היה עיגול שלם בלי חיידקים. העובש מפריש חומר שנקרא פניצילין, והחומר מתפשט בצלחת והורג את החיידקים שקרובים מספיק. איך הוא הורג? לכל חיידק יש קיר חזק, ובפנים מים שלוחצים החוצה. כשהחיידק גדל, "בנאים" קטנים מרחיבים את הקיר — ופניצילין תוקע אותם. הקיר נפתח ולא נסגר, והחיידק מתפוצץ. לתאים של הגוף שלנו אין קיר בכלל, ולכן פניצילין לא פוגע בהם — וגם לא עוזר נגד הצטננות, שנגרמת מנגיף.';
+/* ---------- AI backend: the Claude viewer's `sample` capability (the parent's review copy) or the ארטו proxy (public site) ---------- */
+let samplePromise = IN_CLAUDE ? window.claude.use('sample').catch(()=>null) : Promise.resolve(null);
+const PX = {
+  key:'wow-arto',
+  load(){ try{ const d=JSON.parse(localStorage.getItem(this.key)||'null'); return d&&d.token&&(Date.now()-d.at<5*3600e3)?d:null; }catch(e){ return null; } },
+  save(d){ try{ localStorage.setItem(this.key, JSON.stringify(d)); }catch(e){} },
+  async post(path, body, timeoutMs){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), timeoutMs||30000);
+    let r; try{ r=await fetch(PROXY.url.replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal}); }
+    catch(e){ const err=new Error('network'); err.code='network'; throw err; }
+    finally{ clearTimeout(timer); }
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(!r.ok){ const err=new Error(j.error||('http_'+r.status)); err.code=j.error||('http_'+r.status); err.data=j; throw err; }
+    return j;
+  },
+  async token(fresh){
+    const d=this.load(); if(d && !fresh) return d.token;
+    const j = PROXY.app ? await this.post('/session',{kidToken:RT.kidToken||'', edition_n:EDITION.n}, 12000) : await this.post('/session',{password:gatePw()}, 12000);
+    this.save({token:j.token, at:Date.now()}); this.meter(j); return j.token;
+  },
+  meter(j){ if(!j || typeof j.remaining!=='number') return; const el=document.getElementById('artoLeft'); if(!el) return;
+    const n=j.remaining; el.hidden = !(n<=5); el.textContent = n<=0 ? 'ארטו סיים להיום' : n===1 ? 'עוד שאלה אחת להיום' : 'עוד '+n+' שאלות להיום'; },
+  async chat(system, messages, max_tokens){
+    const call = async tok => { const j = PROXY.app ? await this.post('/chat',{token:tok, messages}, 40000) : await this.post('/chat',{token:tok, system, messages, max_tokens}, 40000); this.meter(j); return j.text; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  },
+  async grade(explanation){                       // app mode only: the server owns the grading prompt (lesson context + rubric)
+    const call = async tok => { const j=await this.post('/grade',{token:tok, explanation}, 40000); this.meter(j); return j; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  }
+};
+const AI = {
+  mode:null,
+  async init(){ if(this.mode) return this.mode; const s=await samplePromise; this.mode = s?'sample':(PROXY.url?'proxy':'none'); return this.mode; },
+  async chat(system, history, onText){            // history: [{role,content}…], last one is the user's
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; const turns=[{role:'user', content: system+'\n\n(ענה ישירות לשאלת הילד/ה שלהלן.)\n\n'+history[0].content}, ...history.slice(1)]; const r=await s(turns,{modelTier:'default', cache:false, onText:({text})=>onText&&onText(text)}); return r.text; }
+    if(m==='proxy') return await PX.chat(system, history, 600);
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  },
+  async grade(explanation, prompt){              // explain-it-back: the app grades server-side; the kit modes build the prompt here
+    const m=await this.init();
+    if(m==='proxy' && PROXY.app) return await PX.grade(explanation);
+    return await this.json(prompt);
+  },
+  async json(prompt){
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; return await s.json(prompt,{modelTier:'quick', cache:false}); }
+    if(m==='proxy'){ const t=await PX.chat('אתה מחזיר JSON תקין בלבד — בלי טקסט לפני או אחרי, בלי סימוני קוד.', [{role:'user', content:prompt}], 400); const mm=t.match(/\{[\s\S]*\}/); return JSON.parse(mm?mm[0]:t); }
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  }
+};
+function artoError(e){
+  const c=e&&e.code;
+  if(c==='daily_limit') return 'ארטו כבר ענה על הרבה שאלות היום, ועכשיו הוא נח. מחר הוא חוזר! בינתיים אפשר לשאול את אבא או אמא.';
+  if(c==='cap' && e.data && e.data.demo) return 'ההדגמה נותנת '+(e.data.cap||3)+' שאלות. עם הרשמה, ארטו עונה לילדים עד 30 שאלות ביום — והשיעור תמיד חינם.';
+  if(c==='cap') return (e.data&&e.data.subscribed) ? 'ארטו סיים להיום — נמשיך מחר.' : 'ארטו ענה על '+((e.data&&e.data.cap)||3)+' שאלות היום. רוצה עוד? ההורים יכולים להפעיל אותו.';
+  if(c==='off_closed') return 'ארטו חוזר מחר עם השיעור הבא.';
+  if(c==='bad_kid'||c==='no_kid') return 'הקישור הזה לא מזוהה — בקשו מההורים קישור חדש.';
+  if(c==='session_limit') return 'ארטו צריך הפסקה — נסו שוב עוד כמה דקות.';
+  if(c==='wrong_password'||c==='password_not_configured') return 'משהו לא מסתדר עם סיסמת הכניסה — אמרו לאבא.';
+  if(c==='too_many_attempts') return 'יותר מדי ניסיונות — נסו שוב בעוד שעה.';
+  if(c==='network') return 'אין חיבור לארטו — בדקו את האינטרנט ונסו שוב.';
+  if(c==='rate_limited'||c==='upstream_error') return 'ארטו צריך לנוח דקה — נסו שוב עוד רגע.';
+  if(c==='cancelled') return 'בוטל.';
+  if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='no_ai') return 'ארטו לא זמין בדפדפן הזה.';
+  return 'משהו השתבש ('+(c||'שגיאה')+'). נסו שוב.';
+}
+const ARTO_OFF = c => ['daily_limit','cap','off_closed','bad_kid','no_kid','wrong_password','password_not_configured','too_many_attempts','not_granted','sampling_disabled','capability_disabled','no_ai'].includes(c);
+async function gradeExplain(){
+  const txt=explain.value.trim(); S.explainText=txt; const fb=document.getElementById('explainFb'); fb.classList.add('show');
+  if(txt.length<15){ fb.innerHTML=G('כתוב או הקלט עוד קצת — לפחות שני משפטים. אתה יודע את זה!','כתבי או הקליטי עוד קצת — לפחות שני משפטים. את יודעת את זה!'); return; }
+  explainBtn.disabled=true; fb.innerHTML='בודקים את ההסבר...'; S.explainGraded=true;
+  const mode = await AI.init();
+  if(mode!=='none'){
+    try{
+      /* lint-ignore: math */
+      const who = (F()?'ילדה בכיתה '+KID().grade+' (בת '+KID().age+')':'ילד בכיתה '+KID().grade+' (בן '+KID().age+')') + (KID().level==='advanced'?' — ברמה מתקדמת: דרוש/י הסבר מלא של המנגנון: הפניצילין מתפשט מהעובש בג׳לי ונמהל, ולכן הורג רק איפה שהריכוז גבוה מספיק — וזו הטבעת הריקה; בתוך החיידק הוא נקשר לאנזימים ("הבנאים") שמחברים את הבריחים ברשת של הקיר (פפטידוגליקן) ותוקע אותם, ולכן חיידק שגדל פותח את הקיר ולא סוגר אותו, ולחץ המים מבפנים מפוצץ אותו — ולכן הוא הורג בעיקר חיידקים שגדלים; ולתאים של אדם אין דופן כזאת; ולא רק "הפניצילין הורג חיידקים" בלי המנגנון':'');
+      /* lint-ignore: math */
+      const prompt = 'את/ה מורה חם/ה ומעודד/ת ל'+who+'. הילד/ה למד/ה היום על "'+EDITION.title+'". הרעיונות המרכזיים: (1) ב־3 בספטמבר 1928 אלכסנדר פלמינג חזר מחופשה לבית החולים סנט מרי בלונדון ומצא צלחת פטרי עם חיידקי סטפילוקוקוס, ועליה כתם של עובש פניציליום — ומסביבו עיגול בלי חיידקים; העובש מפריש פניצילין, שמתפשט בג׳לי ונמהל, ולכן הורג רק קרוב לעובש — הטבעת גדלה ונעצרת; צלחת ביקורת בלי עובש מוכיחה שהעובש עשה את ההבדל; (2) חיידקים מתרבים בחלוקה, בתנאים טובים בערך כל 20 דקות — מחיידק אחד 32,768 אחרי 5 שעות; (3) לחיידק יש קיר, ובפנים מים שלוחצים החוצה; כשהוא גדל, אנזימים ("בנאים") מרחיבים את הקיר; פניצילין תוקע אותם, הקיר נפתח והחיידק מתפוצץ; לתאים שלנו אין קיר, ולכן הוא לא פוגע בנו; לא עוזר נגד נגיפים (הצטננות, שפעת); (4) פלמינג לא הצליח להפיק תרופה; ב־1939–1941 באוקספורד פלורי, חיין (פליט יהודי מגרמניה, מאוחר יותר חבר בחבר הנאמנים של מכון ויצמן) והיטלי: 25 במאי 1940 — 8 עכברים, 4 טופלו ושרדו; ב־1941 השוטר אלברט אלכסנדר השתפר אבל הפניצילין נגמר; בפיאוריה זן ממלון רקוב ייצר פי 200; כ־2.3 מיליון מנות לנחיתה ב־1944; נובל 1945; (5) עמידות: כל שימוש בורר את החיידקים העמידים. חישובי המבחן: צעיר — 1 → 2 → 4 → 8; בוגר — 180 ÷ 20 = 9 הכפלות, 2⁹ = 512; מתקדם — 144 ÷ 24 = 6, 2⁶ = 64, ויותר מ־1,000 אחרי 10 הכפלות: 10 × 24 = 240 דקות; אתגר — 2,000 ÷ 200 = 10 ליטר, ו־2,000 ÷ 1,000 × 500 = 1,000 ליטר.\n\nההסבר של הילד/ה:\n"""'+txt+'"""\n\nהחזר/י JSON בלבד, בלי טקסט נוסף: {"stars": 1|2, "praise": "משפט אחד ספציפי על מה שהיה טוב בהסבר", "missing": ["רעיון חסר או לא מדויק, בקצרה"], "tip": "משפט אחד מעודד שמכוון להשלמה"}. missing: עד 2 פריטים, יכול להיות ריק. stars: 2 אם ההסבר כולל גם את התצפית (עיגול בלי חיידקים סביב העובש, כי העובש מפריש חומר שמתפשט והורג) וגם את המנגנון (פניצילין פוגע בבניית הקיר של החיידק, ולתאים שלנו אין קיר); 1 אם יש רק אחד מהשניים או רק חלק. הסבר שאומר שהעובש אכל את החיידקים, שפניצילין עוזר נגד הצטננות, או שהוא הורג את כל התאים — לתקן בעדינות. כתוב/כתבי בעברית פשוטה ובגובה העיניים, '+(F()?'בלשון נקבה':'בלשון זכר')+', בלי להעליב. חישובים כותבים משמאל לימין.';
+      const r = await AI.grade(txt, prompt);
+      WOW.emit('item', { id:'explain', kind:'explain', stars: Math.max(1,Math.min(2,Number(r&&r.stars)||1)), graded:'ai', attempt: wowTry('explain') });
+      const stars=Math.max(1,Math.min(2,+r.stars||1)); S.explain=stars;
+      fb.innerHTML='<div class="stars">'+'★'.repeat(stars)+'<span class="off">'+'★'.repeat(2-stars)+'</span></div><p style="margin:8px 0"><b>'+fmtBot(r.praise||'')+'</b></p>'+(r.missing&&r.missing.length?'<p style="margin:0 0 8px">מה עוד אפשר להוסיף: '+r.missing.map(fmtBot).join(' · ')+'</p>':'')+'<p class="small" style="margin:0">'+fmtBot(r.tip||'')+'</p><details style="margin-top:10px"><summary>ההסבר של המורה</summary><p>'+MODEL+'</p></details>';
+      explainBtn.textContent='נבדק'; return;
+    }catch(e){ /* fall through to the self-check rubric */ }
+  }
+  fb.innerHTML='<p style="margin:0 0 8px">'+G('קרא את ההסבר שלך, וסמן מה כתבת:','קראי את ההסבר שלך, וסמני מה כתבת:')+'</p>'+RUBRIC.map((r,i)=>'<label class="chk"><input type="checkbox" data-r="'+i+'" onchange="rubricChange()"><span>'+r+'</span></label>').join('')+'<div class="stars" id="rubStars"><span class="off">★★</span></div><details style="margin-top:10px"><summary>ההסבר של המורה — להשוואה</summary><p>'+MODEL+'</p></details>';
+  explainBtn.textContent='נבדק';
+}
+function rubricChange(){
+  const n=[...document.querySelectorAll('#explainFb input:checked')].length, need = S.track==='younger' ? 3 : 4;
+  S.explain = n>=need ? 2 : n>=2 ? 1 : 0;
+  WOW.emit('item', { id:'explain', kind:'explain', stars: S.explain, graded:'rubric', attempt: wowTry('explain') });
+  rubStars.innerHTML='★'.repeat(S.explain)+'<span class="off">'+'★'.repeat(2-S.explain)+'</span>';
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const mcq=Object.values(S.mcq).filter(Boolean).length, order=S.orderScore||0, num=S.num||0, ex=S.explain||0, chal = (S.track==='older' && S.challenge) ? 2 : 0;
+  const total=mcq+order+num+ex+chal, max=MCQ_N+1+2+2+(S.track==='older'?2:0), pct=Math.round(total/max*100);
+  goTo(10);
+  const ring=document.getElementById('ring'); setTimeout(()=>{ ring.style.setProperty('--p',pct); },50); ringTxt.textContent=pct+'%';
+  wowMeter.style.width='0'; setTimeout(()=>{ wowMeter.style.width=Math.max(30,pct)+'%'; },300);
+  const name=NAME();
+  resTitle.textContent = pct>=80?name+', '+G('חד עין כמו פלמינג','חדת עין כמו פלמינג')+' — כל הכבוד!':pct>=60?name+', הטבעת שלך כבר מתרחבת!':name+', גם הפניצילין חיכה עשר שנים עד שהצליח — כל צעד נחשב!';
+  resLine.innerHTML='<b class="num">'+total+'</b> מתוך '+max+' נקודות.';
+  resDetail.innerHTML='שאלות: <span class="math">'+mcq+'/'+MCQ_N+'</span> · סידור: <span class="math">'+order+'/1</span> · חישוב: <span class="math">'+num+'/2</span> · ההסבר שלי: <span class="math">'+ex+'/2</span>'+(S.track==='older'?' · האתגר: <span class="math">'+chal+'/2</span>'+(S.challenge?'':' · <button class="btn small ghost" onclick="goTo(5)">האתגר בפרק 5 עוד פתוח</button>'):'');
+  const target=2;                                                       // the mould released a substance that killed them
+  const diff = S.guess ? (S.guess===target ? 0 : 9) : 9;               // 0 = the right answer
+  if(!S.guess){ resGuess.innerHTML='לא ניחשתם בהתחלה. התשובה: <b>העובש הפריש חומר שהרג אותם</b> — פניצילין, שתוקע את הבנייה של הקיר של החיידק.'; }
+  else if(S.guess===target){ resGuess.innerHTML='בהתחלה ניחשתם <b>שהעובש הפריש חומר שהרג אותם</b> — וקלעתם. ועכשיו גם יודעים איך: הפניצילין תוקע את הבנאים של הקיר, והחיידק מתפוצץ.'; }
+  else { resGuess.innerHTML='בהתחלה ניחשתם: <b>'+fmtSigns(S.guess)+'</b>. התשובה: העובש הפריש חומר — פניצילין — שהתפשט בצלחת ותקע את הבנייה של הקיר של החיידקים.'; }
+  S.result={total,max,pct};
+
+  /* completion gate & password vault */
+  const todo = [
+    [Object.keys(S.mcq).length>=MCQ_N, 'לענות על כל '+MCQ_N+' השאלות'],
+    [S.orderScore!==null, 'לבדוק את סידור השלבים'],
+    [S.num!==null, 'לפתור את שאלת החישוב'],
+    [S.explainGraded, 'לכתוב או להקליט הסבר ולבדוק אותו'],
+  ];
+  const complete = todo.every(t=>t[0]);
+  const vault=document.getElementById('vault');
+  if(complete){
+    vault.classList.add('open'); vaultLock.textContent='🔓';
+    vaultTitle.textContent='הסיסמה הסודית של היום היא:';
+    /* in the app the secret never travels in the page: it arrives with the server's answer to the completion */
+    vaultBody.innerHTML='<div class="pw">'+((RT&&RT.kidToken)?'…':esc(decodePw()))+'</div><p class="small" style="margin:0">'+G('ספר','ספרי')+' אותה לאבא או לאמא — הם יודעים מה היא פותחת. הסיסמה מתחלפת כל יום.</p>';
+  } else {
+    vault.classList.remove('open'); vaultLock.textContent='🔒';
+    vaultTitle.textContent='הסיסמה הסודית של היום עדיין נעולה';
+    vaultBody.innerHTML='<p style="margin:0 0 6px">כדי לפתוח אותה צריך לסיים את כל המבחן:</p><div class="todo">'+todo.map(t=>'<span class="'+(t[0]?'ok':'no')+'">'+(t[0]?'✓ ':'○ ')+t[1]+'</span>').join('')+'</div><div style="margin-top:12px"><button class="btn small" onclick="goTo(9)">חזרה למבחן</button></div>';
+  }
+
+  /* XP & level (same formula the nightly bot uses) */
+  const st = STATS[S.kid]||{streak:0,best:0,xp:0,badges:[]};
+  const streakAfter = (complete && !LATE) ? st.streak+1 : st.streak;
+  const xpBase = total*10, xpDone = complete?20:0, xpStreak = (complete && !LATE)?Math.min(50, streakAfter*5):0, xpToday = xpBase+xpDone+xpStreak;
+  document.getElementById('xpToday').textContent='+'+xpToday;
+  xpDetail.innerHTML='<span class="math">'+total+' × 10 = '+xpBase+'</span> על הנקודות'+(complete?' · <span class="math">+20</span> על סיום המבחן'+(LATE?' · השלמה מאוחרת — בלי בונוס רצף':' · <span class="math">+'+xpStreak+'</span> בונוס רצף'):' · (בונוס מחכה למי שמסיים את המבחן)');
+  const xpTotal = st.xp+xpToday, lv=levelFor(xpTotal,F()), prevLv=levelFor(st.xp,F());
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (xpTotal-LEVELS[lv.i][0]) : 1;
+  setTimeout(()=>{ xpBar.style.width=Math.round(into/span*100)+'%'; },200);
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+xpTotal+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-xpTotal)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!')+(lv.i>prevLv.i?' — <b>עלית רמה היום!</b>':'');
+
+  /* streak: last 7 days, labelled by day of month */
+  streakLine.innerHTML = LATE ? 'זה גיליון מ־<b class="num">'+EDITION.date.split('-').reverse().join('.')+'</b>. השלמה מאוחרת נותנת XP, אבל לא נספרת ברצף — הרצף נבנה מהגיליון של היום.' : complete ? '<b class="num">'+streakAfter+'</b> '+(streakAfter===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">'+st.streak+'</b> · היום עוד לא נספר — '+G('סיים','סיימי')+' את המבחן.';
+  const row=document.getElementById('streakRow'); row.innerHTML=''; row.hidden=LATE;
+  const base=new Date(EDITION.date+'T12:00:00');
+  for(let i=6;i>=0;i--){ const d=new Date(base); d.setDate(base.getDate()-i); const s=document.createElement('span'); const hit = i===0 ? complete : (i<=st.streak); s.innerHTML='<span>'+(i===0?'היום':d.getDate()+'.'+(d.getMonth()+1))+'</span>'; if(hit) s.classList.add('hit'); if(i===0) s.classList.add('today'); row.appendChild(s); }
+  const nextMilestone=[3,7,14,30,100].find(m=>m>streakAfter);
+  streakNext.textContent = LATE ? '' : complete ? (nextMilestone?'עוד '+(nextMilestone-streakAfter)+' ימים לתג "רצף '+nextMilestone+'". מחר יש גיליון חדש!':'רצף אגדי.') : '';
+
+  /* badges */
+  const earned=[];
+  if(complete && !LATE && st.streak===0) earned.push(['1','היום הראשון']);
+  if(mcq===MCQ_N) earned.push(['✓','בלי טעויות']);
+  if(ex===2) earned.push(['★','המורה']);
+  if(diff<0.15) earned.push(['≈','ניחוש חד']);
+  if(S.track==='older' && S.challenge) earned.push(['Σ','האתגר']);
+  if(complete && !LATE && [3,7,14,30,100].includes(streakAfter)) earned.push(['🔥','רצף '+streakAfter]);
+  badgesTitle.textContent='תגים שזכית בהם היום';
+  const bb=document.getElementById('badges'); bb.innerHTML = earned.map(b=>'<span class="badge new"><span class="dot">'+b[0]+'</span>'+b[1]+'</span>').join('');
+  badgeNone.textContent = earned.length? '' : 'עוד לא — תגים מחכים למי שמסיים בלי טעויות, מסביר כמו מורה, או שומר על רצף.';
+  S.game={complete, xpToday, streakAfter, badges:earned.map(b=>b[1])};
+  WOW.emit('finish', { score: total, max, complete });
+  reportCompletion();
+
+  /* one-tap report to the parent */
+  mailBtn.href = 'mailto:'+EDITION.parent+'?'+(KID().cc?'cc='+encodeURIComponent(KID().cc)+'&':'')+'subject='+encodeURIComponent('שורשים וכנפיים #'+EDITION.n+' · סיום · '+name)+'&body='+encodeURIComponent(summaryText());
+}
+function summaryText(){
+  const r=S.result||{total:0,max:9,pct:0}, g=S.game||{};
+  return 'שורשים וכנפיים #'+EDITION.n+' · '+EDITION.title+'\n'+NAME()+': '+r.total+'/'+r.max+' נקודות ('+r.pct+'%)'+(g.complete?' · המבחן הושלם ✓':' · המבחן לא הושלם')+'\nXP היום: +'+(g.xpToday||0)+(g.badges&&g.badges.length?' · תגים: '+g.badges.join(', '):'')+'\nהניחוש שלי (מה קרה לחיידקים ליד העובש?): '+(S.guess?fmtSigns(S.guess):'—')+' (התשובה: העובש הפריש חומר שהרג אותם)\n'+(S.explainText?'ההסבר שלי: '+S.explainText+'\n':'')+'\n'+EDITION.code+'|'+(S.kid||'')+'|'+r.total+'|'+r.max+'|'+(g.complete?'done':'partial')+(LATE?'|late':'');
+}
+async function copyResults(){
+  const txt=summaryText();
+  try{ await navigator.clipboard.writeText(txt); toast('הועתק! אפשר להדביק בוואטסאפ לאבא.'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('הועתק!');}catch(err){ toast('לא הצלחנו להעתיק — צלמו מסך!'); } ta.remove(); }
+}
+
+/* ---------- the app: completion POST (replaces the email hack), queued in localStorage when offline ---------- */
+const CQ_KEY='wow-cq';
+function cqLoad(){ try{ return JSON.parse(localStorage.getItem(CQ_KEY)||'[]'); }catch(e){ return []; } }
+function cqSave(q){ try{ localStorage.setItem(CQ_KEY, JSON.stringify(q.slice(-20))); }catch(e){} }
+async function postCompletion(body){
+  const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 10000);
+  try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/complete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status>=500 || r.status===0) throw new Error('server'); return { ok:r.ok, j }; }
+  finally{ clearTimeout(timer); }
+}
+async function flushQueue(){ if(!(RT&&RT.kidToken)) return; const q=cqLoad(); if(!q.length) return; const rest=[]; for(const b of q){ try{ await postCompletion(b); }catch(e){ rest.push(b); } } cqSave(rest); }
+function reportCompletion(){
+  if(!(RT&&RT.kidToken) || !S.result) return;
+  const g=S.game||{}, r=S.result;
+  const body={ token:RT.kidToken, edition_n:EDITION.n, score:r.total, max:r.max, complete:!!g.complete, late:LATE, challenge:!!S.challenge, client_at:new Date().toISOString() };
+  if(RT.profile && RT.profile.keep_explanations && S.explainText) body.answers={ explain:S.explainText };
+  postCompletion(body).then(({ok,j})=>{ if(ok && j && j.stats) applyServerStats(j); }).catch(()=>{ const q=cqLoad(); q.push(body); cqSave(q); const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה במכשיר ותישלח כשיהיה חיבור.'; } const pwEl=document.querySelector('.vault .pw'); if(pwEl && pwEl.textContent==='…') pwEl.textContent='הסיסמה תופיע כשיהיה חיבור'; });
+}
+function applyServerStats(j){   // the server's truth wins on the results screen (streak derived from completions, XP awarded once)
+  const st=j.stats, lv=levelFor(st.xp,F());
+  const pwEl=document.querySelector('.vault .pw'); if(pwEl && j.password) pwEl.textContent=j.password;
+  if(typeof j.xp_awarded==='number' && j.xp_awarded>=0) document.getElementById('xpToday').textContent='+'+j.xp_awarded;
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (st.xp-LEVELS[lv.i][0]) : 1;
+  xpBar.style.width=Math.round(into/span*100)+'%';
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+st.xp+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-st.xp)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!');
+  if(!LATE){ streakLine.innerHTML = st.streak>0 ? '<b class="num">'+st.streak+'</b> '+(st.streak===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">0</b> · '+G('סיים','סיימי')+' את המבחן כדי להתחיל רצף.';
+    const row=document.getElementById('streakRow'); [...row.children].forEach((s,i)=>{ const back=6-i; s.classList.toggle('hit', back===0 ? !!(S.game&&S.game.complete) : back<=st.streak-(S.game&&S.game.complete?1:0)); }); }
+  if(Array.isArray(j.new_badges) && j.new_badges.length){ const bb=document.getElementById('badges'); const have=new Set([...bb.querySelectorAll('.badge')].map(b=>b.textContent.trim())); j.new_badges.forEach(b=>{ if(!have.has(b)){ const s=document.createElement('span'); s.className='badge new'; s.innerHTML='<span class="dot">★</span>'+esc(b); bb.appendChild(s); } }); badgeNone.textContent=''; }
+  const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה. ההורים רואים אותה בלוח.'; }
+}
+
+/* ---------- the app: profile bootstrap ---------- */
+async function bootFromRuntime(){
+  if(!RT) return;
+  document.body.dataset.runtime = RT.kidToken ? 'app' : 'demo';
+  if(!RT.kidToken){ const dl=document.getElementById('demoLevel'); if(dl) dl.hidden=false; return; }
+  const status=document.getElementById('rtStatus'); if(status){ status.hidden=false; status.textContent='טוענים את הפרופיל…'; }
+  let p = RT.profile || null;
+  if(!p){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 8000);
+    try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken}),signal:ac.signal}); if(r.ok) p=await r.json(); }
+    catch(e){} finally{ clearTimeout(timer); }
+  }
+  if(p && p.kid){
+    RT.profile = p;
+    const id = p.kid.id || 'me';
+    setKids({ [id]: kidFromProfile(p.kid) }); STATS[id] = Object.assign({ streak:0, best:0, xp:0, badges:[] }, p.stats||{});
+    buildPicker(); pickKid(id); if(status) status.hidden=true;
+  } else {
+    /* offline profile: the lesson still works; standard level, no assistant, completion queued */
+    setKids({ me: kidFromProfile({ name:(RT.name||'אורח/ת'), feminine:!!RT.feminine, age:'', grade:'', level:'standard' }) }); STATS.me={ streak:0, best:0, xp:0, badges:[] };
+    buildPicker(); pickKid('me'); PROXY.url=''; if(status){ status.hidden=false; status.textContent='אין חיבור לשרת כרגע — אפשר ללמוד; התוצאה תישמר במכשיר ותישלח אחר כך.'; }
+  }
+  flushQueue();
+}
+function demoLevelChange(){ const gi=+document.getElementById('demoGrade').value, g=GRADES_HE[gi]||'ה', lv=['support','standard','advanced'][+document.getElementById('demoLevelSel').value]||'standard';
+  document.getElementById('demoGradeOut').textContent=g; document.getElementById('demoLevelOut').textContent=LEVEL_HE[lv];
+  Object.keys(KIDS).forEach(id=>{ const k=KIDS[id]; Object.assign(k, kidFromProfile({ name:k.name, feminine:k.f, age:String(7+gi), grade:g, level:lv })); }); buildPicker(); if(S.kid){ const id=S.kid; S.kid=null; S.started=false; pickKid(id); } }
+
+
+/* ---------- Arto, the assistant ---------- */
+/* lint-ignore: math */
+const LESSON_CONTEXT = 'השיעור של היום: "העובש שהציל מיליונים — כי מישהו השאיר צלחת מלוכלכת", מהדורה 80, כ״ג בכסלו תשפ״ז (יום חמישי, 3 בדצמבר 2026). נושא: ביולוגיה (חיידקים, עובש, קיר החיידק, נגיפים, ברירה טבעית), כימיה (פניצילין, אנזימים, פיזור וריכוז), היסטוריה של המדע ומתמטיקה (הכפלה, חזקות של 2, יחסים וקנה מידה), עם קשר לישראל (ארנסט חיין ומכון ויצמן). העובדות: אלכסנדר פלמינג חקר חיידקים בבית החולים סנט מרי בלונדון. בקיץ 1928 יצא לחופשה של כמה שבועות והשאיר צלחות פטרי עם חיידקי סטפילוקוקוס על השולחן; ב־3 בספטמבר 1928 חזר וראה בצלחת אחת כתם של עובש, ומסביבו עיגול בלי מושבות של חיידקים. הנבג הגיע כנראה מהמעבדה של חוקר עובשים בקומה מתחת (פלמינג עצמו חשב שמחלון — לא ודאי); מחקר מאוחר יותר (רונלד הייר) מצא שימים קרירים בזמן החופשה העדיפו את העובש על פני החיידקים. העובש מהסוג פניציליום (מלטינית: מכחול קטן), והחומר שהוא מפריש — פניצילין. פלמינג פרסם ב־1929, לא הצליח להפיק תרופה, וכעשר שנים כמעט אף אחד לא המשיך. בצלחת: הפניצילין מתפשט בג׳לי לכל הכיוונים ונמהל; איפה שהריכוז מעל המינימום שהורג — אין חיידקים; לכן הטבעת גדלה ונעצרת. צלחת ביקורת (בלי עובש) מוכיחה שהעובש עשה את ההבדל. בבתי חולים בודקים עד היום תרופות בעיגולי נייר על צלחת ומודדים את הטבעת. חיידקים מתרבים בחלוקה לשניים; בתנאים הכי טובים יש שמתחלקים בערך כל 20 דקות (סטפילוקוקוס כ־24–30 דקות); מחיידק אחד אחרי 5 שעות (15 הכפלות) — 32,768; 2¹⁰ = 1,024 ≈ 1,000. בגוף מערכת החיסון נלחמת בהם. המנגנון: לחיידק יש קיר (פפטידוגליקן — שרשראות עם "בריחים" ביניהן), ובפנים מים שלוחצים החוצה; כשהחיידק גדל, אנזימים ("בנאים") פותחים ומחברים את הקיר; פניצילין דומה לחתיכה שהאנזים תופס, נקשר אליו ותוקע אותו; הקיר נפתח ולא נסגר, והחיידק מתפוצץ. לכן הוא הורג בעיקר חיידקים שגדלים. לתאים של אדם אין קיר — לכן הוא לא פוגע בהם. נגיפים (הצטננות, שפעת) — בלי קיר כזה, ואנטיביוטיקה לא עוזרת נגדם. ההיסטוריה: ב־1939 באוקספורד הווארד פלורי, ארנסט חיין (ביוכימאי יהודי שנולד בברלין ב־1906, ברח לאנגליה ב־1933 עם 10 לירות; אמו ואחותו נרצחו בידי הנאצים; ב־1949 הוכרז שינהל מכון ביולוגיה מתוכנן במכון ויצמן — הפתיחה נדחתה; מ־1954 חבר בחבר הנאמנים של מכון ויצמן ברחובות) ונורמן היטלי (בנה מפעל מאמבטיות, כדי חלב וסירי לילה). 25 במאי 1940: 8 עכברים הודבקו, 4 קיבלו פניצילין; בבוקר הלא־מטופלים מתו והמטופלים שרדו. אדם כבד בערך פי 3,000 מעכבר; לפי הערכות כ־2,000 ליטר נוזל עובש לחולה אחד. 12 בפברואר 1941: השוטר אלברט אלכסנדר — השתפר תוך יממה, המלאי נגמר גם אחרי מיצוי מהשתן, והוא מת כמה שבועות אחר כך (סיפור קוץ הוורד מוטל בספק — אולי נפצע בהפצצה). בפיאוריה, במעבדה של משרד החקלאות האמריקאי, גידלו עובש במכלים ענקיים; ב־1943 זן ממלון רקוב מהשוק ייצר פי 200, ואחרי קרינת רנטגן פי 1,000 (מי מצאה את המלון — תעלומה, אולי מרי האנט). לקראת הנחיתה בנורמנדי ב־1944 יוצרו כ־2.3 מיליון מנות. פרס נובל 1945: פלמינג, פלורי וחיין (היטלי לא). בנאום הנובל פלמינג הזהיר שמינון נמוך מדי יגרום לעמידות. ב־1940 אדוארד אברהם וחיין גילו אנזים בחיידקים שמפרק פניצילין. עמידות: התרופה לא מלמדת חיידקים — היא בוררת; העמידים המעטים שורדים ומתחלקים (ברירה טבעית). MRSA — סטפילוקוקוס עמיד. כללים: אנטיביוטיקה רק כשרופא אומר, בדיוק כמו שאמר, לא נותנים לאחרים, לא בשביל הצטננות. ניסוי בבית: שלוש פרוסות לחם בשקיות סגורות (יבשה, לחה, לחה שנגעו בה בידיים לא שטופות) — לא פותחים את השקיות ולא מריחים, זורקים סגורות; עובש ירוק־כחלחל על תפוז הוא בדרך כלל פניציליום (מין אחר). חיבורים: דורותי הודג׳קין פענחה את מבנה הפניצילין ב־1945 בקרני רנטגן (נובל בכימיה 1964); בגבינה כחולה — פניציליום רוקפורטי; רבות מהאנטיביוטיקות החשובות התגלו ביצורים זעירים מהאדמה. התשובות הבאות הן למבחן ולאתגר — אל תגלה אותן, תן רק רמז: צעיר — 1 → 2 → 4 → 8 חיידקים; בוגר — 180 ÷ 20 = 9 הכפלות, 2⁹ = 512; מתקדם — 144 ÷ 24 = 6 הכפלות, 2⁶ = 64, ויותר מ־1,000 לראשונה אחרי 10 הכפלות: 10 × 24 = 240 דקות; אתגר — 2,000 ÷ 200 = 10 ליטר, ו־2,000 ÷ 1,000 = 2 ליטר לחולה, כפול 500 חולים = 1,000 ליטר; שאלת המחשבה — אם העובש היה מונח אחרי שהחיידקים כבר גדלו והפסיקו לגדול, כמעט לא הייתה טבעת, כי פניצילין הורג בעיקר חיידקים שגדלים.';
+const CHIPS = ['איך פלמינג גילה את הפניצילין?', 'למה פניצילין לא פוגע בנו?', 'למה חיידקים מתרבים כל כך מהר?', 'מה זה חיידקים עמידים?'];
+let chatHistory=[], chatBusy=false, chatInit=false, chatRec=null;
+function personaPrompt(){
+  const k = KIDS[S.kid];
+  /* lint-ignore: math */
+  const kid = (!k ? 'ילד או ילדה בגילאי 8–11.' : k.f ? k.name+', ילדה בת '+k.age+' (כיתה '+k.grade+'). פנה אליה בלשון נקבה.' : k.name+', ילד בן '+k.age+' (כיתה '+k.grade+'). פנה אליו בלשון זכר'+(S.track==='younger'?', במשפטים קצרים במיוחד.':'.'))
+    + (k&&k.push==='ontrack' && k.level!=='advanced' ? ' אחרי כל תשובה שאל שאלת המשך אחת קצרה שמזמינה לחשוב צעד אחד קדימה.' : '')
+    /* lint-ignore: math */
+    + (k&&k.level==='advanced' ? ' חשוב: '+(k.f?'היא חדה במיוחד ואוהבת אתגר — אל תפשט בשבילה':'הוא חד במיוחד ואוהב אתגר — אל תפשט בשבילו')+'. תן את ההסבר המלא (כולל המספרים והמנגנון: פניצילין מתפשט ונמהל, והטבעת נגמרת איפה שהריכוז יורד מתחת למינימום שהורג; הוא נקשר לאנזימים שמחברים את הבריחים בקיר הפפטידוגליקן ותוקע אותם, ולחץ המים מפוצץ חיידק שגדל — ולכן הוא הורג בעיקר חיידקים שגדלים; לתאים של אדם אין דופן; גדילה מעריכית — מספר ההכפלות = הזמן ÷ זמן החלוקה, 2¹⁰ = 1,024 ≈ 1,000; עמידות היא ברירה טבעית), שאל שאלות המשך שדורשות חשיבה (למשל: למה פניצילין לא הורג חיידקים שהפסיקו לגדול? מה היה קורה לטבעת אם העובש היה מפריש פי שניים פניצילין? למה עובש "רוצה" לייצר חומר שהורג חיידקים? למה קבוצת ביקורת חשובה כל כך? איך חיידק עם אנזים שמפרק פניצילין מנצח במרוץ?), הצע את הגרסה הקשה של כל רעיון, והזמן לנמק ולחשב.' : '');
+  /* lint-ignore: math */
+  return 'אתה ארטו — ספרן חכם, סבלני וקצת מצחיק מהספרייה הגדולה של אלכסנדריה, שמלווה ילדים ב"שורשים וכנפיים". המשתמש/ת: '+kid+'\n'+LESSON_CONTEXT+'\n\nכללים: כתוב בעברית פשוטה, חמה, בגובה העיניים. 2–5 משפטים בכל תשובה (יותר רק אם מבקשים סיפור). תמיד הסבר עם דוגמה מהחיים של ילדים (כדורגל, פיצה, חצר, אופניים). כשהילד/ה שואל/ת על שאלה מהמבחן — אל תיתן את התשובה; תן רמז או שאלה מכוונת. אם שואלים מעבר לשיעור (חלל, היסטוריה, מתמטיקה, כל דבר) — ענה בשמחה ובדיוק מדעי, וחבר בחזרה לנושא אם אפשר. דבר רק על נושאים שמתאימים לילדים; אם עולה משהו לא מתאים, החזר בעדינות לשיעור. חישובים כותבים תמיד משמאל לימין, למשל 1240 ÷ 450 ≈ 2.76. אל תשתמש באמוג׳י. סיים לפעמים בשאלה קטנה שמזמינה להמשיך לחשוב. אל תמציא עובדות; אם אינך בטוח, אמור זאת.';
+}
+/* a one-time nudge at the first question: the assistant is here for exactly this */
+function showArtoTip(){ try{ if(localStorage.getItem('wow-artotip')) return; }catch(e){} if(!PROXY.url && !IN_CLAUDE) return; setTimeout(()=>{ if(chat.classList.contains('open') || document.getElementById('artoTip')) return; const t=document.createElement('button'); t.id='artoTip'; t.className='artotip'; t.type='button'; t.innerHTML='<b>'+G('לא בטוח? שאל את ארטו','לא בטוחה? שאלי את ארטו')+'</b><span>הוא כאן בשביל בדיוק זה: להסביר שוב, לתת רמז, לא לתת תשובה.</span>'; t.onclick=()=>{ hideArtoTip(); openChat(); }; document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('on')); try{ localStorage.setItem('wow-artotip','1'); }catch(e){} setTimeout(hideArtoTip, 12000); }, 1500); }
+function hideArtoTip(){ const t=document.getElementById('artoTip'); if(t){ t.classList.remove('on'); setTimeout(()=>t.remove(), 300); } }
+function openChat(){ hideArtoTip(); chat.classList.add('open'); document.body.classList.add('chat-open'); fab.style.display='none'; if(!chatInit){ chatInit=true; initChat(); } chatIn.focus(); setTimeout(()=>{ msgs.scrollTop=msgs.scrollHeight; }, 250); }
+function closeChat(){ chat.classList.remove('open'); document.body.classList.remove('chat-open'); fab.style.display=''; chatIn.blur(); }
+/* when the on-screen keyboard resizes the viewport, keep the latest message in view */
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ if(chat.classList.contains('open')) msgs.scrollTop=msgs.scrollHeight; }); }
+function addMsg(kind, html){ const m=document.createElement('div'); m.className='msg '+kind; m.innerHTML=html; msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m; }
+function renderChips(){ chips.innerHTML=CHIPS.map(c=>'<button onclick="askChip(this)">'+esc(c)+'</button>').join(''); }
+function askChip(b){ chatIn.value=b.textContent; sendChat(); }
+function fmtBot(t){ let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); h=h.replace(/(\d[\d.,]*\s*(?:[÷×+\-−=]\s*[\d.,]*[%°]?\s*)+)/g, m=>'<span class="math">'+m.trim()+'</span>'); return h; }
+function chatOff(placeholder){ chatIn.disabled=true; chatSend.disabled=true; chatMic.disabled=true; chatIn.placeholder=placeholder||'ארטו לא זמין עכשיו'; chips.innerHTML=''; }
+async function initChat(){
+  const name = S.kid?NAME():'';
+  const mode = await AI.init();
+  if(mode==='none'){
+    addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן. בדפדפן הזה אני לא יכול לענות על שאלות, אבל הנה תשובות לשתי השאלות הנפוצות:');
+    addMsg('bot','<b>איך פלמינג גילה את הפניצילין?</b> הוא חזר מחופשה ומצא על צלחת עם חיידקים כתם של עובש — ומסביבו עיגול בלי חיידקים. העובש הפריש חומר שהרג אותם.<br><br><b>למה פניצילין לא פוגע בנו?</b> הוא תוקע את הבנייה של הקיר של החיידק, והחיידק מתפוצץ. לתאים שלנו אין קיר — אז אין לו במה לפגוע.');
+    return;
+  }
+  addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן של אלכסנדריה. לא הבנתם משהו? מסקרן אתכם עוד משהו? תשאלו — אני כאן.');
+  renderChips();
+}
+async function sendChat(){
+  const txt=chatIn.value.trim(); if(!txt||chatBusy||chatIn.disabled) return;
+  chatIn.value=''; chatBusy=true; chatSend.disabled=true; chips.innerHTML='';
+  addMsg('me', esc(txt));
+  chatHistory.push({role:'user', content: txt});
+  const bubble=addMsg('bot','<span class="typing"><i></i><i></i><i></i></span>');
+  try{
+    const text = await AI.chat(personaPrompt(), chatHistory.slice(), t=>{ bubble.innerHTML=fmtBot(t); msgs.scrollTop=msgs.scrollHeight; });
+    bubble.innerHTML=fmtBot(text); chatHistory.push({role:'assistant', content:text});
+  }catch(e){
+    const code=e&&e.code;
+    bubble.className='msg sys'; bubble.textContent=artoError(e);
+    if(code==='cap' && e.data && e.data.demo && RT){ const a=document.createElement('a'); a.href='/join'; a.textContent='לקבל את השיעור למייל ›'; a.style.cssText='display:block;margin-top:6px;font-weight:700;color:var(--nile)'; bubble.appendChild(a); }
+    if(code==='cap' && e.data && !e.data.demo && !e.data.subscribed && RT && RT.kidToken){ const b=document.createElement('button'); b.className='btn small'; b.style.marginTop='8px'; b.textContent=G('שלח להורים בקשה','שלחי להורים בקשה'); b.onclick=async()=>{ b.disabled=true; b.textContent='שולחים…'; try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/ask-parent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken, edition_n:EDITION.n})}); const j=await r.json().catch(()=>({})); b.replaceWith(Object.assign(document.createElement('div'),{className:'small',style:'margin-top:8px',textContent: j.already ? 'שלחנו להורים מייל היום. כשהם יפעילו, ארטו חוזר.' : 'שלחנו להורים מייל עם קישור. כשהם יפעילו, ארטו חוזר.'})); }catch(err){ b.disabled=false; b.textContent='לא הצלחנו לשלוח — נסו שוב'; } }; bubble.appendChild(b); }
+    chatHistory.pop();
+    if(ARTO_OFF(code)) chatOff((code==='daily_limit'||code==='cap'||code==='off_closed')?'ארטו נח — נתראה מחר!':'ארטו לא זמין עכשיו');
+  }
+  chatBusy=false; if(!chatIn.disabled){ chatSend.disabled=false; renderChips(); chatIn.focus(); }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+chatIn.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+function chatDictate(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ addMsg('sys','ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד.'); return; }
+  if(chatRec){ chatRec.stop(); return; }
+  chatRec=new SR(); chatRec.lang='he-IL'; chatRec.interimResults=true; chatRec.continuous=false;
+  chatRec.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; chatIn.value=t; };
+  chatRec.onend=()=>{ chatMic.classList.remove('rec'); chatRec=null; if(chatIn.value.trim()) sendChat(); };
+  chatRec.onerror=e=>{ chatMic.classList.remove('rec'); chatRec=null; addMsg('sys', e.error==='not-allowed'?'אין הרשאה למיקרופון כאן — אפשר להקליד.':'ההקלטה נעצרה — אפשר להקליד.'); };
+  try{ chatRec.start(); chatMic.classList.add('rec'); }catch(err){ chatRec=null; }
+}
+
+/* hide the Arto button while a field is being typed in, so it never covers a "check" button */
+document.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea') && !chat.contains(e.target)) fab.style.visibility='hidden'; });
+document.addEventListener('focusout', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ if(!document.activeElement || !document.activeElement.matches('input, textarea')) fab.style.visibility=''; },150); });
+
+/* ---------- init ---------- */
+document.querySelectorAll('details.bonus, details.src').forEach(d=>d.addEventListener('toggle', ()=>{ if(d.open) WOW.emit('open', { id: d.classList.contains('src') ? 'sources' : 'bonus' }); }));
+/* this edition's canvases redraw on open (goTo) and on every control; only the field runs a short timer */
+if(RT){ bootFromRuntime().then(restore); } else { restore(); }
+paintProgress(); gateCheck();
+</script>
