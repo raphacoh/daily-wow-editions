@@ -1,0 +1,1784 @@
+<title>שורשים וכנפיים #83 · הדשא שמקבל שמש מלאכותית — ולמה בלעדיה הוא מת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700;800&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --bg:#F5F1E6; --card:#FFFFFF; --card2:#F8F5EC; --ink:#1B1F33; --muted:#585C72;
+  --sun:#E0954A; --sun-deep:#874A14; --sun-soft:#FBE6D2;
+  --nile:#2F6F9F; --nile-soft:#DCEAF5; --shadow:#2F7D4F; --shadow-soft:#DDF0E0;
+  --night:#1A2238; --aur:#F6C454; --aur2:#F39A6B;
+  --sand:#DDD4BE; --line:#E5DFCF; --ok:#1F8A5B; --ok-soft:#DDF3E7; --bad:#C8452D; --bad-soft:#FBE3DE;
+  --sky1:#C9E1F2; --sky2:#F4EEDF; --sea:#1B6FA8; --earth:#E3CC9E; --earth2:#B08A55; --leaf:#4DA36A; --leaf2:#2F7D4F; --water:#3E9BD6;
+  --focus:#B5521B;
+  --calpage:#FFFDF6; --calred:#C8452D; --calgold:#E2A21F; --iron:#8C5A3C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+    --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+    --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+    --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+    --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+    --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+  --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+  --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+  --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+  --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+  --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Noto Sans Hebrew",Arial,sans-serif;font-size:18px;line-height:1.65;direction:rtl}
+#app{direction:rtl;text-align:right;overflow-x:hidden}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.hand{font-family:"Amatic SC",Rubik,sans-serif;font-weight:700;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--nile)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Secular One",Rubik,sans-serif;font-size:1.15rem;white-space:nowrap}
+.brand .disc{width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.progress{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.progress span{height:8px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress span.done{background:var(--sun)}
+.progress span.cur{background:var(--sun);box-shadow:0 0 0 2px var(--sun-soft)}
+.who{font-size:.9rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.who b{color:var(--ink)}
+.statpill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.85rem;white-space:nowrap}
+.statpill svg{width:15px;height:15px}
+.flame{color:var(--sun-deep);display:inline-flex}
+@media (max-width:640px){.brand span.t{display:none}.who .lvl{display:none}}
+
+main{max-width:760px;margin:0 auto;padding:0 20px 120px}
+.step{display:none;padding:44px 0 8px;border-bottom:1px dashed var(--line)}
+.step.shown{display:block;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.shown{animation:none} *{transition:none!important}}
+
+/* chapter marker: a tiny calendar page */
+.ch{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px;color:var(--muted);font-size:.95rem;letter-spacing:.06em}
+.ch .stick{position:relative;width:30px;height:32px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--calpage);box-sizing:border-box}
+.ch .stick::before{content:"";position:absolute;right:-2px;left:-2px;top:-2px;height:10px;border-radius:6px 6px 0 0;background:var(--calred);border:2px solid var(--ink);box-sizing:border-box}
+.ch .stick::after{content:"";position:absolute;right:6px;left:6px;top:15px;height:9px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);opacity:.35;box-sizing:border-box}
+
+/* hero: a clock face whose hand loops back */
+.hero{position:relative;padding-top:56px}
+.scaleq{display:grid;gap:8px;margin-top:6px}
+@media (min-width:560px){.scaleq{grid-template-columns:1fr 1fr}}
+.scaleopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.scaleopt b{font-size:1.12rem}
+.scaleopt span{color:var(--muted);font-size:.88rem}
+.scaleopt:hover{border-color:var(--nile)}
+.scaleopt:active{transform:scale(.99)}
+.scaleopt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scaleopt[data-state="picked"]{border-color:var(--nile);background:var(--nile-soft)}
+.scaleopt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
+.scaleopt[data-state="wrong"]{border-color:var(--bad);background:var(--bad-soft)}
+.scaleq.done .scaleopt{cursor:default}
+.hero .skyart{position:absolute;top:8px;left:-40px;width:300px;height:300px;z-index:0;opacity:.9;pointer-events:none}
+.hero > *:not(.skyart){position:relative;z-index:1}
+@media (max-width:640px){.hero .skyart{width:150px;height:150px;left:-30px;top:-6px;opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.hero .skyart .spark{animation:spark 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.hero .skyart .spark2{animation:spark2 3.6s ease-in-out infinite .8s;transform-box:fill-box;transform-origin:center}}
+@keyframes tick{0%{opacity:.95}30%{opacity:.75}100%{opacity:.08}}
+@keyframes spark{0%{transform:translate(110px,143px);opacity:0}15%{opacity:1}100%{transform:translate(40px,150px);opacity:0}}
+@keyframes spark2{0%{transform:translate(195px,203px);opacity:0}15%{opacity:1}100%{transform:translate(265px,210px);opacity:0}}
+/* this edition's widgets */
+[hidden]{display:none!important}   /* reveal notes and control rows stay hidden until earned */
+.calfig{margin:18px 0 24px}
+.cdot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none;align-self:center}
+.cdot.c1{background:var(--nile)} .cdot.c2{background:var(--bad)} .cdot.c3{background:var(--shadow)} .cdot.c4{background:var(--ok)}
+@media (max-width:640px){.seg{border-radius:16px}.seg button{flex:1 1 auto}}
+.calfig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media (max-width:640px){.calfig svg{width:calc(100% + 40px);max-width:none;margin:0 -20px}}   /* phones: figure labels stay ≥18 CSS px */
+.calfig figcaption{color:var(--muted);font-size:.98rem;margin-top:10px;text-align:center}
+sub{font-size:.72em;line-height:0}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow .tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.eyebrow a.tag{text-decoration:none;color:inherit;border-color:var(--sun)}
+.lede{font-size:1.2rem;max-width:34em;margin-top:18px}
+.lede b{color:var(--sun-deep)}
+
+/* cards & panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.panel.instrument{border:2px solid var(--sand);background:var(--card2)}
+.panel h3{margin-bottom:10px}
+.panel .cap{color:var(--muted);font-size:.95rem;margin:0}
+.note{background:var(--sun-soft);border-radius:12px;padding:16px 18px;margin:20px 0;display:flex;gap:14px;align-items:flex-start}
+.note .hand{font-size:1.9rem;line-height:1;color:var(--sun-deep);flex:none;margin-top:2px}
+.note p{margin:0}
+.aha{border-right:6px solid var(--sun);padding:6px 18px;margin:22px 0;font-size:1.15rem}
+.aha b{color:var(--sun-deep)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.twocol{grid-template-columns:1fr} .panel.instrument canvas{width:calc(100% + 44px);margin:0 -22px;border-radius:0}}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--sky2)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.95rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--sun)}
+input[type=number],input[type=text],textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input[type=number]{direction:ltr;text-align:right}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.readout{font-size:1.05rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-flex;gap:8px;align-items:baseline}
+.readout b{font-size:1.5rem;color:var(--sun-deep)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:2px solid var(--sand);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:8px 16px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1E2140;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand);box-shadow:none}
+.btn.ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.95rem;color:#1E2140}   /* .small alone would inherit the muted colour */
+.btn.ghost.small{color:var(--ink)} .btn.ghost.small.on{color:var(--bg)}
+.next{margin:26px 0 12px;display:flex;justify-content:flex-start}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.track{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;text-align:right;display:flex;gap:14px;align-items:center;transition:border-color .2s,transform .1s}
+.track:hover:not(:disabled){transform:translateY(-2px)}
+.track:disabled{cursor:default;opacity:.7}
+.track.on:disabled{opacity:1}
+.track .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Secular One";font-size:1.05rem;color:#fff;flex:none}
+.track[data-trk=younger] .av{background:var(--nile)} .track[data-trk=older] .av{background:var(--shadow)}
+.track[data-trk=younger].on{border-color:var(--nile)} .track[data-trk=older].on{border-color:var(--shadow)}
+.track small{display:block;color:var(--muted)}
+body[data-track=younger] [data-track=older]{display:none!important}
+body[data-track=older] [data-track=younger]{display:none!important}
+body:not([data-track]) [data-track]{display:none!important}
+body:not([data-level=advanced]) [data-level=advanced]{display:none!important}
+body[data-level=advanced] [data-level=standard]{display:none!important}
+/* app levels: body[data-push=ontrack] = 'on track' (standard content, the challenge recommended by name) */
+span[data-push]{display:none!important}
+body[data-push=ontrack] span[data-push=ontrack]{display:inline!important}
+body[data-push=ontrack] .challenge [data-level=standard]{display:none!important}
+body[data-runtime] .tracks{display:none} body[data-runtime=demo] .tracks{display:grid}
+.demo-level{margin:14px 0 0;display:grid;gap:12px;font-size:.95rem;color:var(--muted)} .demo-level label{display:grid;gap:4px} .demo-level label>span:first-child{color:var(--ink)} .demo-level input[type=range]{width:100%;accent-color:var(--ink);direction:rtl} .demo-level .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:0 4px} .demo-level .ticks i{font-style:normal}
+body[data-runtime] #mailBtn{display:none}   /* the app emails the parent itself; no placeholder address on demo pages either */
+.challenge{border:2px dashed var(--shadow);background:var(--shadow-soft)}
+.challenge h3{color:var(--shadow)}
+.trackpill{display:inline-block;font-size:.85rem;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+[data-track=younger] .trackpill{background:var(--nile-soft);color:var(--nile)}
+[data-track=older] .trackpill{background:var(--shadow-soft);color:var(--shadow)}
+
+/* quiz */
+.q{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.q .qt{font-weight:700;font-size:1.08rem;margin-bottom:12px}
+.q .opts{display:grid;gap:8px}
+.q .opt{text-align:right;background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.q .opt .k{width:26px;height:26px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-size:.85rem;flex:none}
+.q .opt:hover{border-color:var(--sun)}
+.q.locked .opt{cursor:default}
+.q .opt.right{border-color:var(--ok);background:var(--ok-soft)} .q .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .q .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.q .fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sun-soft);display:none}
+.q .fb.show{display:block}
+.qc-label{font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+/* ordering */
+.order{display:grid;gap:8px}
+.order .card{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:right}
+.order .card .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.order .card.picked{border-color:var(--sun);background:var(--sun-soft)} .order .card.picked .n{background:var(--sun)}
+.order .card.ok{border-color:var(--ok)} .order .card.ok .n{background:var(--ok);color:#fff}
+.order .card.ko{border-color:var(--bad)} .order .card.ko .n{background:var(--bad);color:#fff}
+
+details.bonus{background:var(--card2);border:2px dashed var(--sand);border-radius:14px;padding:14px 18px;margin:22px 0;color:var(--ink);font-size:1rem}
+details.bonus summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.latbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.98rem}
+.latbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.latbl td:first-child{font-weight:700}
+
+/* connections */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .dom{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.tile h3{margin-bottom:6px;font-size:1.1rem}
+.tile p{margin:0;font-size:1rem}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-family:"Secular One";font-size:2rem}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--shadow),var(--sun));width:0;transition:width 1.2s ease-out}
+.stars{font-size:1.6rem;letter-spacing:.1em;color:var(--sun)}
+.stars .off{color:var(--line)}
+.mic{width:48px;height:48px;border-radius:50%;border:2px solid var(--sand);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.rec{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}
+.mic svg{width:22px;height:22px}
+.small{font-size:.92rem;color:var(--muted)}
+details.src{margin-top:30px;color:var(--muted);font-size:.9rem}
+details.src summary{cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--sun)}
+.pill-ok{color:var(--ok);font-weight:700}
+.pill-bad{color:var(--bad);font-weight:700}
+.wow{font-family:"Amatic SC";font-size:2.6rem;color:var(--sun-deep);line-height:1;transform:rotate(-4deg);display:inline-block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+
+/* game layer */
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width 1s ease-out}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);border-radius:999px;padding:6px 14px 6px 8px;font-weight:500}
+.badge .dot{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:#1E2140;font-family:"Secular One";font-size:.9rem}
+.badge.new{outline:2px solid var(--sun)}
+.vault{position:relative;border:3px dashed var(--sand);border-radius:16px;padding:22px;text-align:center;margin:22px 0;background:var(--card2)}
+.vault.open{border-style:solid;border-color:var(--sun);background:linear-gradient(180deg,var(--sun-soft),var(--card2))}
+.vault .lock{font-size:2.2rem;line-height:1}
+.vault .pw{font-family:"Secular One";font-size:clamp(1.8rem,6vw,2.8rem);letter-spacing:.04em;color:var(--sun-deep);margin:8px 0 4px;user-select:all}
+.vault .todo{display:inline-block;text-align:right;margin-top:8px}
+.vault .todo span{display:block}
+.vault .todo .ok{color:var(--ok)} .vault .todo .no{color:var(--bad)}
+.streakrow{display:flex;gap:6px;margin-top:10px;direction:ltr}
+.streakrow span{flex:1;height:38px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted);line-height:1.1;text-align:center}
+.streakrow span.hit{background:var(--sun);color:#1E2140;font-weight:700}
+.streakrow span.today{outline:2px dashed var(--sun-deep);outline-offset:2px}
+
+/* assistant: Arto the librarian */
+.fab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px 10px 10px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fab .av{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.artotip{position:fixed;left:18px;bottom:calc(var(--rw-h,0px) + 78px);z-index:32;max-width:min(320px,calc(100vw - 36px));background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 14px;text-align:right;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;direction:rtl}
+.artotip.on{opacity:1;transform:none}
+.artotip b{display:block;font-size:1rem;margin-bottom:2px}
+.artotip span{display:block;font-size:.88rem;opacity:.85;line-height:1.4}
+.artotip::after{content:'';position:absolute;left:22px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+body[data-runtime=app] .artotip{bottom:calc(var(--rw-h,0px) + 78px)}
+.fab .av svg{width:20px;height:20px}
+.fab:hover{transform:translateY(-1px)}
+.chat{position:fixed;left:14px;bottom:14px;z-index:31;width:min(430px,calc(100vw - 28px));height:min(640px,calc(100vh - 28px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+/* phones: the chat takes the whole screen and follows the keyboard (dvh shrinks with it; 100vh does not on iOS) */
+@media (max-width:640px){.chat{left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;box-shadow:none} body.chat-open{overflow:hidden;overscroll-behavior:none}}
+.chat header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sun-soft);border-bottom:1px solid var(--line)}
+.chat header .av{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.chat header .av svg{width:24px;height:24px}
+.chat header b{display:block;font-family:"Secular One";font-weight:400;font-size:1.1rem}
+.chat header small{color:var(--muted)}
+.chat header .left{display:block;color:var(--sun-deep);font-size:.85rem}
+.chat header .x{margin-inline-start:auto;background:transparent;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;font-size:1rem}
+.msg.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--nile-soft);align-self:flex-end;border-top-left-radius:4px}
+body[data-track=older] .msg.me{background:var(--shadow-soft)}
+.msg.sys{background:transparent;color:var(--muted);font-size:.9rem;align-self:center;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.chips button{background:var(--card);border:1px solid var(--sand);border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:var(--sun)}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{min-height:44px;max-height:120px;padding:9px 12px;border-radius:12px;resize:none;font-size:max(16px,1rem)}   /* ≥16px: iOS does not zoom the page on focus */
+.composer .send{background:var(--sun);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 var(--sun-deep)}
+.composer .send:disabled{opacity:.4;box-shadow:none}
+.composer .send svg{width:20px;height:20px}
+.composer .mic{width:44px;height:44px;border-radius:12px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:640px){.fab span.lbl{display:none}.fab{padding:8px}}
+
+/* entrance gate (public site only) */
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;direction:rtl;text-align:right}
+.gate.on{display:flex}
+.gate .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;max-width:420px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.gate .disc{width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px var(--sun-soft);margin-bottom:14px}
+.gate h2{margin-bottom:6px}
+.gate p{color:var(--muted);font-size:1rem}
+.gate form{display:flex;gap:8px;margin-top:14px}
+.gate input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);direction:ltr;text-align:center}
+.gate .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="disc"></span><span class="t">שורשים וכנפיים</span></div>
+  <div class="progress" id="progress"></div>
+  <div class="who" id="who">גיליון 83</div>
+</div></header>
+
+
+
+
+<main>
+<!-- 0 · HERO -->
+<section class="step hero shown" data-step="0">
+  <svg class="skyart" viewBox="0 0 300 300" aria-hidden="true" focusable="false" style="opacity:.6">
+    <rect x="20" y="200" width="260" height="70" rx="8" fill="#4DA36A"/>
+    <rect x="20" y="200" width="130" height="70" fill="#2F7D4F" opacity=".55"/>
+    <rect x="60" y="120" width="180" height="16" rx="6" fill="#3B3A44"/>
+    <rect x="70" y="136" width="10" height="64" fill="#3B3A44"/>
+    <rect x="220" y="136" width="10" height="64" fill="#3B3A44"/>
+    <circle cx="100" cy="146" r="10" fill="#F6C454"/><circle cx="150" cy="146" r="10" fill="#F6C454"/><circle cx="200" cy="146" r="10" fill="#F6C454"/>
+    <path d="M100 156 L80 200 L120 200 Z M150 156 L130 200 L170 200 Z M200 156 L180 200 L220 200 Z" fill="#F6C454" opacity=".35"/>
+  </svg>
+  <div class="eyebrow"><span class="tag">גיליון <span class="num">83</span></span><span class="tag">יום ראשון, <span class="num">6</span> בדצמבר <span class="num">2026</span></span><span class="tag">כ״ו בכסלו תשפ״ז · היום השני של חנוכה</span><span class="tag">כ־<span class="num">25</span> דקות</span><a class="tag libLink" href="e/" hidden>כל הגיליונות ›</a></div>
+  <h1>הדשא שמקבל שמש מלאכותית — ולמה בלעדיה הוא מת</h1>
+  <p class="lede">בלילות החורף, באצטדיונים הגדולים של אירופה, קורה משהו מוזר: אחרי שהקהל הולך הביתה, נוסעים אל המגרש <b>מתקנים ענקיים על גלגלים, מלאים במנורות</b>, ונשארים מעל הדשא כל הלילה. המגרש זוהר בחושך כמו חממה. זה לא בשביל השחקנים — הם כבר ישנים. זה בשביל <b>הדשא</b>. ובחנוכה, חג האורים, זה בדיוק הזמן לשאול: <b>למה דשא של מגרש כדורגל צריך שמש מלאכותית — ומה קורה לו בלעדיה?</b></p>
+
+  <div class="panel instrument">
+    <h3>לפני שמתחילים — נחשו!</h3>
+    <p class="cap">אצטדיון גדול באנגליה, עם יציעים גבוהים מכל הצדדים. יום בהיר בדצמבר, השעה <span class="num">12</span> בצהריים. כמה שמש ישירה מקבל רוב הדשא במגרש?</p>
+    <div class="scaleq" id="scaleQ" role="group" aria-label="בחירת ניחוש">
+      <button type="button" class="scaleopt" data-scale="1"><b>שמש מלאה</b><span>צהריים זה הזמן הכי שמשי</span></button>
+      <button type="button" class="scaleopt" data-scale="2"><b>בערך חצי מהמגרש בשמש</b><span>חצי בצל, חצי באור</span></button>
+      <button type="button" class="scaleopt" data-scale="3"><b>כמעט בכלל לא</b><span>כל המגרש בצל</span></button>
+      <button type="button" class="scaleopt" data-scale="4"><b>תלוי אם ירד גשם</b><span>הגשם מסתיר את השמש</span></button>
+    </div>
+    <div class="fb" id="scaleFb"></div>
+  </div>
+
+  <h3>מי כאן היום?</h3>
+  <div class="tracks">
+    <!-- one button per kid, generated from KIDS -->
+  </div>
+  <div class="demo-level" id="demoLevel" hidden>
+    <label><span>כיתה <b id="demoGradeOut">ה</b></span><input type="range" id="demoGrade" min="0" max="6" step="1" value="3" oninput="demoLevelChange()" aria-label="כיתה"><span class="ticks" aria-hidden="true"><i>ב</i><i>ג</i><i>ד</i><i>ה</i><i>ו</i><i>ז</i><i>ח</i></span></label>
+    <label><span>רמה <b id="demoLevelOut">רגיל</b></span><input type="range" id="demoLevelSel" min="0" max="2" step="1" value="1" oninput="demoLevelChange()" aria-label="רמה"><span class="ticks" aria-hidden="true"><i>צריך/ה עזרה</i><i>רגיל</i><i>מתקדם/ת</i></span></label>
+  </div>
+  <p class="small" id="rtStatus" hidden></p>
+  <div class="next"><button class="btn" id="startBtn" disabled onclick="startLesson()">מתחילים לגלות ←</button></div>
+</section>
+
+<!-- 1 · GRASS EATS LIGHT (figure) -->
+<section class="step" data-step="1">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">1</span></div>
+  <h2>דשא אוכל אור</h2>
+  <p>אנחנו אוכלים ארוחת בוקר. כלב אוכל מהקערה. ודשא? לדשא אין פה, אבל גם הוא צריך אוכל — והוא מכין אותו בעצמו. כל עלה של דשא הוא <b>מטבח קטנטן</b>: הוא לוקח מים מהאדמה, אוויר, ו<b>אור</b> — ומבשל מהם סוכר. מהסוכר הזה הדשא גדל, מצמיח שורשים ומתקן את עצמו אחרי שדורכים עליו.</p>
+  <p>בלי אור, המטבח נסגר. ובמגרש כדורגל, שבו עשרים ושניים שחקנים קורעים את הדשא עם הנעליים בכל משחק, דשא שלא מצליח לבשל מספיק סוכר — לא מספיק לתקן את עצמו. הוא מצהיב, נקרע, ובסוף נשאר בוץ.</p>
+
+  <figure class="calfig" aria-label="ציור של מגרש כדורגל בלילה. מעל הדשא עומד מתקן גבוה על גלגלים, ועליו שורה של מנורות צהובות. האור מהמנורות יורד על הדשא, ושם הדשא ירוק. מסביב הדשא כהה יותר. למעלה ירח וכוכבים">
+    <svg viewBox="0 0 640 520" role="img" aria-hidden="true" focusable="false" style="direction:ltr">
+      <rect x="0" y="0" width="640" height="520" rx="14" fill="#1A2238"/>
+      <circle cx="560" cy="80" r="34" fill="#F4EEDF"/><circle cx="574" cy="70" r="30" fill="#1A2238"/>
+      <g fill="#F4EEDF"><circle cx="80" cy="60" r="3"/><circle cx="160" cy="110" r="2"/><circle cx="300" cy="50" r="3"/><circle cx="420" cy="120" r="2"/><circle cx="240" cy="140" r="2"/></g>
+      <rect x="0" y="380" width="640" height="140" fill="#2F5E3E"/>
+      <path d="M150 380 L490 380 L540 470 L100 470 Z" fill="#5FBF7F"/>
+      <path d="M160 240 L100 470 L540 470 L480 240 Z" fill="#FFE9A8" opacity=".55"/>
+      <rect x="130" y="200" width="380" height="30" rx="8" fill="#9AA0B4" stroke="#F4EEDF" stroke-width="3"/>
+      <rect x="146" y="230" width="14" height="190" fill="#9AA0B4"/>
+      <rect x="480" y="230" width="14" height="190" fill="#9AA0B4"/>
+      <circle cx="153" cy="440" r="22" fill="#3B3A44" stroke="#9AA0B4" stroke-width="5"/>
+      <circle cx="487" cy="440" r="22" fill="#3B3A44" stroke="#9AA0B4" stroke-width="5"/>
+      <g fill="#FFE08A" stroke="#E2A21F" stroke-width="3"><circle cx="190" cy="238" r="14"/><circle cx="250" cy="238" r="14"/><circle cx="310" cy="238" r="14"/><circle cx="370" cy="238" r="14"/><circle cx="430" cy="238" r="14"/></g>
+      <g font-family="Rubik,Arial" font-weight="700" font-size="30" text-anchor="middle" direction="rtl">
+        <rect x="170" y="130" width="300" height="46" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="320" y="162" fill="#874A14">מנורות גידול, בלילה</text>
+        <rect x="210" y="476" width="220" height="40" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="320" y="505" fill="#2F7D4F">דשא מקבל אור</text>
+      </g>
+    </svg>
+    <figcaption>ציור פשוט: מתקן של מנורות גידול על גלגלים, מעל הדשא של מגרש בלילה.</figcaption>
+  </figure>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>המתקנים האלה נקראים <b>מנורות גידול</b>. הם גבוהים כמו קומה של בית, יש להם גלגלים, ועליהם המון מנורות חזקות. העובדים במגרש מסיעים אותם אל המקומות שבהם הדשא חלש, ומשאירים אותם שם שעות. בבוקר מזיזים אותם הלאה. ככה הדשא מקבל "ארוחה" של אור — גם בחורף, וגם בלילה.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>את הרעיון המציא אדם שבכלל לא עבד בכדורגל: <b>ניקו ואן ויורן</b>, מגדל ורדים מהולנד. מהחממות שלו יצאו יותר מ־<span class="num">50,000</span> ורדים ביום, תחת מנורות שדולקות מסביב לשעון. בשנת <span class="num">1998</span>, כאוהד כדורגל, הוא שאל את עצמו: אם אני יכול לשלוט באור שמקבלים הוורדים בחממה — למה לא לעשות את אותו דבר לדשא של מגרש? הוא הקים חברה בשם SGL, ובאוקטובר <span class="num">2002</span> נוסה המתקן הראשון במגרש של סנדרלנד באנגליה.</p>
+    <p>מאז זה התפשט מהר: ב־<span class="num">2004</span> פי־אס־וי איינדהובן בהולנד, ובשנה שאחריה ארסנל בלונדון כבר האירה את כל המגרש. היום מנורות גידול נמצאות כמעט בכל אצטדיון גדול באירופה. השאלה המעניינת היא <b>למה</b> הן נחוצות — הרי שמש יש בחוץ בחינם.</p>
+  </div>
+
+  <div class="q qc" id="goalQ"></div>
+  <p class="small" id="hint1" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next1" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 2 · THE SHADOW OF THE STANDS (interactive 1) -->
+<section class="step" data-step="2">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">2</span></div>
+  <h2>הצל של היציע</h2>
+  <p>אצטדיון גדול הוא בעצם קערה: מסביב למגרש יציעים גבוהים, ומעליהם גג. זה מצוין לקהל — אבל היציעים מטילים <b>צל</b>. וגודל הצל תלוי בדבר אחד חשוב: <b>כמה גבוה השמש בשמיים</b>. בואו נבדוק אצטדיון לדוגמה, עם יציע בגובה <span class="num">30</span> מטר.</p>
+
+  <!-- ===== INTERACTIVE 1 — הצל של היציע ===== -->
+  <div class="panel instrument">
+    <h3>האצטדיון בחתך</h3>
+    <p class="cap">בציור: האצטדיון מהצד, בשעה <span class="num">12</span> בצהריים. משמאל היציע הדרומי, ומעליו השמש. האזור הכהה על הדשא הוא הצל. נחשו קודם: באיזו עונה הצל על המגרש הכי ארוך?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="shP0" onclick="shPredict(0)">בקיץ</button>
+        <button id="shP1" onclick="shPredict(1)">בחורף</button>
+        <button id="shP2" onclick="shPredict(2)">כל השנה אותו דבר</button>
+      </div>
+    </div>
+    <canvas role="img" id="shCv" width="640" height="560" aria-label="אצטדיון מהצד: משמאל יציע גבוה ומימין יציע. ביניהם מגרש ירוק באורך 105 מטר. בשמיים שמש צהובה, וקרן שמש יוצאת ממנה, עוברת בקצה הגג של היציע השמאלי ונוגעת בדשא. מהיציע ועד הנקודה הזאת הדשא כהה — בצל. כשהשמש נמוכה, כל המגרש בצל"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="איפה האצטדיון">
+        <button id="shC0" onclick="shCity(0)">לונדון</button>
+        <button id="shC1" onclick="shCity(1)">תל אביב</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>החודש: דצמבר ← יוני
+        <input type="range" id="shM" min="0" max="3" step="1" value="0" oninput="shSet()" aria-label="החודש" style="direction:rtl">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">גובה השמש: <b id="shOutA">?</b></div>
+      <div class="readout">אורך הצל: <b id="shOutL">?</b></div>
+      <div class="readout">המגרש בצל: <b id="shOutP">?</b></div>
+    </div>
+    <p class="cap" id="shMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="shReveal" hidden><span class="hand">!</span><p><b>בחורף הצל הכי ארוך!</b> בחורף השמש נמוכה בשמיים, ושמש נמוכה מטילה צל ארוך — בדיוק כמו הצל שלכם בשעות אחר הצהריים. בלונדון, בצהרי דצמבר, השמש עולה רק לגובה של כ־<span class="num">15</span> מעלות, והצל של יציע בגובה <span class="num">30</span> מטר נמתח למעלה מ־<span class="num">100</span> מטר — כל המגרש בצל, גם בצהריים. בתל אביב השמש גבוהה יותר, והצל מכסה "רק" כ־<span class="num">42%</span> מהמגרש. (זה אצטדיון לדוגמה; בכל אצטדיון אמיתי המספרים קצת אחרים.)</p></div>
+
+  <div id="shAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>צאו פעם בצהריים ותסתכלו על הצל שלכם. בקיץ הוא קטן ומתחבא ממש מתחת לרגליים, כי השמש כמעט מעל הראש. בחורף הוא ארוך, כי השמש נמוכה. היציע עושה אותו דבר, רק שהוא גבוה כמו בניין של עשר קומות — ולכן גם הצל שלו ענקי. ובחורף יש עוד בעיה: היום קצר, ויש פחות שעות של אור בכלל.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>יש כאן משולש: הגובה של היציע, אורך הצל, וקרן השמש שמחברת ביניהם. ככל שהזווית של השמש קטנה, הצל מתארך — ולא בקצב קבוע: כשהשמש בגובה <span class="num">45</span> מעלות, הצל ארוך בדיוק כמו הגובה; ב־<span class="num">35</span> מעלות הוא כבר בערך פי <span class="num">1.5</span>; וב־<span class="num">15</span> מעלות — פי <span class="num">3.7</span>. לכן אפשר לכתוב: <span class="math">אורך הצל = גובה × מקדם</span>, והמקדם גדל מהר מאוד כשהשמש יורדת.</p>
+    <p>ולמה השמש נמוכה יותר בלונדון? כי לונדון רחוקה יותר מקו המשווה. בצהרי דצמבר, הזווית של השמש היא בערך: <span class="num">90°</span> פחות קו הרוחב, פחות עוד <span class="num">23.4°</span>. בלונדון (קו רוחב <span class="num">51.5</span>) יוצא כ־<span class="num">15</span> מעלות, ובתל אביב (קו רוחב <span class="num">32</span>) — כ־<span class="num">34.5</span> מעלות. ה־<span class="num">23.4</span> הוא הנטייה של ציר כדור הארץ — הסיבה שיש עונות בכלל.</p>
+  </div>
+
+  <div class="q qc" id="beatQ"></div>
+  </div>
+  <p class="small" id="hint2" style="text-align:center">כדי להמשיך, נחשו, נסו לפחות שלושה חודשים, ובדקו את שתי הערים.</p>
+  <div class="next"><button class="btn" id="next2" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 3 · WHICH COLOUR DOES GRASS EAT? (interactive 2) -->
+<section class="step" data-step="3">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">3</span></div>
+  <h2>איזה צבע הדשא אוכל?</h2>
+  <p>אור השמש נראה לבן, אבל הוא בעצם תערובת של כל צבעי הקשת — כמו שרואים בקשת בענן. בתוך העלה יש חומר ירוק שנקרא <b>כלורופיל</b>, והוא ה"מבשל" של המטבח הקטן. השאלה היא: האם הוא אוהב את כל הצבעים באותה מידה?</p>
+
+  <!-- ===== INTERACTIVE 2 — המטבח של העלה ===== -->
+  <div class="panel instrument">
+    <h3>המנורה הצבעונית</h3>
+    <p class="cap">למעלה מנורה, באמצע עלה גדול של דשא, ומימין עין שמסתכלת על העלה. בחרו צבע של אור וראו מה העלה עושה איתו. נחשו קודם: איזה צבע הדשא מנצל <b>הכי פחות</b>?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="lfP0" onclick="lfPredict(0)">אדום</button>
+        <button id="lfP1" onclick="lfPredict(1)">ירוק</button>
+        <button id="lfP2" onclick="lfPredict(2)">כחול</button>
+      </div>
+    </div>
+    <canvas role="img" id="lfCv" width="640" height="560" aria-label="מנורה גדולה למעלה ששולחת קרני אור צבעוניות אל עלה ירוק גדול. חלק מהקרניים נכנסות לעלה והופכות לקוביות סוכר שמופיעות בתוכו, וחלק קופצות מהעלה אל עין שמסתכלת מהצד. למטה מד: כמה סוכר העלה מכין"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="צבע האור">
+        <button id="lfC0" onclick="lfColor(0)">לבן (שמש)</button>
+        <button id="lfC1" onclick="lfColor(1)">אדום</button>
+        <button id="lfC2" onclick="lfColor(2)">ירוק</button>
+        <button id="lfC3" onclick="lfColor(3)">כחול</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="readout">נכנס לעלה: <b id="lfOutA">?</b></div>
+      <div class="readout">קופץ חזרה: <b id="lfOutR">?</b></div>
+      <div class="readout">סוכר: <b id="lfOutS">?</b></div>
+    </div>
+    <p class="cap" id="lfMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="lfReveal" hidden><span class="hand">!</span><p><b>הכי פחות — את הירוק!</b> הכלורופיל קולט בעיקר אור <b>אדום</b> ואור <b>כחול</b>, ובאור הירוק הוא משתמש פחות טוב: הרבה ממנו פשוט קופץ חזרה מהעלה או עובר דרכו. וזה הסוד של כל העולם הירוק: <b>הדשא נראה ירוק בגלל שהוא מחזיר את הירוק</b> — זה הצבע שמגיע לעיניים שלנו. (המספרים בציור הם מודל פשוט. מדענים מצאו שצמחים כן מנצלים גם אור ירוק, רק פחות טוב מאדום.)</p></div>
+
+  <div id="lfAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>זה קצת כמו ילד שלא אוהב ברוקולי: מה שהוא לא אוכל נשאר על הצלחת, וכולם רואים אותו. העלה "לא אוכל" הרבה מהאור הירוק — והירוק הזה הוא מה שאנחנו רואים. בגלל זה, הרבה מנורות גידול חדשות מאירות באור <b>ורדרד־סגול</b>: יש בהן הרבה נורות אדומות וכחולות, בדיוק הצבעים שהעלה הכי אוהב.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>הכלורופיל הוא מולקולה שבנויה כמו אנטנה: היא "מכוונת" לבלוע אור בשני אזורים של הקשת — כחול (בסביבות <span class="num">430</span> ננומטר) ואדום (בסביבות <span class="num">660</span> ננומטר). ננומטר הוא מיליונית של מילימטר, ובו מודדים את אורך הגל של האור. האור הירוק, באמצע הקשת, נבלע פחות. אבל לא כדאי להגזים: עלה עבה קולט חלק לא קטן מהירוק, והירוק אף חודר עמוק יותר לתוך העלה ומגיע לתאים שהאדום והכחול כבר לא מגיעים אליהם.</p>
+    <p>בגלל זה, המנורות הישנות במגרשים היו מנורות נתרן צהובות־כתומות (כמו פנסי רחוב ישנים), והחדשות הן נורות לד שמכוונות לצבעים שהצמח מנצל הכי טוב. מנורה כזאת "מבזבזת" פחות חשמל על אור שהעלה ממילא לא אוכל.</p>
+  </div>
+
+  <div class="q qc" id="frameQ"></div>
+  </div>
+  <p class="small" id="hint3" style="text-align:center">כדי להמשיך, נחשו, ונסו את כל ארבעת הצבעים.</p>
+  <div class="next"><button class="btn" id="next3" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 4 · THE DAILY LIGHT PORTION (interactive 3) -->
+<section class="step" data-step="4">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">4</span></div>
+  <h2>מנת האור היומית</h2>
+  <p>הדשא לא צריך אור "חזק" לרגע. הוא צריך <b>כמות</b> של אור במשך כל היום — כמו ילד שצריך לאכול מספיק במשך היום, לא משנה אם בשתי ארוחות או בחמש. מדענים מודדים את זה ממש: כמה אור נחת על כל מטר מרובע של דשא מהבוקר עד הלילה. נקרא לזה <b>מנת האור היומית</b>.</p>
+
+  <!-- ===== INTERACTIVE 3 — מנת האור ===== -->
+  <div class="panel instrument">
+    <h3>צנצנת האור</h3>
+    <p class="cap">משמאל: צנצנת שמתמלאת באור במשך יממה — צהוב מהשמש, וכתום מהמנורות. הקו האדום הוא מה שהדשא צריך כדי לגדול. מימין: הדשא עצמו. בחרו איפה במגרש אנחנו, וכמה שעות המנורות דולקות. נחשו קודם: בפינה המוצלת, בדצמבר — כמה שעות צריכות המנורות לדלוק?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="bgP0" onclick="bgPredict(0)">שעה או שעתיים</button>
+        <button id="bgP1" onclick="bgPredict(1)">בערך <span class="num">6</span> שעות</button>
+        <button id="bgP2" onclick="bgPredict(2)">רוב הלילה</button>
+      </div>
+    </div>
+    <canvas role="img" id="bgCv" width="640" height="560" aria-label="משמאל צנצנת גבוהה עם קו אדום באמצע הגובה. בתחתית הצנצנת שכבה צהובה של אור שמש, ומעליה שכבה כתומה של אור מנורות שגדלה כשמדליקים יותר שעות. מימין קבוצת עלי דשא: כשהצנצנת לא מגיעה לקו, הדשא צהוב ונמוך; כשהיא עוברת את הקו, הוא ירוק וגבוה"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="איפה במגרש">
+        <button id="bgZ0" onclick="bgZone(0)">פינה מוצלת</button>
+        <button id="bgZ1" onclick="bgZone(1)">אמצע המגרש</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>שעות של מנורות בכל יממה
+        <input type="range" id="bgH" min="0" max="24" step="2" value="0" oninput="bgSet()" aria-label="שעות של מנורות" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">מהשמש: <b id="bgOutS">?</b></div>
+      <div class="readout">מהמנורות: <b id="bgOutL">?</b></div>
+      <div class="readout">הדשא: <b id="bgOutG">?</b></div>
+    </div>
+    <p class="cap" id="bgMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="bgReveal" hidden><span class="hand">!</span><p><b>רוב הלילה!</b> בדוגמה שלנו הדשא צריך <span class="num">10</span> מנות אור ביממה. הפינה המוצלת מקבלת מהשמש בדצמבר רק מנה אחת, וכל שעה של מנורות מוסיפה חצי מנה. אז צריך <span class="math">(10 − 1) ÷ 0.5 = 18</span> שעות של מנורות! זו הסיבה שבחורף באנגליה מנורות הגידול דולקות כמעט מסביב לשעון, וזזות רק כשיש משחק או כשמכסחים את הדשא. (המספרים כאן הם מודל להמחשה, לא מדידה במגרש אמיתי.)</p></div>
+
+  <div id="bgAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>תחשבו על הצנצנת כמו על קופה של חיסכון: כל שעה של שמש זורקת לתוכה כמה מטבעות, וכל שעה של מנורה עוד כמה. הדשא "קונה" בכסף הזה סוכר כדי לגדול. בקיץ השמש ממלאת את הקופה לבד. בחורף, בפינה המוצלת, השמש זורקת רק מעט מטבעות — והמנורות צריכות לעבוד קשה כל הלילה כדי להשלים.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>במדע, מנת האור היומית נמדדת ביחידה שנקראת <b>מול אור למטר מרובע ליום</b>. "מול" הוא פשוט מספר עצום של חלקיקי אור, בערך <span class="num">600,000</span> מיליארד מיליארד. בחורף האנגלי, מגרש פתוח מקבל כמה מולים ביום בלבד, ובקיץ — פי כמה. החשבון של המגרש תמיד אותו דבר: <span class="math">שעות מנורות = (מה שצריך − מה שהשמש נותנת) ÷ מה שהמנורה נותנת בשעה</span>.</p>
+    <p>זה גם חשבון של כסף ושל חשמל. מתקן כזה צורך חשמל רב, ולכן יש באצטדיונים חיישנים שמודדים כמה אור הגיע מהשמש באותו יום — והמנורות משלימות רק את החסר. כך עובדת, למשל, המערכת האוטומטית באצטדיון של פי־אס־וי איינדהובן.</p>
+  </div>
+
+  <div class="q qc" id="lineQ"></div>
+  </div>
+  <p class="small" id="hint4" style="text-align:center">כדי להמשיך, נחשו, נסו את שני המקומות במגרש, ומלאו את הצנצנת עד הקו לפחות פעם אחת.</p>
+  <div class="next"><button class="btn" id="next4" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 5 · THE DEEP DIVE: SUGAR FROM LIGHT + challenge -->
+<section class="step" data-step="5">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">5</span></div>
+  <h2>המתכון של העלה</h2>
+  <p>עכשיו אפשר לחבר את הכול. לדשא יש מתכון אחד, והוא צריך את כל המצרכים: <b>מים</b> מהשורשים, <b>פחמן דו־חמצני</b> מהאוויר, ו<b>אור</b> — בעיקר אדום וכחול. בחורף, באצטדיון, חסר המצרך השלישי: השמש נמוכה, היום קצר, והיציעים מסתירים. המנורות מחזירות את המצרך החסר.</p>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>במטבח של העלה, האור הוא כמו האש בכיריים. אפשר שיהיו בסיר את כל המצרכים, אבל בלי אש — לא מתבשל כלום. ככה גם בעלה: יש מים, יש אוויר, אבל בלי מספיק אור לא נוצר מספיק סוכר.</p>
+    <p>ועוד דבר נחמד: כשהעלה מבשל סוכר, הוא משחרר <b>חמצן</b> — האוויר שאנחנו נושמים. כל מגרש דשא הוא גם מפעל קטן לחמצן.</p>
+    <p>ולמה מגרש כדורגל צריך דשא חזק במיוחד? כי בכל משחק השחקנים רצים, מחליקים ובועטים, וקורעים חתיכות של דשא. דשא עם מספיק סוכר מצמיח שורשים עמוקים ועלים חדשים, ומתקן את עצמו עד המשחק הבא.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>המתכון.</b> מדענים כותבים את המתכון של העלה כך: <span class="math">פחמן דו־חמצני + מים + אור ← סוכר + חמצן</span>. התהליך נקרא <b>פוטוסינתזה</b> — ביוונית, "הרכבה בעזרת אור". האור הוא לא מצרך שנכנס לתוך הסוכר; הוא <b>האנרגיה</b> שמפרקת את המים ומרכיבה את הסוכר. הסוכר משמש את הצמח כדלק וכחומר בניין.</p>
+    <p><b>החורף מכה פעמיים.</b> השמש נמוכה, ולכן אותה קרן אור נפרשת על שטח גדול יותר של קרקע — כמו פנס שמאירים בו באלכסון. וגם היום קצר: בלונדון, ביום הקצר בשנה, יש פחות משמונה שעות של אור. ועל זה מוסיפים את הצל של היציעים.</p>
+    <p><b>הפתרון ההנדסי.</b> המתקנים הם קונסטרוקציות על גלגלים, עם המנורות בגובה של כ־<span class="num">2.5</span> מטר מעל הדשא. בפי־אס־וי, למשל, היו בתחילת הדרך <span class="num">10</span> מתקנים כאלה, והם כיסו יותר מחצי מהמגרש. מנורות לד חדשות חוסכות עד כמחצית מהחשמל לעומת מנורות הנתרן הישנות.</p>
+
+    <div class="panel challenge">
+      <h3>אתגר <span data-level="standard">(לא חובה — למי שרוצה עוד)</span><span data-push="ontrack">— <span data-kidname></span>, מומלץ בשבילך</span><span data-level="advanced">— <span data-kidname></span>, זה בשבילך</span></h3>
+      <p><b><span class="num">1</span>. שאלה כמותית:</b> אצטדיון בתל אביב, יציע דרומי בגובה <span class="num">30</span> מטר, ומגרש באורך <span class="num">105</span> מטר. בצהרי דצמבר השמש בגובה של כ־<span class="num">34.5</span> מעלות, ובזווית הזאת הצל ארוך פי <span class="num">1.46</span> מהגובה. (א) כמה מטרים אורך הצל על המגרש? (ב) כמה <b>אחוזים</b> מאורך המגרש בצל? עגלו לאחוז שלם.</p>
+      <div class="controls">
+        <label>(א) מטרים <input type="number" id="chalA" inputmode="decimal" step="any" placeholder="?"></label>
+        <label>(ב) אחוזים <input type="number" id="chalB" inputmode="decimal" step="any" placeholder="?"></label>
+        <button class="btn small" onclick="checkChallenge()">בדקו</button>
+      </div>
+      <div class="fb" id="chalFb"></div>
+      <p style="margin-top:14px"><b><span class="num">2</span>. שאלה למחשבה:</b> באוסטרליה יש אצטדיונים ענקיים, עם יציעים גבוהים לא פחות. האם גם שם המגרש בצל הכי גדול בדצמבר? ומאיזה צד של המגרש יהיה הצל שם — ליד היציע הדרומי או הצפוני?</p>
+      <details><summary>רמז</summary><p>אוסטרליה נמצאת מדרום לקו המשווה. איזו עונה יש שם בדצמבר? ובאיזה צד של השמיים נמצאת שם השמש בצהריים?</p></details>
+      <details><summary>התשובה</summary><p>באוסטרליה דצמבר הוא אמצע הקיץ: השמש גבוהה, והצל בצהריים קצר. הצל הכי ארוך שם הוא ביוני — החורף שלהם. וגם הכיוון הפוך: מדרום לקו המשווה השמש של הצהריים נמצאת <b>בצפון</b> השמיים, ולכן דווקא היציע הצפוני מטיל צל על המגרש, והצד הצפוני של המגרש, ליד היציע הצפוני, הוא המוצל. אותה פיזיקה, הפוך לגמרי — בגלל שציר כדור הארץ נוטה.</p></details>
+    </div>
+  </div>
+
+  <div class="q qc" id="deepQ"></div>
+  <p class="small" id="hint5" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next5" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 6 · TRY AT HOME (shared) -->
+<section class="step" data-step="6">
+  <div class="ch"><span class="stick"></span>לנסות בבית</div>
+  <h2>לנסות בבית: הזרעים, הכוס והצל של זכרון יעקב</h2>
+  <p>שלושה ניסויים: אחד לוקח שבוע, אחד כמה ימים, ואחד דקה אחת בצהריים.</p>
+
+  <div class="panel">
+    <h3>חלק א׳ — זרעים בשלושה צבעים (שבוע)</h3>
+    <p>צריך: שלוש כוסות קטנות עם אדמה או צמר גפן רטוב, זרעים שנובטים מהר (עדשים, חיטה או זרעי דשא), וצלופן שקוף, אדום וירוק (כמו בעטיפות של מתנות). זורעים אותו מספר זרעים בכל כוס, ומכסים כל אחת "בכובע" של צלופן בצבע אחר. שמים את שלושתן ליד אותו חלון, ומשקים באותה כמות.</p>
+    <details><summary>מה אמור לקרות?</summary><p>בדרך כלל, הנבטים מתחת לצלופן הירוק יוצאים החלשים ביותר: חיוורים, דקים וארוכים, כאילו הם "מחפשים" אור. הצלופן הירוק מעביר בעיקר אור ירוק — בדיוק הצבע שהצמח מנצל הכי פחות. מתחת לשקוף הם יוצאים הכי חזקים. ואם התוצאה יוצאת אחרת — זה גם מדע: צלופן אמיתי לא מסנן באופן מושלם, ולכן כדאי לכתוב מה יצא ולנסות להבין למה.</p></details>
+  </div>
+
+  <div class="panel">
+    <h3>חלק ב׳ — הכוס על הדשא (<span class="num">3</span> עד <span class="num">5</span> ימים)</h3>
+    <p>בקשו רשות ממבוגר, ומצאו פינה של דשא בחצר או בגינה ציבורית שלא ממש משתמשים בה. הפכו עליה צלחת פלסטיק כהה או קערה שלא מעבירה אור, ושימו עליה אבן קטנה כדי שלא תעוף. אחרי כמה ימים הרימו אותה.</p>
+    <details><summary>מה אמור לקרות?</summary><p>הדשא מתחת לצלחת מצהיב: בלי אור הצמח מפסיק לייצר כלורופיל חדש, והירוק נעלם. זה בדיוק מה שקורה לדשא בפינה מוצלת של אצטדיון — רק לאט יותר. הסירו את הצלחת: אחרי כמה ימים בשמש הדשא חוזר להיות ירוק. ואל תשכחו להחזיר את הצלחת הביתה ולשטוף ידיים.</p></details>
+  </div>
+
+  <div class="panel">
+    <h3>חלק ג׳ — הצל שלכם בצהריים (דקה אחת)</h3>
+    <p>ביום שמשי, בסביבות <span class="num">12</span> בצהריים, עמדו זקוף עם הגב לשמש (לא מסתכלים ישר אל השמש!), ובקשו ממישהו למדוד את אורך הצל שלכם בצעדים או במטר. נסו שוב בקיץ!</p>
+    <details><summary>מה אמור לקרות?</summary><p>בזכרון יעקב, ובכל מקום בישראל, בצהרי תחילת דצמבר השמש בגובה של כ־<span class="num">35</span> מעלות — והצל שלכם יוצא <b>בערך פי אחד וחצי</b> מהגובה שלכם. ילד בגובה <span class="num">1.40</span> מטר יקבל צל של כ־<span class="num">2</span> מטר. ביוני, באותה שעה, הצל כמעט נעלם: הוא קצר כמעט פי עשרה. היציעים של האצטדיון עושים בדיוק אותו דבר, רק בגובה של בניין.</p></details>
+  </div>
+
+  <div class="next"><button class="btn" onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 7 · THE BIG PICTURE: THE ASTRODOME (interactive 4) -->
+<section class="step" data-step="7">
+  <div class="ch"><span class="stick"></span>התמונה הגדולה</div>
+  <h2>האצטדיון שצבע את הגג — והדשא שמת</h2>
+  <p>ב־<span class="num">1965</span> נפתח ביוסטון שבארצות הברית ה"אסטרודום": האצטדיון המקורה הראשון בעולם לבייסבול, עם כיפה ענקית. בגג היו יותר מ־<span class="num">4,000</span> לוחות שקופים מפלסטיק, כדי שהשמש תגיע לדשא. מה יכול להשתבש?</p>
+
+  <!-- ===== INTERACTIVE 4 — הגג של האסטרודום ===== -->
+  <div class="panel instrument">
+    <h3>הכיפה של יוסטון</h3>
+    <p class="cap">בציור: האסטרודום בחתך, ובתוכו שחקן שמנסה לתפוס כדור. בחרו מה עושים עם הגג. נחשו קודם: מה קרה כשצבעו את הגג בלבן?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="dmP0" onclick="dmPredict(0)">הכול הסתדר</button>
+        <button id="dmP1" onclick="dmPredict(1)">הדשא מת</button>
+        <button id="dmP2" onclick="dmPredict(2)">הכדור נעשה מהיר יותר</button>
+      </div>
+    </div>
+    <canvas role="img" id="dmCv" width="640" height="560" aria-label="כיפה גדולה בחתך, ומעליה שמש. בתוך הכיפה שחקן עם כפפה וכדור באוויר. כשהגג שקוף, קרני שמש נכנסות, יש סנוור לבן ליד הכדור, והדשא ירוק. כשהגג צבוע, הקרניים נעצרות, אין סנוור, והדשא חום. באפשרות השלישית יש דשא סינתטי ירוק"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="הגג">
+        <button id="dmR0" onclick="dmRoof(0)"><span class="num">1965</span>: גג שקוף</button>
+        <button id="dmR1" onclick="dmRoof(1)"><span class="num">1965</span>: צובעים את הגג</button>
+        <button id="dmR2" onclick="dmRoof(2)"><span class="num">1966</span>: דשא מפלסטיק</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="readout">סנוור לשחקנים: <b id="dmOutG">?</b></div>
+      <div class="readout">הדשא: <b id="dmOutD">?</b></div>
+    </div>
+    <p class="cap" id="dmMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="dmReveal" hidden><span class="hand">!</span><p><b>הדשא מת!</b> השחקנים לא ראו את הכדורים הגבוהים בגלל הסנוור מהלוחות השקופים, ולכן צבעו את הגג. האור נעצר — והדשא מת תוך כמה חודשים. בסוף העונה של <span class="num">1965</span> שיחקו על אדמה צבועה בירוק! הפתרון, ב־<span class="num">1966</span>: דשא מפלסטיק שפיתחה חברת מונסנטו. בהתחלה קראו לו "כֶּמגרס", ואחר כך שינו את השם על שם האצטדיון — <b>אסטרוטרף</b>. כך נולד הדשא הסינתטי, בגלל דשא אמיתי שלא קיבל אור.</p></div>
+
+  <div id="dmAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p><b>מה למדנו היום:</b> דשא מכין לעצמו אוכל — סוכר — ממים, מאוויר ומאור. הוא הכי אוהב אור אדום וכחול, ומחזיר את הירוק, ולכן הוא נראה ירוק. בחורף השמש נמוכה, והיציעים הגבוהים של האצטדיון מטילים צל ארוך על המגרש, לפעמים על כולו. בלי מספיק אור הדשא נחלש ומת — כמו באסטרודום. לכן מסיעים אל המגרש מנורות גידול, ומשלימים לדשא את מנת האור שלו בלילה. שאלה לחקור: למה בגינה שלכם, מתחת לעץ גדול, כמעט לא גדל דשא?</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>רעיון אחד, שלושה כוחות.</b> גיאומטריה: <span class="math">אורך הצל = גובה × מקדם</span>, והמקדם מזנק כשהשמש נמוכה — ובקווי רוחב צפוניים, בחורף, יציע של <span class="num">30</span> מטר מכסה את כל המגרש. ביולוגיה: פוטוסינתזה צריכה מנת אור יומית, והכלורופיל מנצל בעיקר אדום וכחול. הנדסה: מנורות גידול על גלגלים, עם חיישנים שמשלימים בדיוק את החסר — <span class="math">שעות = (צריך − שמש) ÷ מנורה לשעה</span>. והאסטרודום מראה מה קורה כשמתעלמים מזה. שאלה לחקור: אצטדיון עם גג שנפתח ונסגר — מתי כדאי לפתוח אותו, ומתי לסגור?</p>
+  </div>
+  </div>
+
+  <p class="small" id="hint7" style="text-align:center">כדי להמשיך, נחשו, ונסו את שלוש האפשרויות לגג.</p>
+  <div class="next"><button class="btn" id="next7" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 8 · CONNECTIONS + BONUS -->
+<section class="step" data-step="8">
+  <div class="ch"><span class="stick"></span>החיבורים</div>
+  <h2>איפה עוד אור מגדל דברים?</h2>
+  <div class="grid2">
+    <div class="tile"><div class="dom">חלל</div><h3>החסה של תחנת החלל</h3><p>בתחנת החלל הבינלאומית אין שמש של בוקר וערב — היא מקיפה את כדור הארץ פעם בכשעה וחצי. האסטרונאוטים מגדלים שם חסה ופרחים בתוך תא קטן, תחת נורות לד, רובן אדומות וכחולות. הצמחים שם נראים מוארים באור ורדרד־סגול, בדיוק מאותה סיבה כמו במגרש.</p></div>
+    <div class="tile"><div class="dom">ישראל · הנדסה</div><h3>הדשא התפור של חיפה</h3><p>באצטדיון סמי עופר בחיפה התקינו ב־<span class="num">2016</span> דשא <b>היברידי</b>: מכונה תופרת לתוך הקרקע סיבים מלאכותיים, והשורשים של הדשא האמיתי נאחזים בהם. הדשא נשאר אמיתי, אבל חזק יותר ונקרע פחות. בישראל השמש בחורף גבוהה יותר מבאנגליה — אבל גם כאן מגרש צריך עזרה מהנדסים.</p></div>
+    <div class="tile" data-track="older"><div class="dom">גאוגרפיה</div><h3>היום הקצר בשנה</h3><p>ב־<span class="num">21</span> בדצמבר, היום הקצר בשנה, יש בלונדון פחות משמונה שעות של אור, ובתל אביב — כעשר שעות. ככל שמתרחקים מקו המשווה, ימי החורף קצרים יותר והשמש נמוכה יותר. בצפון נורווגיה, בחורף, השמש לא עולה בכלל במשך שבועות.</p></div>
+    <div class="tile" data-track="older"><div class="dom">ביולוגיה</div><h3>למה עלים מצהיבים בסתיו?</h3><p>בעלים יש גם חומרים צהובים וכתומים, אבל הירוק של הכלורופיל מסתיר אותם. בסתיו, כשהימים מתקצרים, עצים רבים מפסיקים לייצר כלורופיל, הירוק מתפרק — והצהוב והכתום שהיו שם כל הזמן מתגלים. אותו דבר קורה לדשא מתחת לצלחת בניסוי.</p></div>
+  </div>
+
+  <details class="bonus" id="giantBox">
+    <summary>בונוס (<span class="num">2</span> דקות): למה מגרש כדורגל מפוספס?</summary>
+    <p>במגרשים של ליגות גדולות רואים פסים: ירוק בהיר, ירוק כהה, ירוק בהיר. אבל כל המגרש הוא אותו דשא בדיוק. אז מאיפה הפסים?</p>
+    <details><summary>התשובה</summary>
+      <p>הכול עניין של אור! מכסחת הדשא גוררת מאחוריה גלגל שמשכיב את העלים לכיוון הנסיעה. פס אחד מכוסח "הלוך" והבא "חזור". כשהעלים שוכבים <b>הרחק מכם</b>, אתם רואים את הצד הרחב והמבריק שלהם, שמחזיר הרבה אור — הפס נראה בהיר. כשהם שוכבים <b>לכיוונכם</b>, אתם מסתכלים על הקצוות ועל הצללים שביניהם — הפס נראה כהה. אם תעברו לצד השני של המגרש, הפסים יתהפכו: הבהיר ייראה כהה, והכהה — בהיר.</p>
+    </details>
+  </details>
+
+  <div class="next"><button class="btn" onclick="next()">למבחן! ←</button></div>
+</section>
+
+<!-- 9 · TEST -->
+<section class="step" data-step="9">
+  <div class="ch"><span class="stick"></span>המבחן</div>
+  <h2>בואו נראה מה נשאר בראש</h2>
+  <p>ארבע שאלות, סידור אחד, חישוב אחד — ובסוף אתם המורים. על כל שאלה תקבלו מיד הסבר.</p>
+
+  <div id="mcqs"></div>
+
+  <div class="q">
+    <div class="qt">סדרו את הסיפור של האסטרודום לפי הזמן, מהמוקדם למאוחר. לחצו על הכרטיסים לפי הסדר (לחיצה נוספת מבטלת):</div>
+    <div class="order" id="order"></div>
+    <div class="controls" style="margin-top:12px">
+      <button class="btn small" id="orderCheck" onclick="checkOrder()" disabled>בדקו את הסדר</button>
+      <button class="btn small ghost" onclick="resetOrder()">מהתחלה</button>
+    </div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+
+  <div class="q" data-track="younger">
+    <div class="qt">חישוב: בפינה של מגרש יש אזור מוצל באורך <span class="num">30</span> מטר וברוחב <span class="num">10</span> מטר. כל מתקן של מנורות גידול מאיר ריבוע של <span class="num">5</span> מטר על <span class="num">5</span> מטר. מעמידים את המתקנים בשורות, צמודים זה לזה. כמה מתקנים צריך כדי להאיר את כל האזור המוצל?</div>
+    <div class="controls"><label>מתקנים <input type="number" id="numYounger" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('younger')">בדקו</button></div>
+    <div class="fb" id="numFbYounger"></div>
+  </div>
+  <div class="q" data-track="older" data-level="advanced">
+    <div class="qt">חישוב: במגרש אחר הדשא צריך <span class="num">10</span> מנות אור ביממה. הפינה המוצלת מקבלת מהשמש <span class="num">1.6</span> מנות, ומתקן המנורות החדש נותן <span class="num">0.6</span> מנה בכל שעה. (א) כמה שעות צריכות המנורות לדלוק בכל יממה? (ב) נניח שהמתקן צורך <span class="num">3.5</span> קילוואט. חשמל מודדים בקילוואט־שעה: <span class="math">קילוואט × שעות</span>. כמה קילוואט־שעה הוא צורך ביממה אחת?</div>
+    <div class="controls"><label>(א) שעות <input type="number" id="numAdvR" inputmode="decimal" step="any" placeholder="?"></label><label>(ב) קילוואט־שעה <input type="number" id="numAdv" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('adv')">בדקו</button></div>
+    <div class="fb" id="numFbAdv"></div>
+  </div>
+  <div class="q" data-track="older" data-level="standard">
+    <div class="qt">חישוב: הדשא צריך <span class="num">10</span> מנות אור ביממה. הפינה המוצלת מקבלת מהשמש מנה אחת בלבד, וכל שעה של מנורות מוסיפה <span class="num">0.5</span> מנה. כמה שעות צריכות המנורות לדלוק בכל יממה?</div>
+    <div class="controls"><label>שעות <input type="number" id="numOlder" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('older')">בדקו</button></div>
+    <div class="fb" id="numFbOlder"></div>
+  </div>
+
+  <div class="q">
+    <div class="qt">עכשיו אתם המורים. הסבירו לחבר או לחברה, ב־<span class="math">3–4</span> משפטים: <b>למה הדשא באצטדיון גדול נחלש בחורף — ומה מנורות הגידול נותנות לו?</b> אפשר להקליד — או ללחוץ על המיקרופון ולדבר.</div>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <textarea id="explain" placeholder="הדשא צריך אור כדי..."></textarea>
+      <button class="mic" id="micBtn" onclick="toggleDictation()" title="הקלטה בעברית" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <p class="small" id="micMsg" style="margin:8px 0 0"></p>
+    <div class="controls"><button class="btn small" id="explainBtn" onclick="gradeExplain()">בדקו את ההסבר שלי</button></div>
+    <div class="fb" id="explainFb"></div>
+  </div>
+
+  <p class="small" data-track="older">תזכורת: האתגר שבפרק <span class="num">5</span> שווה שתי נקודות ותג. אפשר לחזור אליו גם אחרי המבחן.</p>
+  <div class="next"><button class="btn" id="finishBtn" onclick="finish()">סיימתי — לתוצאות ←</button></div>
+</section>
+<section class="step" data-step="10">
+  <div class="ch"><span class="stick"></span>הסיכום</div>
+  <h2 id="resTitle">כל הכבוד!</h2>
+  <div class="panel">
+    <div class="score">
+      <div class="ring" id="ring" style="--p:0"><b class="num" id="ringTxt"><span class="num">0</span></b></div>
+      <div style="flex:1;min-width:220px">
+        <p id="resLine" style="font-size:1.15rem"></p>
+        <p class="small" id="resDetail"></p>
+        <div class="small">מד הוואו</div>
+        <div class="meter"><i id="wowMeter"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vault" id="vault">
+    <div class="lock" id="vaultLock" aria-hidden="true">🔒</div>
+    <h3 id="vaultTitle">הסיסמה הסודית של היום</h3>
+    <div id="vaultBody"></div>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>הנקודות שלי</h3>
+      <p style="margin:0"><b class="num" id="xpToday">+<span class="num">0</span></b> XP היום</p>
+      <p class="small" id="xpDetail" style="margin:4px 0 0"></p>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <p class="small" id="xpLevel" style="margin:6px 0 0"></p>
+    </div>
+    <div class="panel">
+      <h3>הרצף שלי</h3>
+      <p style="margin:0" id="streakLine"></p>
+      <div class="streakrow" id="streakRow"></div>
+      <p class="small" id="streakNext" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 id="badgesTitle">תגים שזכית בהם היום</h3>
+    <div class="badges" id="badges"></div>
+    <p class="small" id="badgeNone" style="margin:8px 0 0"></p>
+    <div data-wow="progress"></div>
+  </div>
+
+  <div class="panel">
+    <h3>הניחוש מול המציאות</h3>
+    <p id="resGuess" style="margin:0"></p>
+  </div>
+  <div class="panel">
+    <h3><span class="num">3</span> דברים לספר בארוחת ערב</h3>
+    <p style="margin:0"><span class="num">1</span>. באצטדיונים הגדולים של אירופה מסיעים בלילה אל המגרש מתקנים ענקיים של מנורות, כדי לתת לדשא "שמש מלאכותית". את הרעיון המציא מגדל ורדים מהולנד.<br>
+    <span class="num">2</span>. בחורף באנגליה השמש של הצהריים כל כך נמוכה, שהצל של יציע גבוה יכול לכסות את כל המגרש — גם בשעה <span class="num">12</span>. בלי אור, הדשא לא מכין לעצמו סוכר, ונחלש.<br>
+    <span class="num">3</span>. דשא נראה ירוק כי הוא מחזיר את האור הירוק ואוכל בעיקר אדום וכחול. וב־<span class="num">1965</span>, כשצבעו את הגג של האסטרודום, הדשא מת — וכך נולד הדשא הסינתטי.</p>
+  </div>
+  <div class="controls">
+    <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">שלחו את התוצאה לאבא במייל</a>
+    <button class="btn ghost" onclick="copyResults()">או העתיקו לוואטסאפ</button>
+    <button class="btn ghost small" onclick="restart()">להתחיל מחדש</button>
+    <a class="btn ghost small libLink" href="e/" hidden style="text-decoration:none">כל הגיליונות ›</a>
+  </div>
+
+  <details class="src"><summary>למבוגרים: מקורות ודיוק</summary>
+    <p>מנורות גידול ו־SGL: Pitchcare, "SGL Keynote interview — we talk to Nico van Vuuren" — מייסד SGL, מגדל ורדים מקצועי; פיתוח מ־<span class="num">1998</span>, ניסוי ראשון באוקטובר <span class="num">2002</span> ב־Stadium of Light (סנדרלנד), בצד המוצל; PSV ו־ניוקאסל <span class="num">2004</span>, ארסנל — כל המגרש. Pitchcare, "Lighting up at PSV" (L. Gale, <span class="num">19</span> באפריל <span class="num">2005</span>): "Porta Nova that produces over 50,000 cut flower roses per day"; "ten lighting rigs"; "The lamps are positioned 2.5 metres above the turf surface"; "can cover well over half of the pitch". Pitchcare, "SGL first to treat entire pitch in UK" (<span class="num">2006</span>) — ארסנל, אוקטובר. Signify, "Philips Stadium" case study — החלפת מנורות HPS בלד, "saving energy up to 50%", בקרה אוטומטית עם חיישני אור. דיווחים על הפעלה "24/7 during the winter" (Highbury, <span class="num">2006</span>). פרטים אלה נשענים בחלקם על סיכומי עמודים ולא על ציטוט מלא.</p>
+    <p>זווית השמש והצל: גובה השמש בצהריים ≈ <span class="num">90°</span> פחות קו הרוחב ועוד הנטייה; ב־<span class="num">21</span> בדצמבר הנטייה <span class="num">−23.44°</span>. לונדון (<span class="num">51.5°</span>) ≈ <span class="num">15.1°</span>, מקדם הצל <span class="math">1 ÷ tan 15.1° ≈ 3.7</span>; תל אביב (<span class="num">32.1°</span>) ≈ <span class="num">34.5°</span>, מקדם ≈ <span class="num">1.46</span>; זכרון יעקב בתחילת דצמבר ≈ <span class="num">35°</span>, מקדם ≈ <span class="num">1.43</span>. ערכי פברואר ואפריל מחושבים לאמצע החודש. "אצטדיון לדוגמה" עם יציע בגובה <span class="num">30</span> מטר ומגרש של <span class="num">105</span> מטר הוא מודל; באצטדיון אמיתי הצל תלוי בכיוון המגרש, בצורת הגג ובשעה.</p>
+    <p>אור וצמחים: John Innes Centre, "Why are plants green?" — כלורופיל קולט בעיקר כחול ואדום ומחזיר ירוק; ידוע (McCree, <span class="num">1972</span>) שאור ירוק כן תורם לפוטוסינתזה, ביעילות נמוכה מאדום. הערכים בהדמיה <span class="num">2</span> ("נכנס לעלה", "סוכר") הם מודל להמחשה — כך נכתב בשיעור. מנת האור היומית (DLI) נמדדת ב־mol/m²/day; Golfdom, "Daily light integration — a new way to document shade issues" (Richardson &amp; Kruse, <span class="num">2015</span>) — המלצה של <span class="math">20–25</span> mol ליום לדשא ברמודה. הצנצנת בהדמיה <span class="num">3</span> משתמשת ב"מנות" לא־מדויקות (<span class="num">10</span> ליום, <span class="num">1</span> מהשמש בפינה מוצלת, <span class="num">0.5</span> לשעת מנורה) — מודל.</p>
+    <p>האסטרודום: Wikipedia, "Astrodome"; SABR, M. Armour, "The Rise and Fall of Artificial Turf" (<span class="num">2017</span>) — "over 4,000 Lucite panels", סנוור באימוני האביב, צביעה בלבן־שבור, "The Astros played the last few weeks of the 1965 season on spray-painted dirt", מונסנטו ו־Chemgrass; MLB.com, "Artificial turf debuted in Majors 50 years ago" (<span class="num">2016</span>) — "originally known as 'ChemGrass'", באינפילד ב־<span class="num">18</span> באפריל <span class="num">1966</span>, כל המגרש ב־<span class="num">19</span> ביולי <span class="num">1966</span>; Smithsonian Magazine, "Remembering the Astrodome" — נפתח ב־<span class="num">9</span> באפריל <span class="num">1965</span>.</p>
+    <p>חיבורים: SIS Pitches, "Sammy Ofer Stadium received SIS Grass Hybrid" — דשא היברידי תפור. תחנת החלל: NASA Veggie — גידול חסה תחת לדים אדומים, כחולים (וירוקים). אורך היום ב־<span class="num">21</span> בדצמבר: לונדון כ־<span class="num">7:50</span> שעות, תל אביב כ־<span class="num">10:10</span> שעות (טבלאות זריחה ושקיעה). חנוכה <span class="num">2026</span>: Hebcal — <span class="num">6</span> בדצמבר הוא כ״ו בכסלו, היום השני של החג.</p>
+    <p>במבחן: צעיר — <span class="math">30 ÷ 5 = 6</span> מתקנים לאורך, <span class="math">10 ÷ 5 = 2</span> לרוחב, <span class="math">6 × 2 = 12</span> מתקנים; בוגר — <span class="math">(10 − 1) ÷ 0.5 = 18</span> שעות; מתקדם — <span class="math">(10 − 1.6) ÷ 0.6 = 14</span> שעות, <span class="math">14 × 3.5 = 49</span> קוט״ש; אתגר — <span class="math">30 × 1.46 = 43.8</span> מטר, <span class="math">43.8 ÷ 105 ≈ 0.417</span> → <span class="num">42%</span>.</p>
+  </details>
+</section>
+</main>
+<button class="fab" id="fab" onclick="openChat()" aria-label="שאלו את ארטו"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span><span class="lbl">לא הבנתי? שאלו את ארטו</span></button>
+<section class="chat" id="chat" dir="rtl" lang="he" aria-label="שיחה עם ארטו">
+  <header>
+    <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span>
+    <div><b>ארטו</b><small>הספרן של אלכסנדריה · כאן בשבילכם</small><small class="left" id="artoLeft" hidden></small></div>
+    <button class="x" onclick="closeChat()" aria-label="סגירה">×</button>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="composer">
+    <button class="mic" id="chatMic" onclick="chatDictate()" title="לדבר במקום להקליד" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="chatIn" rows="1" placeholder="מה לא הבנתם? או — מה עוד מסקרן אתכם?"></textarea>
+    <button class="send" id="chatSend" onclick="sendChat()" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+  </div>
+</section>
+</div>
+<div class="gate" id="gate" dir="rtl" lang="he" aria-label="כניסה">
+  <div class="card">
+    <div class="disc" aria-hidden="true"></div>
+    <h2>שורשים וכנפיים</h2>
+    <p>הדף הזה הוא רק <span id="gateNames"></span>. מה סיסמת הכניסה? היא כתובה במייל של שורשים וכנפיים (זו לא הסיסמה הסודית של היום).</p>
+    <form onsubmit="return gateSubmit(event)">
+      <input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="סיסמת כניסה" aria-label="סיסמת כניסה">
+      <button class="btn" type="submit">כניסה</button>
+    </form>
+    <p class="err" id="gateErr"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- edition data (the nightly bot fills these from the parents' ledger) ---------- */
+const EDITION = { n:83, code:'WOW-083', date:'2026-12-06', title:'הדשא שמקבל שמש מלאכותית — ולמה בלעדיה הוא מת', parent:'parent@example.com' };
+/* kids: id → name, gender (f), age, grade, which CONTENT TRACK they use ('younger' and 'older' — several kids can share a track), an optional cc for their parent on the completion mail, and an optional level:'advanced' (elements with data-level="advanced" replace their data-level="standard" twins; the assistant and the grader push harder). Track ids are fixed; kids are not. */
+const KIDS = {
+  younger: { name:'יובל', f:false, age:'8–9',   grade:'ג–ד', track:'younger' },
+  older:   { name:'נועה', f:true,  age:'10–11', grade:'ה–ו', track:'older' },
+  // more kids can share a track — e.g. a cousin on the older track whose parent gets a cc of the completion mail,
+  // and an especially strong kid on the ADVANCED level (harder twin of the numeric task, the challenge addressed to them, a pushier assistant/grader):
+  // dani: { name:'דני', f:false, age:'11', grade:'ו', track:'older', cc:'their.parent@example.com', level:'advanced' },
+};
+const STATS = { younger:{ streak:0, best:0, xp:0, badges:[] }, older:{ streak:0, best:0, xp:0, badges:[] } };
+const PW_ENC = '15TXnNeZ15wg15zXqSDXqdee16k='; // base64 of the reversed password
+const LEVELS = [ [0,'סקרן','סקרנית'], [150,'חוקר צעיר','חוקרת צעירה'], [400,'מגלה','מגלה'], [800,'מדען','מדענית'], [1500,'פרופסור','פרופסורית'], [2500,'גאון','גאונית'], [4000,'אגדה','אגדה'] ];
+/* public-site access: PROXY.url = the assistant proxy (Vercel Functions; config.proxy_url, ends with /api); PROXY.pwHash = SHA-256 hex of the kids' entrance password (config.gate_pw_hash).
+   Both empty → no gate, ארטו only inside Claude. The gate never shows inside the Claude viewer. */
+/* THE APP (runtime mode): the server prepends `window.RUNTIME = { api, kidToken, edition, profile?, library }` before this fragment.
+   With a kid token the profile is loaded (server-injected or fetched), the kid is picked automatically, there is no picker and no gate,
+   completions are POSTed to the app, and the assistant is the app's own /api/arto (system prompt server-side). Without a token → demo profile. */
+const RT = (typeof window!=='undefined' && window.RUNTIME && typeof window.RUNTIME==='object') ? window.RUNTIME : null;
+const PROXY = RT ? { url: String(RT.api||'/api').replace(/\/+$/,'')+'/arto', pwHash:'', app:true } : { url:'', pwHash:'' };
+/* app level → engine mapping: support→younger track; advanced→data-level=advanced; on_track|advanced→push */
+const GRADES_HE = ['ב','ג','ד','ה','ו','ז','ח'];
+const APP_LEVELS = { support:{level:'standard',push:'none'}, standard:{level:'standard',push:'ontrack'}, advanced:{level:'advanced',push:'advanced'} };   // 'on_track' (legacy) = standard
+const LEVEL_HE = { support:'צריך/ה עזרה', standard:'רגיל', advanced:'מתקדם/ת' };
+function normLevel(l){ return l==='on_track' ? 'standard' : (APP_LEVELS[l] ? l : 'standard'); }
+/* the content track follows the grade (ב–ד → younger, ה–ח → older); 'support' always takes the younger track, 'advanced' always the older one */
+function trackFor(grade, level){ let t = level==='support' ? 'younger' : level==='advanced' ? 'older' : ((()=>{ const gi=GRADES_HE.indexOf(String(grade||'').trim()); return (gi>=0 && gi<=2) ? 'younger' : 'older'; })());
+  /* an edition may ship a single track (or legacy track ids): fall back to what exists in the markup */
+  const avail=[...new Set([...document.querySelectorAll('[data-track]')].map(e=>e.dataset.track))]; if(avail.length && !avail.includes(t)) t = avail.includes('older') ? 'older' : avail[0]; return t; }
+function kidFromProfile(p){ const lv=normLevel(p.level), m=APP_LEVELS[lv]; return { name:p.name, f:!!p.feminine, age:String(p.age||''), grade:String(p.grade||''), track:trackFor(p.grade, lv), level:m.level, push:m.push, appLevel:lv }; }
+function setKids(obj){ Object.keys(KIDS).forEach(k=>delete KIDS[k]); Object.assign(KIDS, obj); }
+if(RT && !RT.kidToken){ /* demo: a guest of either gender, level chosen under the picker */
+  setKids({ guest_m: kidFromProfile({name:'אורח', feminine:false, age:'10', grade:'ה', level:'standard'}), guest_f: kidFromProfile({name:'אורחת', feminine:true, age:'10', grade:'ה', level:'standard'}) });
+  STATS.guest_m = { streak:0, best:0, xp:0, badges:[] }; STATS.guest_f = { streak:0, best:0, xp:0, badges:[] };
+}
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use==='function');   // opened inside Claude (review copy) vs. the public site
+
+/* ---------- state ---------- */
+const S = { kid:null, track:null, started:false, challenge:false, step:0, guess:0, qc:{}, mcq:{}, order:[], orderScore:null, num:null, explain:0, explainText:'', explainGraded:false };
+/* ---------- the app: gamification hooks (keep byte-for-byte; the app serves window.WOW, elsewhere these are no-ops) ---------- */
+const ENGINE_VERSION = '2';
+/* WOW_META — what this edition grows (roots, weights), the collectible card, and a skill tag + difficulty (1–5) per test item. Rewrite it for every new topic; keep the structural item ids. */
+const WOW_META = {
+  v: 1,
+  roots: [ { id:'biology', w:3 }, { id:'physics', w:2 }, { id:'math', w:2 }, { id:'engineering', w:2 }, { id:'history', w:1 } ],
+  hero: { name:'השמש המלאכותית של המגרש', fact:'בחורף הצל של היציעים יכול לכסות את כל המגרש, ולכן מנורות גידול משלימות לדשא את מנת האור שלו בלילה.' },
+  items: {
+    'predict':        { skill:'estimation',                 d:2 },
+    'qc:scale':       { skill:'prior-knowledge',            d:1 },
+    'qc:goalQ':       { skill:'photosynthesis-basics',      d:1 },
+    'qc:beatQ':       { skill:'sun-angle-shadow',           d:2 },
+    'qc:frameQ':      { skill:'light-colour-absorption',    d:2 },
+    'qc:lineQ':       { skill:'daily-light-dose',           d:2 },
+    'qc:deepQ':       { skill:'photosynthesis-recipe',      d:2 },
+    'mcq:shared:0':   { skill:'sun-angle-shadow',           d:1 },
+    'mcq:shared:1':   { skill:'light-colour-absorption',    d:2 },
+    'mcq:shared:2':   { skill:'daily-light-dose',           d:2 },
+    'mcq:younger:0':  { skill:'history-cause-effect',       d:1 },
+    'mcq:older:0':    { skill:'shadow-geometry',            d:3 },
+    'order':          { skill:'process-sequencing',         d:2 },
+    'num:younger':    { skill:'area-division',              d:1 },
+    'num:older':      { skill:'subtract-divide',            d:2 },
+    'num:adv':        { skill:'rate-energy-multi-step',     d:4 },
+    'challenge':      { skill:'scale-factor-percent',       d:4 },
+    'explain':        { skill:'mechanism-explanation',      d:4 }
+  }
+};
+const WOW = (typeof window!=='undefined' && window.WOW && window.WOW.emit) ? window.WOW : { emit(){}, mount(){} };
+S.tries = {};
+function wowTry(id){ S.tries[id]=(S.tries[id]||0)+1; return S.tries[id]; }
+const KEY='wow-'+EDITION.code+(RT&&RT.kidToken?'-'+String(RT.kidToken).slice(0,8):'');
+const fmt = n => Math.round(n).toLocaleString('he-IL');
+const FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 3 2 3c2 0 1-4 2-10z"/></svg>';
+const KID = () => KIDS[S.kid] || KIDS.younger;
+const F = () => !!KID().f;                          // feminine?
+const G = (m,f) => F()? f : m;                     // gendered string
+const NAME = () => KID().name;
+/* names in the static markup come from KIDS */
+function buildPicker(){ document.querySelector('.tracks').innerHTML = Object.entries(KIDS).map(([id,k])=>'<button class="track" data-pick="'+id+'" data-trk="'+k.track+'" onclick="pickKid(\''+id+'\')"><span class="av">'+esc(k.name)+'</span><span><b>'+esc(k.name)+'</b><small>'+(RT?(k.f?'בת':'בן'):(k.track==='younger'?'המסלול הצעיר':'המסלול הבוגר'))+'</small></span></button>').join(''); }
+buildPicker();
+function fillKidStrings(){ const k=KID(); document.querySelectorAll('[data-kidpill]').forEach(el=>{ el.textContent='המסלול של '+k.name; }); document.querySelectorAll('[data-kidname]').forEach(el=>{ el.textContent=k.name; }); document.querySelectorAll('[data-g]').forEach(el=>{ const [m,f]=el.dataset.g.split('|'); el.textContent = k.f ? f : m; }); }
+document.getElementById('gateNames').textContent = (()=>{ const n=Object.values(KIDS).map(k=>'ל'+k.name); return n.length>1 ? n.slice(0,-1).join(', ')+' ו'+n[n.length-1] : (n[0]||''); })();
+/* the library of past editions lives at <site>/e/ — from an archived copy (…/e/NNN/) that is ../, from the root it is e/ */
+const LIB_URL = RT ? String(RT.library||'/library') : (/\/e\/\d{3}\/?(index\.html)?$/.test(location.pathname) ? '../' : 'e/');
+document.querySelectorAll('.libLink').forEach(a=>{ a.href=LIB_URL; a.hidden=IN_CLAUDE; });
+const TODAY = new Date().toLocaleDateString('en-CA');                                     // YYYY-MM-DD, device local time
+const LATE = TODAY > ((RT&&RT.edition&&RT.edition.date)||EDITION.date);                   // an old edition completed on a later day: XP yes, streak no (the app's date wins)
+function decodePw(){ try{ return decodeURIComponent(escape(atob(PW_ENC))).split('').reverse().join(''); }catch(e){ return '—'; } }
+function levelFor(xp, f){ let L=LEVELS[0], i=0; LEVELS.forEach((l,k)=>{ if(xp>=l[0]){ L=l; i=k; } }); return { i, name: f?L[2]:L[1], next: LEVELS[i+1]?LEVELS[i+1][0]:null }; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+/* ---------- progress / navigation ---------- */
+const prog = document.getElementById('progress');
+for(let i=0;i<10;i++){ prog.appendChild(document.createElement('span')); }
+function paintProgress(){ [...prog.children].forEach((s,i)=>{ const k=i+1; s.className = k<S.step?'done':(k===S.step?'cur':''); }); }
+function next(){ goTo(S.step+1); }
+function goTo(n){
+  const sec = document.querySelector(`.step[data-step="${n}"]`);
+  if(!sec) return;
+  S.step = n; sec.classList.add('shown'); paintProgress();
+  requestAnimationFrame(()=>{ sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); });
+  if(n===1){ showArtoTip(); } if(n===2) shUpdate(); if(n===3) lfUpdate(); if(n===4) bgUpdate(); if(n===7) dmUpdate(); if(n===9) buildTest();
+  save();
+}
+function pickKid(id){
+  if(S.started || !KIDS[id]) return;
+  S.kid = id; S.track = KIDS[id].track; document.body.dataset.track = S.track; document.body.dataset.kid = id; document.body.dataset.level = KIDS[id].level||'standard'; document.body.dataset.push = KIDS[id].push||'none';
+  document.querySelectorAll('.track').forEach(b=>b.classList.toggle('on', b.dataset.pick===id));
+  fillKidStrings();
+  const st=STATS[id]||{streak:0,xp:0}, lv=levelFor(st.xp, F());
+  document.getElementById('who').innerHTML = '<b>'+NAME()+'</b><span class="statpill" title="רצף ימים"><span class="flame">'+FLAME+'</span><span class="num">'+st.streak+'</span></span><span class="statpill lvl" title="רמה">'+lv.name+'</span>';
+  document.getElementById('startBtn').disabled = false;
+  save();
+}
+function startLesson(){ if(!S.kid) return; S.started=true; document.querySelectorAll('.track').forEach(b=>b.disabled=true); document.getElementById('startBtn').disabled=true; next(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({kid:S.kid, guess:S.guess})); }catch(e){} }
+function restore(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    if(d.guess){ const b=scaleQ.querySelector('.scaleopt[data-scale="'+d.guess+'"]'); if(b) pickScale(b); }
+    if(d.kid && KIDS[d.kid] && !(RT&&RT.kidToken)){ pickKid(d.kid); } }catch(e){}
+}
+function restart(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- entrance gate (public site) ---------- */
+const GATE_KEY='wow-gate';
+async function sha256(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function gatePw(){ try{ return localStorage.getItem(GATE_KEY)||''; }catch(e){ return ''; } }
+async function gateCheck(){
+  if(IN_CLAUDE || RT || !PROXY.pwHash) return;                 // gate only on the legacy public site (the app uses personal links)
+  gate.classList.add('on');                                    // cover the page at once, then check the remembered password
+  const saved=gatePw();
+  if(saved && (await sha256(saved))===PROXY.pwHash){ gate.classList.remove('on'); return; }   // remembered on this device
+  setTimeout(()=>gateIn.focus(),50);
+}
+async function gateSubmit(ev){
+  ev.preventDefault();
+  const v=gateIn.value.trim(); if(!v) return false;
+  if((await sha256(v))===PROXY.pwHash){ try{ localStorage.setItem(GATE_KEY, v); }catch(e){} gate.classList.remove('on'); toast('ברוכים הבאים!'); }
+  else { gateErr.textContent='לא נכון — נסו שוב, או בקשו מאבא ואמא.'; gateIn.select(); }
+  return false;
+}
+
+
+/* ---------- hero guess: a big English stadium, a clear December noon — how much direct sun does most of the grass get? ----------
+   Four choices. The right answer: 3 — almost none (the whole pitch is in the shadow of the stands). */
+const SCALE_ANS = 3;
+const fmtSigns = n => ({1:'שמש מלאה',2:'בערך חצי מהמגרש בשמש',3:'כמעט בכלל לא',4:'תלוי אם ירד גשם'})[n] || String(n);
+const SCALE_FB_RIGHT = '<span class="pill-ok">קלעתם!</span> בצהרי דצמבר באנגליה השמש כל כך נמוכה, שהצל של יציע גבוה יכול לכסות את כל המגרש. נשמע מוזר? על זה השיעור.';
+const SCALE_FB = {
+  1: '<span class="pill-bad">דווקא לא.</span> נשמע הגיוני — צהריים זה הזמן הכי שמשי. אבל בחורף באנגליה השמש נמוכה מאוד, והצל של היציעים יכול לכסות את כל המגרש, גם בצהריים. על זה השיעור.',
+  2: '<span class="pill-bad">עוד פחות.</span> בקיץ, אולי. אבל בצהרי דצמבר באנגליה השמש נמוכה מאוד, והצל של יציע גבוה יכול לכסות את כל המגרש. על זה השיעור.',
+  3: SCALE_FB_RIGHT,
+  4: '<span class="pill-bad">לא הגשם.</span> אפילו ביום בהיר לגמרי, בצהרי דצמבר באנגליה השמש נמוכה כל כך, שהצל של היציעים יכול לכסות את כל המגרש. על זה השיעור.'
+};
+const scaleQ = document.getElementById('scaleQ'), scaleFb = document.getElementById('scaleFb');
+function pickScale(btn){
+  if(scaleQ.classList.contains('done')) return;
+  const v = +btn.dataset.scale, ok = v===SCALE_ANS;
+  S.guess = v;
+  scaleQ.classList.add('done');
+  for(const b of scaleQ.querySelectorAll('.scaleopt')){
+    const bv = +b.dataset.scale;
+    b.dataset.state = bv===SCALE_ANS ? 'right' : (bv===v ? 'wrong' : '');
+    b.setAttribute('aria-disabled','true');
+  }
+  scaleFb.innerHTML = SCALE_FB[v] + (ok ? '' : ' התשובה מסומנת בירוק.');
+  scaleFb.classList.add('show');
+  WOW.emit('item', { id:'qc:scale', kind:'quick', correct: ok, attempt: wowTry('qc:scale') });
+  save();
+}
+</script>
+<script>
+/* ---------- shared canvas helpers for this edition ---------- */
+const XREDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function xArrow(c,x,y,dx,dy,s){ const a=Math.atan2(dy,dx); c.beginPath(); c.moveTo(x,y);
+  c.lineTo(x-s*Math.cos(a-0.42), y-s*Math.sin(a-0.42)); c.lineTo(x-s*Math.cos(a+0.42), y-s*Math.sin(a+0.42)); c.closePath(); c.fill(); }
+function xPlate(c,x,y,w,h,alpha){ c.fillStyle=css('--card'); c.globalAlpha=alpha||.86; c.beginPath(); c.roundRect(x,y,w,h,9); c.fill(); c.globalAlpha=1; }
+function xText(c,txt,x,y,size,col,align,weight){ size=Math.max(24,size)*LS(); c.font=(weight||'700')+' '+size+'px Rubik, Arial'; c.direction='rtl'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); c.direction='ltr'; }
+/* a text label on its own plate (Hebrew), centred at x */
+function xLabel(c,txt,x,y,size,col,alpha){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='rtl'; const w=c.measureText(txt).width; x=clamp(x, w/2+12, c.canvas.width-w/2-12); xPlate(c,x-w/2-10,y-size*0.9,w+20,size*1.8,alpha); xText(c,txt,x,y,size/LS(),col,'center'); return w; }
+/* ---------- small helpers for this edition ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function isDark(){ const t=document.documentElement.dataset.theme; return t==='dark' || (t!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+/* phones: the 640px canvas is shown at ~346 CSS px, so every label is drawn ~1.55× bigger there (22px → ≈18 CSS px) (and the panel lets the canvas bleed to the screen edges) */
+const LS = () => (window.innerWidth<=640 ? 1.55 : 1);
+const PI = Math.PI, DEG = PI/180;
+/* ---------- this edition's colours ---------- */
+const GOOD = () => isDark() ? '#4FD08F' : '#1F8A5B';
+const DANG = () => isDark() ? '#F2806F' : '#C8452D';
+const GOLD = () => isDark() ? '#F6C454' : '#E2A21F';
+const BLUE = () => isDark() ? '#6FB2E8' : '#2F6F9F';
+const INK = () => css('--ink');
+const GREY = () => isDark() ? '#8C90AE' : '#9AA0B4';
+const SEAD = () => isDark() ? '#0B1F3A' : '#123A63';      // the dark deep sea
+const SEAL = () => isDark() ? '#1B4F7E' : '#9CCBEA';      // a lighter, map-style sea
+const LANDC = () => isDark() ? '#5E4E33' : '#E3CC9E';
+const ROCK = () => isDark() ? '#8A7047' : '#B08A55';
+const SKY = () => isDark() ? '#1D3266' : '#C9E1F2';
+function predictFirst(msgEl, verb){ msgEl.innerHTML='<b>נחשו קודם</b> (למעלה), ואז '+(verb||'נסו')+'.'; }
+function segOn(prefix, n, k){ for(let i=0;i<n;i++){ const b=document.getElementById(prefix+i); if(b) b.classList.toggle('on', i===k); } }
+function xMath(c,txt,x,y,size,col,align){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='ltr'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); }
+const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = id => document.getElementById(id);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt1 = v => (Math.round(v*10)/10).toString();
+const fmtK = v => Math.round(v).toLocaleString('en-US');
+const NOW = () => (window.performance && performance.now) ? performance.now() : Date.now();
+
+/* ---------- this edition's colours ---------- */
+const GRASS = () => isDark() ? '#5FBF7F' : '#4DA36A';     // sunny grass
+const GRASSD = () => isDark() ? '#1F4A30' : '#2F5E3E';    // grass in the shade
+const DEAD = () => isDark() ? '#9C8450' : '#C2A35A';      // yellow, starving grass
+const STAND = () => isDark() ? '#6A6E8A' : '#8C90AE';     // concrete stands
+const SUNC = () => '#F6C454';
+const LAMPC = () => isDark() ? '#F5A04A' : '#E07B1F';     // lamp light (orange)
+const PANELBG = () => css('--sky2');
+const SKYB = () => isDark() ? '#1D3266' : '#C9E1F2';
+function poly(c, pts){ c.beginPath(); pts.forEach((p,i)=> i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.closePath(); }
+/* a thick arrow from (x0,y0) to (x1,y1), with a dark outline so it reads on any background */
+function fatArrow(c,x0,y0,x1,y1,col,outline,w){ w=w||8; const a=Math.atan2(y1-y0,x1-x0), hl=w*2.4, bx=x1-hl*0.8*Math.cos(a), by=y1-hl*0.8*Math.sin(a);
+  c.save(); c.lineCap='round';
+  if(outline){ c.strokeStyle=outline; c.lineWidth=w+5; c.beginPath(); c.moveTo(x0,y0); c.lineTo(bx,by); c.stroke(); c.fillStyle=outline; c.beginPath(); c.moveTo(x1+2.5*Math.cos(a),y1+2.5*Math.sin(a)); c.lineTo(x1-(hl+3)*Math.cos(a-0.5), y1-(hl+3)*Math.sin(a-0.5)); c.lineTo(x1-(hl+3)*Math.cos(a+0.5), y1-(hl+3)*Math.sin(a+0.5)); c.closePath(); c.fill(); }
+  c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(x0,y0); c.lineTo(bx,by); c.stroke();
+  c.fillStyle=col; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x1-hl*Math.cos(a-0.45), y1-hl*Math.sin(a-0.45)); c.lineTo(x1-hl*Math.cos(a+0.45), y1-hl*Math.sin(a+0.45)); c.closePath(); c.fill(); c.restore(); }
+function sunDisc(c,x,y,r){ c.save(); c.fillStyle=SUNC(); c.strokeStyle='#E2A21F'; c.lineWidth=4; for(let i=0;i<12;i++){ const a=i*PI/6; c.beginPath(); c.moveTo(x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6)); c.lineTo(x+Math.cos(a)*(r+18),y+Math.sin(a)*(r+18)); c.stroke(); } c.beginPath(); c.arc(x,y,r,0,2*PI); c.fill(); c.stroke(); c.restore(); }
+function mixHex(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a), B=p(b); return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join(''); }
+
+/* ---------- step 2 (interactive 1): the shadow of the stand ---------- */
+const shCv=$('shCv'), shctx=shCv.getContext('2d');
+const SH={ opened:0, pred:-1, city:0, m:0, seen:new Set(), cities:new Set(), revealed:0 };
+const shM_=$('shM');
+const SH_CITY=['לונדון','תל אביב'];
+const SH_MON=['דצמבר','פברואר','אפריל','יוני'];
+const SH_EL=[[15.1,25.6,48.3,61.9],[34.5,45.0,67.7,81.3]];        // sun height at noon, degrees (mid-month; December = the 21st)
+const SH_H=30, SH_L=105;                                          // the model stand (m) and the pitch (m)
+function shLen(){ return SH_H/Math.tan(SH_EL[SH.city][SH.m]*DEG); }
+function shPct(){ return Math.min(100, shLen()/SH_L*100); }
+function shPredict(k){ SH.pred=k; segOn('shP',3,k); WOW.emit('item', { id:'shadow:predict', kind:'quick', correct:k===1, attempt: wowTry('shadow:predict') });
+  segOn('shC',2,SH.city); SH.seen.add(SH.m); SH.cities.add(SH.city); shMsgSet(); shUpdate(); }
+function shOpen(){ if(!SH.opened){ SH.opened=1; WOW.emit('open', { id:'stand-shadow' }); } }
+function shSet(){ if(SH.pred<0){ shM_.value=SH.m; predictFirst(shMsg,'הזיזו'); return; } shOpen(); SH.m=+shM_.value; SH.seen.add(SH.m); shMsgSet(); shUpdate(); }
+function shCity(k){ if(SH.pred<0){ predictFirst(shMsg,'בחרו'); return; } shOpen(); SH.city=k; SH.cities.add(k); segOn('shC',2,k); shMsgSet(); shUpdate(); }
+function shMsgSet(){ const p=Math.round(shPct()), e='<span class="num">'+fmt1(SH_EL[SH.city][SH.m])+'</span>';
+  const head='<b>'+SH_CITY[SH.city]+', '+SH_MON[SH.m]+':</b> השמש בגובה של כ־'+e+' מעלות. ';
+  const body = p>=100 ? 'הצל ארוך יותר מכל המגרש — <b>כל הדשא בצל</b>, גם בצהריים!'
+    : p>=40 ? 'הצל מכסה חלק גדול מהמגרש — כ־<span class="num">'+p+'%</span> מהאורך שלו.'
+    : p>=15 ? 'הצל כבר קטן יותר: כ־<span class="num">'+p+'%</span> מהמגרש.'
+    : 'השמש כמעט מעל הראש, והצל קטנטן — רק כ־<span class="num">'+p+'%</span> מהמגרש.';
+  const more = SH.seen.size<3 ? ' נסו עוד חודש.' : SH.cities.size<2 ? ' עכשיו נסו את העיר השנייה.' : '';
+  shMsg.innerHTML = head+body+more; }
+function shUpdate(){ const known=SH.pred>=0;
+  shOutA.innerHTML = known ? '<span class="num">'+fmt1(SH_EL[SH.city][SH.m])+'°</span>' : '?';
+  shOutL.innerHTML = known ? '<span class="num">'+Math.round(shLen())+'</span> מטר' : '?';
+  shOutP.innerHTML = known ? '<span class="num">'+Math.round(shPct())+'%</span>' : '?';
+  shDraw(); shCheck(); }
+function shCheck(){ if(SH.pred>=0 && !SH.revealed && SH.seen.size>=3 && SH.cities.size>=2){ SH.revealed=1; shReveal.hidden=false; shAfter.hidden=false; hint2.textContent='ענו על השאלה כדי להמשיך.'; } }
+function shDraw(){ const c=shctx, W=640, H=560, known=SH.pred>=0, e=(known?SH_EL[SH.city][SH.m]:SH_EL[0][0])*DEG;
+  const gy=430, x0=232, x1=600, ppm=(x1-x0)/SH_L, ey=gy-SH_H*ppm;          // ground, pitch ends, px per metre, roof edge height
+  c.fillStyle=SKYB(); c.fillRect(0,0,W,H);
+  /* the shadow length on the pitch */
+  const sl=SH_H/Math.tan(e)*ppm, sx=Math.min(x1, x0+sl);
+  /* grass: sunny, then the shadow on top */
+  c.fillStyle=GRASS(); c.fillRect(x0, gy, x1-x0, 26);
+  c.fillStyle=GRASSD(); c.fillRect(x0, gy, sx-x0, 26);
+  c.fillStyle=isDark()?'#3E2F1E':'#8A6A44'; c.fillRect(0, gy+26, W, H-gy-26);
+  /* the shadow wedge in the air (soft) */
+  c.save(); c.globalAlpha=.18; c.fillStyle='#1B1F33'; poly(c, [[x0,ey],[sx, sx<x1 ? gy : gy-(x0+sl-x1)*Math.tan(e)],[sx,gy],[x0,gy]]); c.fill(); c.restore();
+  /* the south stand (left) and the north stand (right) */
+  c.fillStyle=STAND(); poly(c, [[110,gy+26],[x0,gy+26],[x0,gy-10],[130,ey],[110,ey]]); c.fill();
+  c.fillStyle=INK(); c.fillRect(104, ey-10, x0-104+6, 12);                           // the roof
+  c.strokeStyle=css('--card'); c.lineWidth=3; for(let i=1;i<6;i++){ const y=gy-10-(gy-10-ey)*i/6, x=x0-(x0-130)*i/6; c.beginPath(); c.moveTo(x,y); c.lineTo(x0,y); c.stroke(); }
+  c.fillStyle=STAND(); poly(c, [[x1,gy+26],[640,gy+26],[640,ey],[632,ey],[x1,gy-10]]); c.fill();
+  c.fillStyle=INK(); c.fillRect(x1-6, ey-10, 640-x1+6, 12);
+  /* the sun and the ray that grazes the roof edge */
+  const D=210, sx0=x0-D*Math.cos(e), sy0=ey-D*Math.sin(e);
+  const hitY = sx<x1 ? gy : gy-(x0+sl-x1)*Math.tan(e);
+  c.save(); c.strokeStyle='#E2A21F'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(sx0,sy0); c.lineTo(sx, hitY); c.stroke(); c.restore();
+  /* more parallel rays onto the sunny grass */
+  if(sx<x1-30){ for(let x=sx+50; x<x1; x+=70){ const L=170; fatArrow(c, x-L*Math.cos(e), gy-L*Math.sin(e), x, gy-4, SUNC(), '#B07A12', 6); } }
+  sunDisc(c, clamp(sx0,40,W-40), clamp(sy0,44,H-60), 30);
+  /* the angle at the roof edge */
+  c.strokeStyle=DANG(); c.lineWidth=4; c.beginPath(); c.arc(x0, ey, 56, PI-e, PI); c.stroke();
+  c.beginPath(); c.moveTo(x0,ey); c.lineTo(x0-70,ey); c.stroke();
+  xPlate(c, x0-200, ey+22, 92*LS(), 40*LS(), .9); xMath(c, (known?fmt1(e/DEG):'?')+'°', x0-200+46*LS(), ey+22+20*LS(), 26, DANG(), 'center');
+  /* labels */
+  xLabel(c, 'יציע 30 מ׳', 150, gy+64, 24, INK(), .95);
+  xLabel(c, known ? SH_CITY[SH.city]+' · '+SH_MON[SH.m]+' · 12:00' : 'נחשו קודם', 400, 40, 28, INK(), .95);
+  if(sx-x0>90) xLabel(c, 'צל', (x0+sx)/2, gy-40, 26, INK(), .95);
+  if(x1-sx>90) xLabel(c, 'שמש', (sx+x1)/2, 150, 26, '#874A14', .95);
+  xLabel(c, 'דרום', 170, ey-44, 22, INK(), .9); xLabel(c, 'צפון', 600, ey-44, 22, INK(), .9);
+  xLabel(c, 'מגרש: 105 מטר', 416, 520, 24, INK(), .9);
+  if(known && sx>=x1) xLabel(c, 'כל המגרש בצל!', 420, 190, 30, DANG(), .95);
+}
+
+/* ---------- step 3 (interactive 2): which colour does the leaf eat? ---------- */
+const lfCv=$('lfCv'), lfctx=lfCv.getContext('2d');
+const LF={ opened:0, pred:-1, col:0, seen:new Set(), revealed:0 };
+const LF_NAME=['לבן (שמש)','אדום','ירוק','כחול'];
+const LF_HEX=[()=>'#FFF3C4',()=>'#E0402A',()=>'#3FB24F',()=>'#2F6FE0'];
+const LF_ABS=[0.85,0.9,0.6,0.92];                                 // share of the light the leaf takes in (simple model)
+const LF_SUG=[80,100,50,80];                                      // sugar made, % of the best colour (simple model)
+const LF_SEE=['ירוק','כמעט כלום','ירוק','כמעט כלום'];            // what bounces back to the eye
+function lfPredict(k){ LF.pred=k; segOn('lfP',3,k); WOW.emit('item', { id:'colour:predict', kind:'quick', correct:k===1, attempt: wowTry('colour:predict') });
+  segOn('lfC',4,LF.col); LF.seen.add(LF.col); lfMsgSet(); lfUpdate(); }
+function lfOpen(){ if(!LF.opened){ LF.opened=1; WOW.emit('open', { id:'leaf-colours' }); } }
+function lfColor(k){ if(LF.pred<0){ predictFirst(lfMsg,'בחרו'); return; } lfOpen(); LF.col=k; LF.seen.add(k); segOn('lfC',4,k); lfMsgSet(); lfUpdate(); }
+function lfMsgSet(){ lfMsg.innerHTML = [
+    '<b>אור לבן, כמו של השמש:</b> העלה בולע את האדום ואת הכחול שבתוכו, ומחזיר הרבה מהירוק — ולכן העין רואה עלה ירוק.',
+    '<b>אור אדום:</b> העלה בולע כמעט את כולו ומבשל הכי הרבה סוכר. כמעט כלום לא חוזר לעין — באור אדום העלה נראה כהה.',
+    '<b>אור ירוק:</b> הרבה מהאור קופץ חזרה מהעלה. העלה מבשל הכי מעט סוכר — ונראה ירוק בוהק.',
+    '<b>אור כחול:</b> העלה בולע כמעט את כולו ומבשל הרבה סוכר. גם כאן כמעט כלום לא חוזר לעין.'
+  ][LF.col] + (LF.seen.size<4 ? ' נסו צבע נוסף.' : ''); }
+function lfUpdate(){ const known=LF.pred>=0, k=LF.col;
+  lfOutA.innerHTML = known ? '<span class="num">'+Math.round(LF_ABS[k]*100)+'%</span>' : '?';
+  lfOutR.innerHTML = known ? '<span class="num">'+Math.round((1-LF_ABS[k])*100)+'%</span>' : '?';
+  lfOutS.innerHTML = known ? '<span class="num">'+LF_SUG[k]+'</span> מתוך <span class="num">100</span>' : '?';
+  lfDraw(); lfCheck(); }
+function lfCheck(){ if(LF.pred>=0 && !LF.revealed && LF.seen.size>=4){ LF.revealed=1; lfReveal.hidden=false; lfAfter.hidden=false; hint3.textContent='ענו על השאלה כדי להמשיך.'; } }
+function lfDraw(){ const c=lfctx, W=640, H=560, known=LF.pred>=0, k=known?LF.col:0, col=LF_HEX[k](), ab=LF_ABS[k];
+  c.fillStyle=PANELBG(); c.fillRect(0,0,W,H);
+  /* the lamp */
+  const lx=250, ly=70;
+  c.fillStyle=INK(); c.fillRect(lx-6, 0, 12, 34);
+  c.fillStyle=STAND(); poly(c, [[lx-70,ly+20],[lx+70,ly+20],[lx+40,ly-34],[lx-40,ly-34]]); c.fill();
+  c.fillStyle=col; c.strokeStyle=INK(); c.lineWidth=3; c.beginPath(); c.ellipse(lx, ly+20, 70, 14, 0, 0, 2*PI); c.fill(); c.stroke();
+  /* the leaf: a long blade of grass, lying across the middle */
+  const cx=250, cy=330;
+  c.save(); c.translate(cx,cy); c.rotate(-0.18);
+  c.fillStyle=GRASS(); c.strokeStyle=GRASSD(); c.lineWidth=4;
+  c.beginPath(); c.moveTo(-210,10); c.quadraticCurveTo(-20,-62,210,-8); c.quadraticCurveTo(-20,40,-210,10); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle=GRASSD(); c.lineWidth=3; c.beginPath(); c.moveTo(-200,8); c.quadraticCurveTo(-20,-14,200,-6); c.stroke();
+  c.restore();
+  /* rays: from the lamp to the leaf; most go in, the rest bounce to the eye */
+  const n=8, nb=Math.round(n*(1-ab));
+  for(let i=0;i<n;i++){ const tx=cx-150+i*42, ty=cy-6-(tx-cx)*0.18*0.95;   // a point on the leaf
+    const bounce = i>=n-nb;
+    fatArrow(c, lx-40+i*11, ly+34, tx, ty-12, col, INK(), 6);
+    if(bounce){ const j=i-(n-nb); fatArrow(c, tx+4, ty-18, 524, 236+j*12, k===0?'#3FB24F':col, INK(), 5); } }
+  /* sugar cubes inside the leaf */
+  const cubes=Math.round(LF_SUG[k]/10);
+  c.fillStyle='#FFFFFF'; c.strokeStyle=INK(); c.lineWidth=2;
+  for(let i=0;i<cubes;i++){ const x=cx-150+i*30, y=cy+8-(x-cx)*0.18+(i%2?6:-4); c.fillRect(x-9,y-9,18,18); c.strokeRect(x-9,y-9,18,18); }
+  xLabel(c, 'עלה', cx-150, cy+70, 24, GOOD(), .95); xLabel(c, 'סוכר', cx+20, cy+70, 24, INK(), .95);
+  /* the eye */
+  const ex=572, ey=250;
+  c.fillStyle='#FFFFFF'; c.strokeStyle=INK(); c.lineWidth=4; c.beginPath(); c.ellipse(ex,ey,44,26,0,0,2*PI); c.fill(); c.stroke();
+  c.fillStyle= (k===0||k===2) ? '#3FB24F' : '#3B3A44'; c.beginPath(); c.arc(ex-10,ey,16,0,2*PI); c.fill();
+  c.fillStyle='#000'; c.beginPath(); c.arc(ex-10,ey,7,0,2*PI); c.fill();
+  xLabel(c, 'העין רואה:', 548, 316, 24, INK(), .95);
+  xLabel(c, known?LF_SEE[k]:'?', 548, 316+46*LS(), 26, (k===0||k===2)?GOOD():INK(), .95);
+  /* the sugar meter */
+  const mx0=150, mx1=470, my=516;
+  xText(c, 'סוכר', mx1+60, my, 24, INK(), 'center');
+  c.fillStyle=css('--line'); c.beginPath(); c.roundRect(mx0, my-13, mx1-mx0, 26, 13); c.fill();
+  c.fillStyle=GOOD(); c.beginPath(); c.roundRect(mx0, my-13, Math.max(26,(mx1-mx0)*LF_SUG[k]/100), 26, 13); c.fill();
+  xLabel(c, known?LF_NAME[k]:'נחשו קודם', 470, 40, 28, INK(), .95);
+}
+
+/* ---------- step 4 (interactive 3): the daily light portion ---------- */
+const bgCv=$('bgCv'), bgctx=bgCv.getContext('2d');
+const BG={ opened:0, pred:-1, zone:0, h:0, zones:new Set(), full:0, revealed:0 };
+const bgH_=$('bgH');
+const BG_NEED=10, BG_SUN=[1,4], BG_LAMP=0.5;                      // light portions per day (model)
+const BG_ZONE=['פינה מוצלת','אמצע המגרש'];
+function bgTotal(){ return BG_SUN[BG.zone]+BG.h*BG_LAMP; }
+function bgPredict(k){ BG.pred=k; segOn('bgP',3,k); WOW.emit('item', { id:'portion:predict', kind:'quick', correct:k===2, attempt: wowTry('portion:predict') });
+  segOn('bgZ',2,BG.zone); BG.zones.add(BG.zone); bgMsgSet(); bgUpdate(); }
+function bgOpen(){ if(!BG.opened){ BG.opened=1; WOW.emit('open', { id:'light-portion' }); } }
+function bgSet(){ if(BG.pred<0){ bgH_.value=BG.h; predictFirst(bgMsg,'הזיזו'); return; } bgOpen(); BG.h=+bgH_.value; if(bgTotal()>=BG_NEED) BG.full=1; bgMsgSet(); bgUpdate(); }
+function bgZone(z){ if(BG.pred<0){ predictFirst(bgMsg,'בחרו'); return; } bgOpen(); BG.zone=z; BG.zones.add(z); segOn('bgZ',2,z); if(bgTotal()>=BG_NEED) BG.full=1; bgMsgSet(); bgUpdate(); }
+function bgMsgSet(){ const s=BG_SUN[BG.zone], t=bgTotal(), need='<span class="num">'+BG_NEED+'</span>';
+  const head='<b>'+BG_ZONE[BG.zone]+', דצמבר:</b> השמש נותנת <span class="num">'+s+'</span> '+(s===1?'מנה':'מנות')+', והמנורות '+(BG.h ? '<span class="math">'+BG.h+' × 0.5 = '+fmt1(BG.h*BG_LAMP)+'</span>' : '<span class="num">0</span>')+'. ';
+  const body = t>=BG_NEED+2 ? 'יותר ממה שצריך — הדשא בריא, אבל מבזבזים חשמל.' : t>=BG_NEED ? 'בדיוק מספיק! הדשא מקבל את כל '+need+' המנות שלו, וגדל.' : t>=BG_NEED*0.6 ? 'עוד חסר קצת — הדשא גדל לאט.' : 'הרבה פחות ממה שצריך — הדשא מצהיב ונחלש.';
+  const more = BG.zones.size<2 ? ' נסו גם את המקום השני במגרש.' : (!BG.full ? ' נסו למלא את הצנצנת עד הקו האדום.' : '');
+  bgMsg.innerHTML = head+body+more; }
+function bgWord(f){ return f>=1 ? 'ירוק ובריא' : f>=0.6 ? 'גדל לאט' : f>=0.3 ? 'מצהיב' : 'גווע'; }
+function bgUpdate(){ const known=BG.pred>=0, t=bgTotal();
+  bgOutS.innerHTML = known ? '<span class="num">'+BG_SUN[BG.zone]+'</span> '+(BG_SUN[BG.zone]===1?'מנה':'מנות') : '?';
+  bgOutL.innerHTML = known ? '<span class="num">'+fmt1(BG.h*BG_LAMP)+'</span> מנות' : '?';
+  bgOutG.innerHTML = known ? bgWord(t/BG_NEED) : '?';
+  bgDraw(); bgCheck(); }
+function bgCheck(){ if(BG.pred>=0 && !BG.revealed && BG.zones.size>=2 && BG.full){ BG.revealed=1; bgReveal.hidden=false; bgAfter.hidden=false; hint4.textContent='ענו על השאלה כדי להמשיך.'; } }
+const BG_BLADES=[[300,-8],[322,6],[344,-4],[366,10],[388,-6],[410,4],[432,-10],[454,8],[476,-2],[498,6],[520,-6],[542,4],[564,-8],[586,2]];
+function bgDraw(){ const c=bgctx, W=640, H=560, known=BG.pred>=0, s=BG_SUN[known?BG.zone:0], l=(known?BG.h:0)*BG_LAMP, t=s+l, f=Math.min(1,t/BG_NEED);
+  c.fillStyle=PANELBG(); c.fillRect(0,0,W,H);
+  /* the jar: 0..14 portions */
+  const jx0=60, jx1=230, jy0=110, jy1=490, ppu=(jy1-jy0)/14;
+  c.fillStyle=css('--card'); c.beginPath(); c.roundRect(jx0, jy0, jx1-jx0, jy1-jy0, 18); c.fill();
+  c.save(); c.beginPath(); c.roundRect(jx0, jy0, jx1-jx0, jy1-jy0, 18); c.clip();
+  const sh=Math.min(14,s)*ppu, lh=Math.min(14-s,l)*ppu;
+  c.fillStyle=SUNC(); c.fillRect(jx0, jy1-sh, jx1-jx0, sh);
+  c.fillStyle=LAMPC(); c.fillRect(jx0, jy1-sh-lh, jx1-jx0, lh);
+  c.restore();
+  c.strokeStyle=INK(); c.lineWidth=4; c.beginPath(); c.roundRect(jx0, jy0, jx1-jx0, jy1-jy0, 18); c.stroke();
+  /* the "enough" line */
+  const ny=jy1-BG_NEED*ppu; c.strokeStyle=DANG(); c.lineWidth=5; c.setLineDash([12,8]); c.beginPath(); c.moveTo(jx0-14, ny); c.lineTo(jx1+14, ny); c.stroke(); c.setLineDash([]);
+  xLabel(c, 'צריך: 10', (jx0+jx1)/2, ny-30*LS(), 24, DANG(), .95);
+  if(sh>30) xLabel(c, 'שמש', (jx0+jx1)/2, jy1-sh/2, 22, '#874A14', .9);
+  if(lh>34) xLabel(c, 'מנורות', (jx0+jx1)/2, jy1-sh-lh/2, 22, INK(), .9);
+  xLabel(c, 'מנות אור ביממה', (jx0+jx1)/2, 60, 24, INK(), .95);
+  /* the grass: taller and greener as the jar fills */
+  const gy=470, col=mixHex(isDark()?'#9C8450':'#C2A35A', isDark()?'#5FBF7F':'#3E9A5A', f);
+  c.fillStyle=isDark()?'#3E2F1E':'#8A6A44'; c.fillRect(280, gy, 340, 40);
+  BG_BLADES.forEach((b,i)=>{ const h=50+190*f*(0.85+0.15*Math.sin(i*1.7)), x=b[0], lean=b[1]*(1.2-f);
+    c.fillStyle=col; c.strokeStyle=mixHex(col,'#1B1F33',0.35); c.lineWidth=2;
+    c.beginPath(); c.moveTo(x-9,gy); c.quadraticCurveTo(x-6+lean*0.5, gy-h*0.6, x+lean*2.4, gy-h); c.quadraticCurveTo(x+6+lean*0.5, gy-h*0.6, x+9, gy); c.closePath(); c.fill(); c.stroke(); });
+  xLabel(c, known ? BG_ZONE[BG.zone] : 'נחשו קודם', 450, 60, 28, INK(), .95);
+  if(known) xLabel(c, bgWord(f), 450, 526, 26, f>=1?GOOD():DANG(), .95);
+  if(known) xLabel(c, 'מנורות: '+BG.h+' שעות', 450, 120, 24, INK(), .9);
+}
+
+/* ---------- step 7 (interactive 4): the Astrodome roof ---------- */
+const dmCv=$('dmCv'), dmctx=dmCv.getContext('2d');
+const DM={ opened:0, pred:-1, r:0, seen:new Set(), revealed:0 };
+const DM_GLARE=['חזק מאוד','אין','אין'];
+const DM_GRASS=['ירוק וחי','מת תוך כמה חודשים','מפלסטיק — לא צריך אור'];
+function dmPredict(k){ DM.pred=k; segOn('dmP',3,k); WOW.emit('item', { id:'dome:predict', kind:'quick', correct:k===1, attempt: wowTry('dome:predict') });
+  segOn('dmR',3,DM.r); DM.seen.add(DM.r); dmMsgSet(); dmUpdate(); }
+function dmOpen(){ if(!DM.opened){ DM.opened=1; WOW.emit('open', { id:'astrodome' }); } }
+function dmRoof(k){ if(DM.pred<0){ predictFirst(dmMsg,'בחרו'); return; } dmOpen(); DM.r=k; DM.seen.add(k); segOn('dmR',3,k); dmMsgSet(); dmUpdate(); }
+function dmMsgSet(){ dmMsg.innerHTML = [
+    '<b>גג שקוף:</b> האור נכנס, והדשא חי. אבל השמש מסנוורת דרך אלפי הלוחות, והשחקנים מאבדים את הכדור באוויר.',
+    '<b>צובעים את הגג:</b> הסנוור נעלם — אבל גם האור. הדשא לא יכול לבשל סוכר, ובתוך כמה חודשים הוא מת. בסוף העונה שיחקו על אדמה צבועה בירוק.',
+    '<b>דשא מפלסטיק:</b> הגג נשאר צבוע, ואסטרוטרף לא צריך אור, מים או כיסוח. אבל הוא קשה יותר מדשא אמיתי, ושחקנים התלוננו עליו.'
+  ][DM.r] + (DM.seen.size<3 ? ' נסו עוד אפשרות.' : ''); }
+function dmUpdate(){ const known=DM.pred>=0;
+  dmOutG.innerHTML = known ? DM_GLARE[DM.r] : '?';
+  dmOutD.innerHTML = known ? DM_GRASS[DM.r] : '?';
+  dmDraw(); dmCheck(); }
+function dmCheck(){ if(DM.pred>=0 && !DM.revealed && DM.seen.size>=3){ DM.revealed=1; dmReveal.hidden=false; dmAfter.hidden=false; next7.disabled=false; hint7.hidden=true; } }
+function dmDraw(){ const c=dmctx, W=640, H=560, known=DM.pred>=0, r=known?DM.r:0;
+  c.fillStyle=SKYB(); c.fillRect(0,0,W,H);
+  const cx=320, cy=440, rx=280, ry=300;
+  sunDisc(c, 560, 70, 32);
+  /* rays from the sun towards the dome */
+  for(let i=0;i<4;i++){ const tx=230+i*70, ty=cy-ry*Math.sqrt(Math.max(0,1-((tx-cx)/rx)**2));
+    fatArrow(c, 540-i*14, 100+i*6, tx+18, ty-6, SUNC(), '#B07A12', 6);
+    if(r===0){ c.save(); c.globalAlpha=.25; c.strokeStyle=SUNC(); c.lineWidth=16; c.beginPath(); c.moveTo(tx,ty); c.lineTo(tx-90, cy); c.stroke(); c.restore(); } }
+  /* the field */
+  const field = r===0 ? GRASS() : r===1 ? DEAD() : (isDark()?'#3FCF6A':'#2DBA55');
+  c.fillStyle=field; c.fillRect(cx-rx, cy-18, 2*rx, 18);
+  c.fillStyle=isDark()?'#3E2F1E':'#8A6A44'; c.fillRect(0, cy, W, H-cy);
+  if(r===2){ c.strokeStyle=css('--card'); c.lineWidth=2; for(let x=cx-rx+10;x<cx+rx;x+=16){ c.beginPath(); c.moveTo(x,cy-18); c.lineTo(x,cy); c.stroke(); } }
+  /* the dome: panels */
+  c.save(); c.beginPath(); c.ellipse(cx, cy-18, rx, ry, 0, PI, 2*PI); c.closePath();
+  c.fillStyle = r>=1 ? (isDark()?'rgba(230,226,214,.92)':'rgba(240,236,222,.95)') : 'rgba(255,255,255,.18)'; c.fill();
+  c.clip(); c.strokeStyle=r>=1?'#B8B2A0':'#6B8FB0'; c.lineWidth=3;
+  for(let a=1;a<12;a++){ const x=cx-rx+a*rx/6; c.beginPath(); c.moveTo(x, cy); c.lineTo(cx+(x-cx)*0.2, cy-18-ry); c.stroke(); }
+  for(let k=1;k<6;k++){ c.beginPath(); c.ellipse(cx, cy-18, rx*(1-k*0.03), ry*(1-k*0.17), 0, PI, 2*PI); c.stroke(); }
+  c.restore();
+  c.strokeStyle=INK(); c.lineWidth=5; c.beginPath(); c.ellipse(cx, cy-18, rx, ry, 0, PI, 2*PI); c.stroke();
+  /* the fielder and the ball */
+  const px=390, py=cy-18;
+  c.strokeStyle=INK(); c.lineWidth=6; c.lineCap='round';
+  c.beginPath(); c.arc(px, py-108, 16, 0, 2*PI); c.stroke();
+  c.beginPath(); c.moveTo(px,py-92); c.lineTo(px,py-40); c.moveTo(px,py-40); c.lineTo(px-18,py); c.moveTo(px,py-40); c.lineTo(px+18,py); c.moveTo(px,py-80); c.lineTo(px-34,py-128); c.moveTo(px,py-80); c.lineTo(px+30,py-60); c.stroke();
+  c.fillStyle='#8C5A3C'; c.beginPath(); c.arc(px-40, py-136, 14, 0, 2*PI); c.fill();
+  const bx=300, by=210; c.fillStyle='#FFFFFF'; c.strokeStyle=DANG(); c.lineWidth=3; c.beginPath(); c.arc(bx,by,12,0,2*PI); c.fill(); c.stroke();
+  if(r===0){ c.save(); c.fillStyle='#FFFFFF'; c.globalAlpha=.9; for(let i=0;i<10;i++){ const a=i*PI/5; c.beginPath(); c.moveTo(bx,by); c.lineTo(bx+Math.cos(a)*70, by+Math.sin(a)*70); c.lineTo(bx+Math.cos(a+0.18)*70, by+Math.sin(a+0.18)*70); c.closePath(); c.fill(); } c.globalAlpha=.75; c.beginPath(); c.arc(bx,by,36,0,2*PI); c.fill(); c.restore();
+    xLabel(c, 'סנוור! איפה הכדור?', 230, 130, 26, DANG(), .95); }
+  /* labels */
+  xLabel(c, known ? ['1965: גג שקוף','1965: הגג צבוע','1966: אסטרוטרף'][r] : 'נחשו קודם', 200, 40, 28, INK(), .95);
+  xLabel(c, r===0 ? 'דשא חי' : r===1 ? 'הדשא מת' : 'דשא מפלסטיק', 220, cy+60, 26, r===1?DANG():GOOD(), .95);
+}
+</script>
+<script>
+/* ---------- questions ---------- */
+const QC = {
+  goalQ:{ q:'מה הדשא עושה עם האור?', opts:['שום דבר — הוא רק מתחמם בו','הופך אותו לצבע ירוק','שומר אותו לחורף','מכין בעזרתו סוכר — האוכל שלו — ממים ומאוויר'], a:3, fb:'כל עלה הוא מטבח קטן: הוא לוקח מים ואוויר, ובעזרת האור מבשל מהם סוכר. מהסוכר הזה הדשא גדל ומתקן את עצמו. האור לא "נשמר" לחורף, והוא גם לא סתם מחמם.', btn:'next1' },
+  beatQ:{ q:'למה בחורף הצל של היציע על המגרש ארוך יותר מאשר בקיץ?', opts:['כי בחורף השמש נמוכה יותר בשמיים, ושמש נמוכה מטילה צל ארוך','כי בחורף היציע גבוה יותר','כי בחורף יש יותר עננים','כי בחורף השמש רחוקה יותר מכדור הארץ'], a:0, fb:'כשהשמש נמוכה, הקרניים מגיעות באלכסון חד, והצל נמתח. היציע לא משתנה, עננים מסתירים את כל השמש ולא מאריכים צל — ובחורף בכלל כדור הארץ קצת <b>קרוב</b> יותר לשמש! מה שקובע הוא הזווית.', btn:'next2' },
+  frameQ:{ q:'למה הדשא נראה לנו ירוק?', opts:['כי הוא בולע את כל האור הירוק','כי צובעים אותו לפני משחקים','כי הוא מחזיר הרבה מהאור הירוק, והאור הזה מגיע לעיניים שלנו','כי האדמה מתחתיו ירוקה'], a:2, fb:'הכלורופיל בולע בעיקר אדום וכחול, והרבה מהירוק קופץ חזרה מהעלה — וזה הצבע שהעין קולטת. אם הדשא היה בולע את כל הירוק, הוא היה נראה כהה מאוד.', btn:'next3' },
+  lineQ:{ q:'בפינה מוצלת הדשא מקבל מהשמש מעט מאוד אור בכל יום. מה עושים המנורות?', opts:['מחממות את הדשא כדי שלא יקפא','מאירות לשחקנים כדי שיראו בלילה','מייבשות את הבוץ','משלימות את הכמות של האור שחסרה לדשא באותו יום'], a:3, fb:'הדשא צריך כמות של אור לכל יום. מה שהשמש לא נתנה, המנורות מוסיפות — בדרך כלל בלילה, כשאין משחק. התאורה שהשחקנים צריכים היא פנסים אחרים, גבוהים מאוד, מעל היציעים.', btn:'next4' },
+  deepQ:{ q:'מה המתכון שהעלה משתמש בו כדי להכין סוכר?', opts:['אדמה + חום ← סוכר','מים + פחמן דו־חמצני + אור ← סוכר + חמצן','חמצן + אור ← מים','שמש + גשם ← עלים'], a:1, fb:'זו הפוטוסינתזה: מים מהשורשים, פחמן דו־חמצני מהאוויר, ואור שנותן את האנרגיה — ויוצאים סוכר וחמצן. האדמה נותנת מים ומינרלים, אבל לא את הסוכר עצמו.', btn:'next5' }
+};
+const MCQ = {
+  shared:[
+    { q:'למה הדשא באצטדיונים גדולים בצפון אירופה מקבל מעט אור בחורף?', opts:['כי השמש נמוכה והיום קצר, והיציעים הגבוהים מטילים עליו צל ארוך','כי השחקנים דורכים עליו','כי הדשא שם מסוג אחר','כי מכסים אותו בבד בכל לילה'], a:0, fb:'שלושה דברים ביחד: השמש נמוכה, ולכן הצל ארוך; היום קצר; והיציעים גבוהים. השחקנים קורעים את הדשא — אבל זה לא מוריד את כמות האור שהוא מקבל.' },
+    { q:'באיזה צבע של אור הדשא משתמש הכי פחות טוב?', opts:['אדום','כחול','ירוק','כולם אותו דבר'], a:2, fb:'הכלורופיל קולט בעיקר אדום וכחול, ומחזיר הרבה מהירוק. לכן מנורות גידול חדשות מאירות הרבה באדום ובכחול — ונראות ורדרדות־סגולות.' },
+    { q:'למה בחורף באנגליה מנורות הגידול דולקות כמעט כל הלילה?', opts:['כי הן יפות בלילה','כי בלילה חשמל זול יותר, וזו הסיבה היחידה','כי הדשא גדל רק בחושך','כי הדשא צריך מנת אור יומית, והשמש נותנת רק חלק קטן ממנה — והמנורות צריכות זמן כדי להשלים'], a:3, fb:'כל שעה של מנורה מוסיפה רק חלק קטן מהמנה. כשהשמש נותנת מעט מאוד, צריך הרבה שעות כדי להגיע למה שהדשא צריך. בלילה גם אין משחקים, ולכן אפשר להשאיר את המתקנים על המגרש.' }
+  ],
+  younger:[
+    { q:'מה קרה לדשא באסטרודום אחרי שצבעו את הגג?', opts:['הוא גדל מהר יותר','הוא נהיה כחול','הוא מת, כי לא הגיע אליו אור','שום דבר'], a:2, fb:'הצבע עצר את האור, והדשא לא יכול היה להכין לעצמו אוכל. תוך כמה חודשים הוא מת, ובשנה שאחר כך התקינו דשא מפלסטיק — אסטרוטרף.' }
+  ],
+  older:[
+    { q:'יציע בגובה <span class="num">30</span> מטר. ביום אחד השמש בגובה <span class="num">45</span> מעלות, ובחורף — בגובה <span class="num">15</span> מעלות, והצל ארוך פי <span class="num">3.7</span> מהגובה. מה אורך הצל בכל יום?', opts:['<span class="num">30</span> מטר ו־<span class="num">111</span> מטר','<span class="num">45</span> מטר ו־<span class="num">15</span> מטר','<span class="num">30</span> מטר בשני הימים','<span class="num">60</span> מטר ו־<span class="num">90</span> מטר'], a:0, fb:'ב־<span class="num">45</span> מעלות הצל ארוך בדיוק כמו הגובה: <span class="num">30</span> מטר. ב־<span class="num">15</span> מעלות: <span class="math">30 × 3.7 = 111</span> מטר — יותר מאורך מגרש שלם. הזווית עצמה היא לא אורך הצל, והצל לא גדל בקצב קבוע.' }
+  ]
+};
+function renderQ(el, d, onDone, isQuick){
+  el.innerHTML = (isQuick?'<div class="qc-label">בדיקה מהירה</div>':'')+'<div class="qt">'+d.q+'</div><div class="opts">'+d.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+['א','ב','ג','ד'][i]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="fb"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(el.classList.contains('locked')) return; el.classList.add('locked');
+    const i=+b.dataset.i, ok=i===d.a;
+    b.classList.add(ok?'right':'wrong'); if(!ok) el.querySelector('.opt[data-i="'+d.a+'"]').classList.add('right');
+    const fb=el.querySelector('.fb'); fb.innerHTML=(ok?'<span class="pill-ok">נכון! </span>':'<span class="pill-bad">לא בדיוק. </span>')+d.fb; fb.classList.add('show');
+    WOW.emit('item', { id: isQuick ? 'qc:'+el.id : 'mcq:'+(el.dataset.wow||'?'), kind: isQuick ? 'quick' : 'mcq', correct: ok, attempt: 1 });
+    onDone(ok);
+  });
+}
+Object.entries(QC).forEach(([id,d])=>{ renderQ(document.getElementById(id), d, ok=>{ S.qc[id]=ok; if(d.btn) document.getElementById(d.btn).disabled=false; }, true); });
+
+/* ---------- test ---------- */
+let testBuilt=false;
+const MCQ_N = 4;
+function buildTest(){
+  if(testBuilt) return; testBuilt=true;
+  const list=[...MCQ.shared, ...(MCQ[S.track]||MCQ.younger)]; const box=document.getElementById('mcqs'); box.innerHTML='';
+  list.forEach((d,i)=>{ const el=document.createElement('div'); el.className='q'; el.dataset.wow = i<MCQ.shared.length ? 'shared:'+i : S.track+':'+(i-MCQ.shared.length); box.appendChild(el); renderQ(el, {...d, q:(i+1)+'. '+d.q}, ok=>{ S.mcq[i]=ok; }); });
+  buildOrder();
+}
+const ORDER=[
+  {id:'a', t:'<span class="num">1965</span>: נפתח האסטרודום, עם יותר מ־<span class="num">4,000</span> לוחות שקופים בגג.'},
+  {id:'b', t:'השחקנים מאבדים את הכדורים הגבוהים בגלל הסנוור מהגג.'},
+  {id:'c', t:'צובעים את הלוחות של הגג בלבן.'},
+  {id:'d', t:'בלי אור, הדשא מת, ומשחקים על אדמה צבועה בירוק.'},
+  {id:'e', t:'<span class="num">1966</span>: מתקינים דשא מפלסטיק — אסטרוטרף.'},
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildOrder(){ const cards=shuffle([...ORDER]); const box=document.getElementById('order'); box.innerHTML='';
+  cards.forEach(c=>{ const el=document.createElement('button'); el.className='card'; el.dataset.id=c.id; el.innerHTML='<span class="n"></span><span>'+c.t+'</span>'; el.onclick=()=>pickOrder(c.id); box.appendChild(el); }); }
+function pickOrder(id){ if(S.orderScore!==null) return; const i=S.order.indexOf(id);
+  if(i>=0){ S.order.splice(i,1); } else S.order.push(id);
+  document.querySelectorAll('#order .card').forEach(c=>{ const k=S.order.indexOf(c.dataset.id); c.classList.toggle('picked',k>=0); c.querySelector('.n').textContent=k>=0?k+1:''; });
+  orderCheck.disabled = S.order.length!==ORDER.length; }
+function resetOrder(){ S.order=[]; S.orderScore=null; orderFb.classList.remove('show'); buildOrder(); orderCheck.disabled=true; }
+function checkOrder(){
+  const o=S.order, correct=ORDER.map(c=>c.id);
+  const ok = o.length===correct.length && o.every((id,i)=>id===correct[i]);
+  if(S.orderFirst==null) S.orderFirst = ok?1:0;   /* a retry after the per-card marks keeps the first score */
+  S.orderScore = S.orderFirst;
+  WOW.emit('item', { id:'order', kind:'order', correct: ok, attempt: wowTry('order') });
+  document.querySelectorAll('#order .card').forEach(c=>{ const id=c.dataset.id, good = o.indexOf(id)===correct.indexOf(id); c.classList.add(good?'ok':'ko'); });
+  orderFb.innerHTML = ok ? (S.orderFirst===0 ? '<span class="pill-ok">עכשיו הסדר נכון!</span> הנקודה נקבעת בניסיון הראשון, אבל עכשיו זה אצלכם: ' : '<span class="pill-ok">בדיוק ככה!</span>')+' האצטדיון נפתח עם גג שקוף ← הסנוור מפריע לשחקנים ← צובעים את הגג ← בלי אור הדשא מת ← מתקינים דשא מפלסטיק. כל צעד נגרם מהצעד שלפניו.' : '<span class="pill-bad">לא בדיוק.</span> שני רמזים: (1) קודם הייתה בעיה עם האור, ורק אחר כך צבעו את הגג. (2) הדשא מת בגלל הצבע — ורק אז היה צריך דשא מפלסטיק.';
+  orderFb.classList.add('show');
+}
+function checkChallenge(){
+  const a=+chalA.value, b=+chalB.value, fb=document.getElementById('chalFb'); fb.classList.add('show');
+  const hasA=chalA.value!=='', hasB=chalB.value!=='';
+  const aOk = hasA && Math.abs(a-43.8)<0.051, bOk = hasB && Math.abs(b-42)<1.01;   /* 30 × 1.46 = 43.8 m; 43.8 ÷ 105 ≈ 0.417 → 42% */
+  const allOk = aOk && bOk; S.challenge = S.challenge || allOk;
+  const hintA = (hasA && Math.abs(a-20.5)<0.2) ? '(א): חילקתם. הצל ארוך <b>פי</b> <span class="num">1.46</span> מהגובה — כלומר כופלים: <span class="math">30 × 1.46 = ?</span>'
+    : (hasA && Math.abs(a-31.46)<0.01) ? '(א): חיברתם. "פי <span class="num">1.46</span>" זה כפל: <span class="math">30 × 1.46 = ?</span>'
+    : (hasA && Math.abs(a-44)<0.01) ? '(א): קרוב מאוד! כאן צריך את התשובה המדויקת, עם ספרה אחרי הנקודה: <span class="math">30 × 1.46 = ?</span>'
+    : '(א): רמז — הצל ארוך פי <span class="num">1.46</span> מהגובה: <span class="math">30 × 1.46 = ?</span>';
+  const hintB = (hasB && Math.abs(b-0.417)<0.01) ? '(ב): זה החלק מתוך <span class="num">1</span>. כדי לקבל אחוזים, כופלים ב־<span class="num">100</span>.'
+    : (hasB && Math.abs(b-240)<2) ? '(ב): הפכתם את החילוק. מחלקים את הצל באורך המגרש: <span class="math">43.8 ÷ 105 ≈ ?</span>'
+    : (hasB && Math.abs(b-58)<1.01) ? '(ב): זה החלק של המגרש <b>בשמש</b>. השאלה היא כמה בצל.'
+    : '(ב): רמז — איזה חלק מ־<span class="num">105</span> מטר הוא הצל? <span class="math">43.8 ÷ 105 ≈ ?</span>, ואז לאחוזים.';
+  fb.innerHTML = allOk ? '<span class="pill-ok">מרשים.</span> (א) <span class="math">30 × 1.46 = 43.8</span> מטר. (ב) <span class="math">43.8 ÷ 105 ≈ 0.417</span>, כלומר כ־<span class="num">42%</span> מהמגרש בצל — גם בתל אביב, גם בצהריים. בלונדון, באותו יום, המקדם הוא <span class="num">3.7</span>: <span class="math">30 × 3.7 = 111</span> מטר, יותר מכל המגרש. עכשיו פתחו את השאלה למחשבה שלמטה.'
+    : aOk ? '<span class="pill-ok">(א) נכון — <span class="num">43.8</span> מטר.</span> '+hintB
+    : bOk ? '<span class="pill-ok">(ב) נכון — כ־<span class="num">42%</span>.</span> '+hintA
+    : '<span class="pill-bad">עוד לא.</span> '+hintA+(hasB?' '+hintB:'');
+  WOW.emit('item', { id:'challenge', kind:'challenge', correct: allOk, attempt: wowTry('challenge') });
+}
+function checkNum(t){
+  if(t==='adv'){ const mr=+numAdvR.value, mn=+numAdv.value, fb=document.getElementById('numFbAdv');
+    if(numAdv.value==='' && numAdvR.value===''){ fb.innerHTML='<span class="pill-bad">השדות ריקים.</span> כתבו מספרים.'; fb.classList.add('show'); return; }
+    const hasD=numAdvR.value!=='', hasY=numAdv.value!=='';
+    const dOk=(hasD && Math.abs(mr-14)<0.011), yOk=(hasY && Math.abs(mn-49)<=0.5), sc = dOk&&yOk?2:((dOk||yOk)?1:0);   /* (10 − 1.6) ÷ 0.6 = 14 h; 14 × 3.5 = 49 kWh */
+    S.num=Math.max(S.num||0, sc);
+    WOW.emit('item', { id:'num:adv', kind:'num', correct: dOk&&yOk, partial: sc, attempt: wowTry('num:adv') });
+    const hintD = (hasD && Math.abs(mr-16.67)<0.05) ? 'ב־(א): חילקתם את כל ה־<span class="num">10</span>. אבל את <span class="num">1.6</span> המנות של השמש כבר יש: <span class="math">10 − 1.6 = ?</span>, ורק אז מחלקים.'
+      : (hasD && Math.abs(mr-8.4)<0.01) ? 'ב־(א): <span class="num">8.4</span> זה מספר המנות שחסרות. כל שעה נותנת <span class="num">0.6</span>: <span class="math">8.4 ÷ 0.6 = ?</span>'
+      : (hasD && Math.abs(mr-5.04)<0.01) ? 'ב־(א): כפלתם במקום לחלק. כמה פעמים <span class="num">0.6</span> נכנס ב־<span class="num">8.4</span>? <span class="math">8.4 ÷ 0.6 = ?</span>'
+      : 'רמז ל־(א): כמה מנות חסרות אחרי השמש? <span class="math">10 − 1.6 = ?</span> ואז: כמה שעות של <span class="num">0.6</span> מנה צריך?';
+    const hintY = (hasY && Math.abs(mn-17.5)<0.05) ? 'ב־(ב): <span class="math">3.5 × 5</span>? בדקו שוב את מספר השעות מ־(א).'
+      : (hasY && Math.abs(mn-4)<0.05) ? 'ב־(ב): חילקתם. אנרגיה = הספק × זמן: <span class="math">3.5 × 14 = ?</span>'
+      : 'רמז ל־(ב): קילוואט־שעה = קילוואט × שעות. כמה שעות המתקן דולק? כפלו ב־<span class="num">3.5</span>.';
+    fb.innerHTML = (dOk&&yOk) ? '<span class="pill-ok">מדויק!</span> (א) <span class="math">10 − 1.6 = 8.4</span> מנות חסרות, ו־<span class="math">8.4 ÷ 0.6 = 14</span> שעות. (ב) <span class="math">14 × 3.5 = 49</span> קילוואט־שעה ביממה — בערך כמו מה שבית ממוצע צורך בכמה ימים, בשביל פינה אחת של מגרש!'
+      : dOk ? '<span class="pill-ok">(א) נכון — <span class="num">14</span> שעות.</span> '+hintY
+      : yOk ? '<span class="pill-ok">(ב) נכון — <span class="num">49</span> קילוואט־שעה.</span> '+hintD
+      : '<span class="pill-bad">עוד לא.</span> '+hintD+(hasY?' '+hintY:'');
+    fb.classList.add('show'); return; }
+  const v=+document.getElementById(t==='younger'?'numYounger':'numOlder').value, fb=document.getElementById(t==='younger'?'numFbYounger':'numFbOlder');
+  if(t==='younger'){ const raw=document.getElementById('numYounger').value; const ok=Math.abs(v-12)<0.01; if(raw!=='') S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:younger', kind:'num', correct: ok, attempt: wowTry('num:younger') }); fb.innerHTML= (raw==='')?'<span class="pill-bad">השדה ריק.</span> כתבו מספר.':ok?'<span class="pill-ok">נכון!</span> לאורך נכנסים <span class="math">30 ÷ 5 = 6</span> מתקנים, ולרוחב <span class="math">10 ÷ 5 = 2</span> שורות. בסך הכול <span class="math">6 × 2 = 12</span> מתקנים.':(Math.abs(v-6)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">6</span> מתקנים זו שורה אחת לאורך. כמה שורות כאלה נכנסות ברוחב של <span class="num">10</span> מטר? <span class="math">10 ÷ 5 = ?</span>':(Math.abs(v-8)<0.01?'<span class="pill-bad">עוד לא.</span> חיברתם <span class="math">6 + 2</span>? יש <span class="num">2</span> שורות, ובכל שורה <span class="num">6</span> מתקנים: <span class="math">6 × 2 = ?</span>':(Math.abs(v-2)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">2</span> זה מספר השורות. בכל שורה יש <span class="math">30 ÷ 5 = ?</span> מתקנים.':'<span class="pill-bad">עוד לא.</span> רמז: כמה מתקנים של <span class="num">5</span> מטר נכנסים לאורך של <span class="num">30</span> מטר? וכמה שורות כאלה נכנסות ברוחב של <span class="num">10</span> מטר?'))); }
+  else { const rawO=document.getElementById('numOlder').value; if(rawO===''){ fb.innerHTML='<span class="pill-bad">השדה ריק.</span> כתבו מספר.'; fb.classList.add('show'); return; } const ok=Math.abs(v-18)<0.01; S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:older', kind:'num', correct: ok, attempt: wowTry('num:older') }); fb.innerHTML= ok?'<span class="pill-ok">מדויק!</span> חסרות <span class="math">10 − 1 = 9</span> מנות, וכל שעה נותנת חצי מנה: <span class="math">9 ÷ 0.5 = 18</span> שעות. כמעט כל היממה!':(Math.abs(v-20)<0.01?'<span class="pill-bad">כמעט!</span> שכחתם את המנה שהשמש כבר נתנה: <span class="math">10 − 1 = 9</span>, ואז <span class="math">9 ÷ 0.5 = ?</span>':(Math.abs(v-9)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">9</span> זה מספר המנות שחסרות. כל שעה נותנת רק חצי מנה: <span class="math">9 ÷ 0.5 = ?</span>':(Math.abs(v-4.5)<0.01?'<span class="pill-bad">עוד לא.</span> כפלתם ב־<span class="num">0.5</span> במקום לחלק. כמה חצאים יש ב־<span class="num">9</span>? <span class="math">9 ÷ 0.5 = ?</span>':'<span class="pill-bad">עוד לא.</span> רמז: כמה מנות חסרות אחרי השמש? ואז: כמה שעות של חצי מנה צריך כדי להשלים אותן?'))); }
+  fb.classList.add('show'); }
+/* ---------- dictation ---------- */
+let rec=null, recOn=false;
+function toggleDictation(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg.textContent='ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד. (עובד בכרום ובאדג׳.)'; return; }
+  if(recOn){ rec.stop(); return; }
+  rec = new SR(); rec.lang='he-IL'; rec.interimResults=true; rec.continuous=true; const base=explain.value? explain.value.trim()+' ' : '';
+  rec.onresult=e=>{ let fin='', tmp=''; for(const r of e.results){ (r.isFinal?fin+=r[0].transcript+' ':tmp+=r[0].transcript); } explain.value=base+fin+tmp; };
+  rec.onerror=e=>{ micMsg.textContent = e.error==='not-allowed'||e.error==='service-not-allowed' ? 'אין הרשאה למיקרופון כאן — אפשר להקליד את ההסבר.' : 'ההקלטה נעצרה ('+e.error+'). אפשר לנסות שוב או להקליד.'; stopRec(); };
+  rec.onend=stopRec;
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micMsg.textContent='מקליט... דברו ברור, ולחצו שוב כדי לעצור.'; }catch(err){ micMsg.textContent='לא הצלחנו להתחיל הקלטה — אפשר להקליד.'; }
+}
+function stopRec(){ recOn=false; micBtn.classList.remove('rec'); if(micMsg.textContent.startsWith('מקליט')) micMsg.textContent='ההקלטה נעצרה. אפשר לערוך את הטקסט.'; }
+
+
+/* ---------- explain-back grading ---------- */
+const RUBRIC=[
+  'כתבתי שהדשא צריך אור כדי להכין לעצמו אוכל (סוכר), ובלי מספיק אור הוא נחלש ומצהיב.',
+  'הסברתי שבחורף השמש נמוכה, ולכן הצל של היציעים הגבוהים ארוך ומכסה חלק גדול מהמגרש.',
+  'הסברתי שמנורות הגידול משלימות לדשא את האור שחסר לו, בעיקר בלילה כשאין משחק.',
+  'הוספתי שהדשא צריך כמות אור לכל יום, ושהמנורות דולקות שעות רבות כדי להשלים את מה שהשמש לא נתנה.',
+  'הוספתי פרט מדויק: אור אדום וכחול שהדשא אוהב, הירוק שהוא מחזיר, היום הקצר בחורף, או האסטרודום שבו הדשא מת.',
+];
+const MODEL='הדשא מכין לעצמו אוכל — סוכר — ממים, מאוויר ומאור; בלי מספיק אור הוא לא מצליח לגדול ולתקן את עצמו אחרי שדורכים עליו. בחורף השמש נמוכה בשמיים, ולכן היציעים הגבוהים של האצטדיון מטילים צל ארוך — בלונדון, בצהרי דצמבר, הצל יכול לכסות את כל המגרש. וגם היום קצר. לכן הדשא לא מקבל את מנת האור היומית שלו, ונחלש. מנורות הגידול נותנות לו את האור שחסר: מסיעים אותן מעל הדשא, בעיקר בלילה, והן דולקות שעות רבות עד שהדשא מקבל מספיק. הרבה מהן מאירות באדום ובכחול — הצבעים שהדשא מנצל הכי טוב.';
+/* ---------- AI backend: the Claude viewer's `sample` capability (the parent's review copy) or the ארטו proxy (public site) ---------- */
+let samplePromise = IN_CLAUDE ? window.claude.use('sample').catch(()=>null) : Promise.resolve(null);
+const PX = {
+  key:'wow-arto',
+  load(){ try{ const d=JSON.parse(localStorage.getItem(this.key)||'null'); return d&&d.token&&(Date.now()-d.at<5*3600e3)?d:null; }catch(e){ return null; } },
+  save(d){ try{ localStorage.setItem(this.key, JSON.stringify(d)); }catch(e){} },
+  async post(path, body, timeoutMs){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), timeoutMs||30000);
+    let r; try{ r=await fetch(PROXY.url.replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal}); }
+    catch(e){ const err=new Error('network'); err.code='network'; throw err; }
+    finally{ clearTimeout(timer); }
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(!r.ok){ const err=new Error(j.error||('http_'+r.status)); err.code=j.error||('http_'+r.status); err.data=j; throw err; }
+    return j;
+  },
+  async token(fresh){
+    const d=this.load(); if(d && !fresh) return d.token;
+    const j = PROXY.app ? await this.post('/session',{kidToken:RT.kidToken||'', edition_n:EDITION.n}, 12000) : await this.post('/session',{password:gatePw()}, 12000);
+    this.save({token:j.token, at:Date.now()}); this.meter(j); return j.token;
+  },
+  meter(j){ if(!j || typeof j.remaining!=='number') return; const el=document.getElementById('artoLeft'); if(!el) return;
+    const n=j.remaining; el.hidden = !(n<=5); el.textContent = n<=0 ? 'ארטו סיים להיום' : n===1 ? 'עוד שאלה אחת להיום' : 'עוד '+n+' שאלות להיום'; },
+  async chat(system, messages, max_tokens){
+    const call = async tok => { const j = PROXY.app ? await this.post('/chat',{token:tok, messages}, 40000) : await this.post('/chat',{token:tok, system, messages, max_tokens}, 40000); this.meter(j); return j.text; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  },
+  async grade(explanation){                       // app mode only: the server owns the grading prompt (lesson context + rubric)
+    const call = async tok => { const j=await this.post('/grade',{token:tok, explanation}, 40000); this.meter(j); return j; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  }
+};
+const AI = {
+  mode:null,
+  async init(){ if(this.mode) return this.mode; const s=await samplePromise; this.mode = s?'sample':(PROXY.url?'proxy':'none'); return this.mode; },
+  async chat(system, history, onText){            // history: [{role,content}…], last one is the user's
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; const turns=[{role:'user', content: system+'\n\n(ענה ישירות לשאלת הילד/ה שלהלן.)\n\n'+history[0].content}, ...history.slice(1)]; const r=await s(turns,{modelTier:'default', cache:false, onText:({text})=>onText&&onText(text)}); return r.text; }
+    if(m==='proxy') return await PX.chat(system, history, 600);
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  },
+  async grade(explanation, prompt){              // explain-it-back: the app grades server-side; the kit modes build the prompt here
+    const m=await this.init();
+    if(m==='proxy' && PROXY.app) return await PX.grade(explanation);
+    return await this.json(prompt);
+  },
+  async json(prompt){
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; return await s.json(prompt,{modelTier:'quick', cache:false}); }
+    if(m==='proxy'){ const t=await PX.chat('אתה מחזיר JSON תקין בלבד — בלי טקסט לפני או אחרי, בלי סימוני קוד.', [{role:'user', content:prompt}], 400); const mm=t.match(/\{[\s\S]*\}/); return JSON.parse(mm?mm[0]:t); }
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  }
+};
+function artoError(e){
+  const c=e&&e.code;
+  if(c==='daily_limit') return 'ארטו כבר ענה על הרבה שאלות היום, ועכשיו הוא נח. מחר הוא חוזר! בינתיים אפשר לשאול את אבא או אמא.';
+  if(c==='cap' && e.data && e.data.demo) return 'ההדגמה נותנת '+(e.data.cap||3)+' שאלות. עם הרשמה, ארטו עונה לילדים עד 30 שאלות ביום — והשיעור תמיד חינם.';
+  if(c==='cap') return (e.data&&e.data.subscribed) ? 'ארטו סיים להיום — נמשיך מחר.' : 'ארטו ענה על '+((e.data&&e.data.cap)||3)+' שאלות היום. רוצה עוד? ההורים יכולים להפעיל אותו.';
+  if(c==='off_closed') return 'ארטו חוזר מחר עם השיעור הבא.';
+  if(c==='bad_kid'||c==='no_kid') return 'הקישור הזה לא מזוהה — בקשו מההורים קישור חדש.';
+  if(c==='session_limit') return 'ארטו צריך הפסקה — נסו שוב עוד כמה דקות.';
+  if(c==='wrong_password'||c==='password_not_configured') return 'משהו לא מסתדר עם סיסמת הכניסה — אמרו לאבא.';
+  if(c==='too_many_attempts') return 'יותר מדי ניסיונות — נסו שוב בעוד שעה.';
+  if(c==='network') return 'אין חיבור לארטו — בדקו את האינטרנט ונסו שוב.';
+  if(c==='rate_limited'||c==='upstream_error') return 'ארטו צריך לנוח דקה — נסו שוב עוד רגע.';
+  if(c==='cancelled') return 'בוטל.';
+  if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='no_ai') return 'ארטו לא זמין בדפדפן הזה.';
+  return 'משהו השתבש ('+(c||'שגיאה')+'). נסו שוב.';
+}
+const ARTO_OFF = c => ['daily_limit','cap','off_closed','bad_kid','no_kid','wrong_password','password_not_configured','too_many_attempts','not_granted','sampling_disabled','capability_disabled','no_ai'].includes(c);
+async function gradeExplain(){
+  const txt=explain.value.trim(); S.explainText=txt; const fb=document.getElementById('explainFb'); fb.classList.add('show');
+  if(txt.length<15){ fb.innerHTML=G('כתוב או הקלט עוד קצת — לפחות שני משפטים. אתה יודע את זה!','כתבי או הקליטי עוד קצת — לפחות שני משפטים. את יודעת את זה!'); return; }
+  explainBtn.disabled=true; fb.innerHTML='בודקים את ההסבר...'; S.explainGraded=true;
+  const mode = await AI.init();
+  if(mode!=='none'){
+    try{
+      /* lint-ignore: math */
+      const who = (F()?'ילדה בכיתה '+KID().grade+' (בת '+KID().age+')':'ילד בכיתה '+KID().grade+' (בן '+KID().age+')') + (KID().level==='advanced'?' — ברמה מתקדמת: דרוש/י הסבר מלא של המנגנון: הדשא מייצר סוכר בפוטוסינתזה ממים, פחמן דו־חמצני ואור, וצריך מנת אור יומית; בחורף השמש נמוכה (בלונדון כ־15 מעלות בצהרי דצמבר), ולכן הצל של יציע ארוך פי כמה מהגובה שלו ויכול לכסות את כל המגרש, והיום גם קצר; מנורות הגידול משלימות את החסר — שעות = (מה שצריך − מה שהשמש נותנת) ÷ מה שהמנורה נותנת בשעה — ולכן דולקות רוב הלילה בחורף; כלורופיל מנצל בעיקר אדום וכחול; ולא רק "לדשא אין שמש" בלי הצל, הזווית והמנה היומית':'');
+      /* lint-ignore: math */
+      const prompt = 'את/ה מורה חם/ה ומעודד/ת ל'+who+'. הילד/ה למד/ה היום על "'+EDITION.title+'". הרעיונות המרכזיים: (1) דשא מכין לעצמו סוכר ממים, מפחמן דו־חמצני מהאוויר ומאור (פוטוסינתזה), ומשחרר חמצן; בלי מספיק אור הוא נחלש, מצהיב ולא מתקן את עצמו אחרי משחקים; (2) בחורף השמש נמוכה בשמיים, ולכן הצל של יציעים גבוהים ארוך: אורך הצל = גובה × מקדם, והמקדם גדל כשהשמש יורדת (ב־45 מעלות פי 1, ב־35 בערך פי 1.5, ב־15 פי 3.7). באצטדיון לדוגמה עם יציע של 30 מטר בלונדון בצהרי דצמבר (שמש בגובה 15 מעלות) כל המגרש בצל; בתל אביב (34.5 מעלות) כ־42% מהמגרש. גם היום בחורף קצר; (3) כלורופיל קולט בעיקר אור אדום וכחול ומחזיר הרבה מהירוק — לכן הדשא נראה ירוק (צמחים כן מנצלים גם ירוק, רק פחות טוב); (4) הדשא צריך מנת אור יומית; מנורות גידול על גלגלים משלימות את החסר, בעיקר בלילה, ובחורף דולקות כמעט כל היממה. הרעיון בא מניקו ואן ויורן, מגדל ורדים הולנדי (SGL; ניסוי ראשון ב־2002 בסנדרלנד); (5) באסטרודום ביוסטון (1965) צבעו את הגג השקוף בגלל הסנוור, הדשא מת, וב־1966 הותקן דשא מפלסטיק — אסטרוטרף. חישובי המבחן: צעיר — 30 ÷ 5 = 6 לאורך, 10 ÷ 5 = 2 לרוחב, 6 × 2 = 12 מתקנים; בוגר — (10 − 1) ÷ 0.5 = 18 שעות; מתקדם — (10 − 1.6) ÷ 0.6 = 14 שעות, 14 × 3.5 = 49 קילוואט־שעה; אתגר — 30 × 1.46 = 43.8 מטר, 43.8 ÷ 105 ≈ 42%.\n\nההסבר של הילד/ה:\n"""'+txt+'"""\n\nהחזר/י JSON בלבד, בלי טקסט נוסף: {"stars": 1|2, "praise": "משפט אחד ספציפי על מה שהיה טוב בהסבר", "missing": ["רעיון חסר או לא מדויק, בקצרה"], "tip": "משפט אחד מעודד שמכוון להשלמה"}. missing: עד 2 פריטים, יכול להיות ריק. stars: 2 אם ההסבר כולל גם את הסיבה שהדשא נחלש (חסר אור לייצר סוכר, בגלל הצל של היציעים ו/או השמש הנמוכה והיום הקצר בחורף) וגם את מה שהמנורות עושות (משלימות את האור החסר, בעיקר בלילה); 1 אם יש רק חלק. הסבר שאומר שלדשא קר מדי ולכן מחממים אותו, שהמנורות בשביל שהשחקנים יראו, או שהדשא צריך דווקא אור ירוק — לתקן בעדינות. כתוב/כתבי בעברית פשוטה ובגובה העיניים, '+(F()?'בלשון נקבה':'בלשון זכר')+', בלי להעליב. חישובים כותבים משמאל לימין.';
+      const r = await AI.grade(txt, prompt);
+      WOW.emit('item', { id:'explain', kind:'explain', stars: Math.max(1,Math.min(2,Number(r&&r.stars)||1)), graded:'ai', attempt: wowTry('explain') });
+      const stars=Math.max(1,Math.min(2,+r.stars||1)); S.explain=stars;
+      fb.innerHTML='<div class="stars">'+'★'.repeat(stars)+'<span class="off">'+'★'.repeat(2-stars)+'</span></div><p style="margin:8px 0"><b>'+fmtBot(r.praise||'')+'</b></p>'+(r.missing&&r.missing.length?'<p style="margin:0 0 8px">מה עוד אפשר להוסיף: '+r.missing.map(fmtBot).join(' · ')+'</p>':'')+'<p class="small" style="margin:0">'+fmtBot(r.tip||'')+'</p><details style="margin-top:10px"><summary>ההסבר של המורה</summary><p>'+MODEL+'</p></details>';
+      explainBtn.textContent='נבדק'; return;
+    }catch(e){ /* fall through to the self-check rubric */ }
+  }
+  fb.innerHTML='<p style="margin:0 0 8px">'+G('קרא את ההסבר שלך, וסמן מה כתבת:','קראי את ההסבר שלך, וסמני מה כתבת:')+'</p>'+RUBRIC.map((r,i)=>'<label class="chk"><input type="checkbox" data-r="'+i+'" onchange="rubricChange()"><span>'+r+'</span></label>').join('')+'<div class="stars" id="rubStars"><span class="off">★★</span></div><details style="margin-top:10px"><summary>ההסבר של המורה — להשוואה</summary><p>'+MODEL+'</p></details>';
+  explainBtn.textContent='נבדק';
+}
+function rubricChange(){
+  const n=[...document.querySelectorAll('#explainFb input:checked')].length, need = S.track==='younger' ? 3 : 4;
+  S.explain = n>=need ? 2 : n>=2 ? 1 : 0;
+  WOW.emit('item', { id:'explain', kind:'explain', stars: S.explain, graded:'rubric', attempt: wowTry('explain') });
+  rubStars.innerHTML='★'.repeat(S.explain)+'<span class="off">'+'★'.repeat(2-S.explain)+'</span>';
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const mcq=Object.values(S.mcq).filter(Boolean).length, order=S.orderScore||0, num=S.num||0, ex=S.explain||0, chal = (S.track==='older' && S.challenge) ? 2 : 0;
+  const total=mcq+order+num+ex+chal, max=MCQ_N+1+2+2+(S.track==='older'?2:0), pct=Math.round(total/max*100);
+  goTo(10);
+  const ring=document.getElementById('ring'); setTimeout(()=>{ ring.style.setProperty('--p',pct); },50); ringTxt.textContent=pct+'%';
+  wowMeter.style.width='0'; setTimeout(()=>{ wowMeter.style.width=Math.max(30,pct)+'%'; },300);
+  const name=NAME();
+  resTitle.textContent = pct>=80?name+', '+G('גנן־מדען אמיתי','גננית־מדענית אמיתית')+' — כל הכבוד!':pct>=60?name+', הדשא כבר ירוק!':name+', גם דשא צריך כמה לילות של אור — כל צעד נחשב!';
+  resLine.innerHTML='<b class="num">'+total+'</b> מתוך '+max+' נקודות.';
+  resDetail.innerHTML='שאלות: <span class="math">'+mcq+'/'+MCQ_N+'</span> · סידור: <span class="math">'+order+'/1</span> · חישוב: <span class="math">'+num+'/2</span> · ההסבר שלי: <span class="math">'+ex+'/2</span>'+(S.track==='older'?' · האתגר: <span class="math">'+chal+'/2</span>'+(S.challenge?'':' · <button class="btn small ghost" onclick="goTo(5)">האתגר בפרק 5 עוד פתוח</button>'):'');
+  const target=3;                                                       // almost no direct sun
+  const diff = S.guess ? (S.guess===target ? 0 : 9) : 9;               // 0 = the right answer
+  if(!S.guess){ resGuess.innerHTML='לא ניחשתם בהתחלה. התשובה: בצהרי דצמבר באצטדיון גדול באנגליה רוב הדשא מקבל <b>כמעט בכלל לא</b> שמש ישירה — הצל של היציעים יכול לכסות את כל המגרש.'; }
+  else if(S.guess===target){ resGuess.innerHTML='בהתחלה ניחשתם <b>שכמעט בכלל לא</b> מגיעה שמש לדשא — וקלעתם. ועכשיו גם יודעים למה: שמש נמוכה, יציע גבוה, צל ארוך.'; }
+  else { resGuess.innerHTML='בהתחלה ניחשתם: <b>'+fmtSigns(S.guess)+'</b>. התשובה: כמעט בכלל לא — בצהרי דצמבר באנגליה השמש נמוכה, והצל של היציעים יכול לכסות את כל המגרש.'; }
+  S.result={total,max,pct};
+
+  /* completion gate & password vault */
+  const todo = [
+    [Object.keys(S.mcq).length>=MCQ_N, 'לענות על כל '+MCQ_N+' השאלות'],
+    [S.orderScore!==null, 'לבדוק את סידור השלבים'],
+    [S.num!==null, 'לפתור את שאלת החישוב'],
+    [S.explainGraded, 'לכתוב או להקליט הסבר ולבדוק אותו'],
+  ];
+  const complete = todo.every(t=>t[0]);
+  const vault=document.getElementById('vault');
+  if(complete){
+    vault.classList.add('open'); vaultLock.textContent='🔓';
+    vaultTitle.textContent='הסיסמה הסודית של היום היא:';
+    /* in the app the secret never travels in the page: it arrives with the server's answer to the completion */
+    vaultBody.innerHTML='<div class="pw">'+((RT&&RT.kidToken)?'…':esc(decodePw()))+'</div><p class="small" style="margin:0">'+G('ספר','ספרי')+' אותה לאבא או לאמא — הם יודעים מה היא פותחת. הסיסמה מתחלפת כל יום.</p>';
+  } else {
+    vault.classList.remove('open'); vaultLock.textContent='🔒';
+    vaultTitle.textContent='הסיסמה הסודית של היום עדיין נעולה';
+    vaultBody.innerHTML='<p style="margin:0 0 6px">כדי לפתוח אותה צריך לסיים את כל המבחן:</p><div class="todo">'+todo.map(t=>'<span class="'+(t[0]?'ok':'no')+'">'+(t[0]?'✓ ':'○ ')+t[1]+'</span>').join('')+'</div><div style="margin-top:12px"><button class="btn small" onclick="goTo(9)">חזרה למבחן</button></div>';
+  }
+
+  /* XP & level (same formula the nightly bot uses) */
+  const st = STATS[S.kid]||{streak:0,best:0,xp:0,badges:[]};
+  const streakAfter = (complete && !LATE) ? st.streak+1 : st.streak;
+  const xpBase = total*10, xpDone = complete?20:0, xpStreak = (complete && !LATE)?Math.min(50, streakAfter*5):0, xpToday = xpBase+xpDone+xpStreak;
+  document.getElementById('xpToday').textContent='+'+xpToday;
+  xpDetail.innerHTML='<span class="math">'+total+' × 10 = '+xpBase+'</span> על הנקודות'+(complete?' · <span class="math">+20</span> על סיום המבחן'+(LATE?' · השלמה מאוחרת — בלי בונוס רצף':' · <span class="math">+'+xpStreak+'</span> בונוס רצף'):' · (בונוס מחכה '+G('למי שמסיים','למי שמסיימת')+' את המבחן)');
+  const xpTotal = st.xp+xpToday, lv=levelFor(xpTotal,F()), prevLv=levelFor(st.xp,F());
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (xpTotal-LEVELS[lv.i][0]) : 1;
+  setTimeout(()=>{ xpBar.style.width=Math.round(into/span*100)+'%'; },200);
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+xpTotal+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-xpTotal)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!')+(lv.i>prevLv.i?' — <b>עלית רמה היום!</b>':'');
+
+  /* streak: last 7 days, labelled by day of month */
+  streakLine.innerHTML = LATE ? 'זה גיליון מ־<b class="num">'+EDITION.date.split('-').reverse().join('.')+'</b>. השלמה מאוחרת נותנת XP, אבל לא נספרת ברצף — הרצף נבנה מהגיליון של היום.' : complete ? '<b class="num">'+streakAfter+'</b> '+(streakAfter===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">'+st.streak+'</b> · היום עוד לא נספר — '+G('סיים','סיימי')+' את המבחן.';
+  const row=document.getElementById('streakRow'); row.innerHTML=''; row.hidden=LATE;
+  const base=new Date(EDITION.date+'T12:00:00');
+  for(let i=6;i>=0;i--){ const d=new Date(base); d.setDate(base.getDate()-i); const s=document.createElement('span'); const hit = i===0 ? complete : (i<=st.streak); s.innerHTML='<span>'+(i===0?'היום':d.getDate()+'.'+(d.getMonth()+1))+'</span>'; if(hit) s.classList.add('hit'); if(i===0) s.classList.add('today'); row.appendChild(s); }
+  const nextMilestone=[3,7,14,30,100].find(m=>m>streakAfter);
+  streakNext.textContent = LATE ? '' : complete ? (nextMilestone?'עוד '+(nextMilestone-streakAfter)+' ימים לתג "רצף '+nextMilestone+'". מחר יש גיליון חדש!':'רצף אגדי.') : '';
+
+  /* badges */
+  const earned=[];
+  if(complete && !LATE && st.streak===0) earned.push(['1','היום הראשון']);
+  if(mcq===MCQ_N) earned.push(['✓','בלי טעויות']);
+  if(ex===2) earned.push(['★','המורה']);
+  if(diff<0.15) earned.push(['≈','ניחוש חד']);
+  if(S.track==='older' && S.challenge) earned.push(['Σ','האתגר']);
+  if(complete && !LATE && [3,7,14,30,100].includes(streakAfter)) earned.push(['🔥','רצף '+streakAfter]);
+  badgesTitle.textContent='תגים שזכית בהם היום';
+  const bb=document.getElementById('badges'); bb.innerHTML = earned.map(b=>'<span class="badge new"><span class="dot">'+b[0]+'</span>'+b[1]+'</span>').join('');
+  badgeNone.textContent = earned.length? '' : 'עוד לא — תגים מחכים '+G('למי שמסיים בלי טעויות, מסביר כמו מורה, או שומר','למי שמסיימת בלי טעויות, מסבירה כמו מורה, או שומרת')+' על רצף.';
+  S.game={complete, xpToday, streakAfter, badges:earned.map(b=>b[1])};
+  WOW.emit('finish', { score: total, max, complete });
+  reportCompletion();
+
+  /* one-tap report to the parent */
+  mailBtn.href = 'mailto:'+EDITION.parent+'?'+(KID().cc?'cc='+encodeURIComponent(KID().cc)+'&':'')+'subject='+encodeURIComponent('שורשים וכנפיים #'+EDITION.n+' · סיום · '+name)+'&body='+encodeURIComponent(summaryText());
+}
+function summaryText(){
+  const r=S.result||{total:0,max:9,pct:0}, g=S.game||{};
+  return 'שורשים וכנפיים #'+EDITION.n+' · '+EDITION.title+'\n'+NAME()+': '+r.total+'/'+r.max+' נקודות ('+r.pct+'%)'+(g.complete?' · המבחן הושלם ✓':' · המבחן לא הושלם')+'\nXP היום: +'+(g.xpToday||0)+(g.badges&&g.badges.length?' · תגים: '+g.badges.join(', '):'')+'\nהניחוש שלי (כמה שמש מקבל הדשא בצהרי דצמבר?): '+(S.guess?fmtSigns(S.guess):'—')+' (התשובה: כמעט בכלל לא)\n'+(S.explainText?'ההסבר שלי: '+S.explainText+'\n':'')+'\n'+EDITION.code+'|'+(S.kid||'')+'|'+r.total+'|'+r.max+'|'+(g.complete?'done':'partial')+(LATE?'|late':'');
+}
+async function copyResults(){
+  const txt=summaryText();
+  try{ await navigator.clipboard.writeText(txt); toast('הועתק! אפשר להדביק בוואטסאפ לאבא.'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('הועתק!');}catch(err){ toast('לא הצלחנו להעתיק — צלמו מסך!'); } ta.remove(); }
+}
+
+/* ---------- the app: completion POST (replaces the email hack), queued in localStorage when offline ---------- */
+const CQ_KEY='wow-cq';
+function cqLoad(){ try{ return JSON.parse(localStorage.getItem(CQ_KEY)||'[]'); }catch(e){ return []; } }
+function cqSave(q){ try{ localStorage.setItem(CQ_KEY, JSON.stringify(q.slice(-20))); }catch(e){} }
+async function postCompletion(body){
+  const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 10000);
+  try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/complete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status>=500 || r.status===0) throw new Error('server'); return { ok:r.ok, j }; }
+  finally{ clearTimeout(timer); }
+}
+async function flushQueue(){ if(!(RT&&RT.kidToken)) return; const q=cqLoad(); if(!q.length) return; const rest=[]; for(const b of q){ try{ await postCompletion(b); }catch(e){ rest.push(b); } } cqSave(rest); }
+function reportCompletion(){
+  if(!(RT&&RT.kidToken) || !S.result) return;
+  const g=S.game||{}, r=S.result;
+  const body={ token:RT.kidToken, edition_n:EDITION.n, score:r.total, max:r.max, complete:!!g.complete, late:LATE, challenge:!!S.challenge, client_at:new Date().toISOString() };
+  if(RT.profile && RT.profile.keep_explanations && S.explainText) body.answers={ explain:S.explainText };
+  postCompletion(body).then(({ok,j})=>{ if(ok && j && j.stats) applyServerStats(j); }).catch(()=>{ const q=cqLoad(); q.push(body); cqSave(q); const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה במכשיר ותישלח כשיהיה חיבור.'; } const pwEl=document.querySelector('.vault .pw'); if(pwEl && pwEl.textContent==='…') pwEl.textContent='הסיסמה תופיע כשיהיה חיבור'; });
+}
+function applyServerStats(j){   // the server's truth wins on the results screen (streak derived from completions, XP awarded once)
+  const st=j.stats, lv=levelFor(st.xp,F());
+  const pwEl=document.querySelector('.vault .pw'); if(pwEl && j.password) pwEl.textContent=j.password;
+  if(typeof j.xp_awarded==='number' && j.xp_awarded>=0) document.getElementById('xpToday').textContent='+'+j.xp_awarded;
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (st.xp-LEVELS[lv.i][0]) : 1;
+  xpBar.style.width=Math.round(into/span*100)+'%';
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+st.xp+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-st.xp)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!');
+  if(!LATE){ streakLine.innerHTML = st.streak>0 ? '<b class="num">'+st.streak+'</b> '+(st.streak===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">0</b> · '+G('סיים','סיימי')+' את המבחן כדי להתחיל רצף.';
+    const row=document.getElementById('streakRow'); [...row.children].forEach((s,i)=>{ const back=6-i; s.classList.toggle('hit', back===0 ? !!(S.game&&S.game.complete) : back<=st.streak-(S.game&&S.game.complete?1:0)); }); }
+  if(Array.isArray(j.new_badges) && j.new_badges.length){ const bb=document.getElementById('badges'); const have=new Set([...bb.querySelectorAll('.badge')].map(b=>b.textContent.trim())); j.new_badges.forEach(b=>{ if(!have.has(b)){ const s=document.createElement('span'); s.className='badge new'; s.innerHTML='<span class="dot">★</span>'+esc(b); bb.appendChild(s); } }); badgeNone.textContent=''; }
+  const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה. ההורים רואים אותה בלוח.'; }
+}
+
+/* ---------- the app: profile bootstrap ---------- */
+async function bootFromRuntime(){
+  if(!RT) return;
+  document.body.dataset.runtime = RT.kidToken ? 'app' : 'demo';
+  if(!RT.kidToken){ const dl=document.getElementById('demoLevel'); if(dl) dl.hidden=false; return; }
+  const status=document.getElementById('rtStatus'); if(status){ status.hidden=false; status.textContent='טוענים את הפרופיל…'; }
+  let p = RT.profile || null;
+  if(!p){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 8000);
+    try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken}),signal:ac.signal}); if(r.ok) p=await r.json(); }
+    catch(e){} finally{ clearTimeout(timer); }
+  }
+  if(p && p.kid){
+    RT.profile = p;
+    const id = p.kid.id || 'me';
+    setKids({ [id]: kidFromProfile(p.kid) }); STATS[id] = Object.assign({ streak:0, best:0, xp:0, badges:[] }, p.stats||{});
+    buildPicker(); pickKid(id); if(status) status.hidden=true;
+  } else {
+    /* offline profile: the lesson still works; standard level, no assistant, completion queued */
+    setKids({ me: kidFromProfile({ name:(RT.name||'אורח/ת'), feminine:!!RT.feminine, age:'', grade:'', level:'standard' }) }); STATS.me={ streak:0, best:0, xp:0, badges:[] };
+    buildPicker(); pickKid('me'); PROXY.url=''; if(status){ status.hidden=false; status.textContent='אין חיבור לשרת כרגע — אפשר ללמוד; התוצאה תישמר במכשיר ותישלח אחר כך.'; }
+  }
+  flushQueue();
+}
+function demoLevelChange(){ const gi=+document.getElementById('demoGrade').value, g=GRADES_HE[gi]||'ה', lv=['support','standard','advanced'][+document.getElementById('demoLevelSel').value]||'standard';
+  document.getElementById('demoGradeOut').textContent=g; document.getElementById('demoLevelOut').textContent=LEVEL_HE[lv];
+  Object.keys(KIDS).forEach(id=>{ const k=KIDS[id]; Object.assign(k, kidFromProfile({ name:k.name, feminine:k.f, age:String(7+gi), grade:g, level:lv })); }); buildPicker(); if(S.kid){ const id=S.kid; S.kid=null; S.started=false; pickKid(id); } }
+
+
+/* ---------- Arto, the assistant ---------- */
+/* lint-ignore: math */
+const LESSON_CONTEXT = 'השיעור של היום: "הדשא שמקבל שמש מלאכותית — ולמה בלעדיה הוא מת", מהדורה 83, כ״ו בכסלו תשפ״ז, היום השני של חנוכה, חג האורים (יום ראשון, 6 בדצמבר 2026). נושא: ביולוגיה (פוטוסינתזה, כלורופיל, צבעי אור), פיזיקה וגאוגרפיה (גובה השמש, עונות, צל), הנדסה (מנורות גידול, דשא סינתטי והיברידי), מתמטיקה (מקדם, אחוזים, שטח, קצב) והיסטוריה, עם קשר לישראל (השמש בחורף בתל אביב ובזכרון יעקב, הדשא ההיברידי בסמי עופר בחיפה). העובדות: דשא מכין סוכר בפוטוסינתזה: פחמן דו־חמצני + מים + אור ← סוכר + חמצן; האור הוא האנרגיה. בלי מספיק אור הדשא נחלש, מצהיב ולא מתקן את עצמו אחרי משחקים. כלורופיל בולע בעיקר כחול (כ־430 ננומטר) ואדום (כ־660 ננומטר) ומחזיר הרבה מהירוק — לכן הדשא נראה ירוק; צמחים כן מנצלים אור ירוק, אבל פחות טוב (McCree 1972). הערכים בהדמיית הצבעים הם מודל. בחורף השמש נמוכה: גובה השמש בצהרי 21 בדצמבר ≈ 90 − קו הרוחב − 23.4 מעלות; לונדון (51.5) כ־15 מעלות, תל אביב (32) כ־34.5, ביוני לונדון כ־62 ותל אביב כ־81. אורך הצל = גובה × מקדם: ב־45 מעלות פי 1, ב־34.5 פי 1.46, ב־15 פי 3.7. אצטדיון לדוגמה (מודל): יציע דרומי של 30 מטר ומגרש של 105 מטר — בלונדון בצהרי דצמבר הצל כ־111 מטר, כל המגרש בצל; בתל אביב כ־44 מטר, כ־42%. האסטרודום: גם ב־1966 הגג נשאר צבוע. גם היום בחורף קצר: ב־21 בדצמבר בלונדון פחות משמונה שעות אור, בתל אביב כעשר. מנת האור היומית: מדענים מודדים במול אור למטר מרובע ליום (DLI). מודל הצנצנת בשיעור: הדשא צריך 10 מנות ביממה, פינה מוצלת מקבלת בדצמבר מנה אחת מהשמש, אמצע המגרש 4, וכל שעת מנורה חצי מנה — בפינה המוצלת צריך 18 שעות. מנורות גידול: מתקנים על גלגלים, המנורות כ־2.5 מטר מעל הדשא; הרעיון של ניקו ואן ויורן, מגדל ורדים הולנדי (חברת Porta Nova, יותר מ־50,000 ורדים ביום, מנורות מסביב לשעון), שהתחיל לפתח ב־1998 והקים את SGL; ניסוי ראשון באוקטובר 2002 בצד המוצל של אצטדיון סנדרלנד; פי־אס־וי איינדהובן ב־2004 (10 מתקנים שכיסו יותר מחצי מגרש), ארסנל — כל המגרש. בחורף באנגליה דולקות כמעט מסביב לשעון וזזות למשחקים ולכיסוח. מנורות ישנות: נתרן צהובות־כתומות; חדשות: לד, הרבה אדום וכחול, חיסכון של עד כמחצית מהחשמל (פי־אס־וי, עם חיישני אור ובקרה אוטומטית). האסטרודום ביוסטון: נפתח ב־9 באפריל 1965, האצטדיון המקורה הראשון לבייסבול, יותר מ־4,000 לוחות שקופים בגג; סנוור — השחקנים איבדו כדורים גבוהים; צבעו את הגג בלבן; הדשא מת; בסוף עונת 1965 שיחקו על אדמה צבועה בירוק; ב־1966 מונסנטו התקינה דשא מפלסטיק, "כמגרס", ששמו שונה לאסטרוטרף — באינפילד ב־18 באפריל 1966 ובכל המגרש ב־19 ביולי 1966. חיבורים: תחנת החלל — חסה תחת לדים אדומים וכחולים; דשא היברידי בסמי עופר — סיבים מלאכותיים תפורים בקרקע שהשורשים נאחזים בהם; היום הקצר בשנה; עלים מצהיבים בסתיו כשהכלורופיל מתפרק; פסים במגרש — כיוון הכיסוח משכיב את העלים; פס שהעלים בו שוכבים הרחק ממך נראה בהיר, ופס שהעלים בו שוכבים לכיוונך נראה כהה. ניסויים בבית: זרעים תחת צלופן שקוף, אדום וירוק (הירוק בדרך כלל החלש ביותר); צלחת כהה על פינת דשא לכמה ימים (מצהיב, ומתאושש); למדוד את הצל שלך בצהריים — בזכרון יעקב בתחילת דצמבר בערך פי אחד וחצי מהגובה. התשובות הבאות הן למבחן ולאתגר — אל תגלה אותן, תן רק רמז: צעיר — 30 ÷ 5 = 6 לאורך, 10 ÷ 5 = 2 לרוחב, 6 × 2 = 12 מתקנים; בוגר — (10 − 1) ÷ 0.5 = 18 שעות; מתקדם — (10 − 1.6) ÷ 0.6 = 14 שעות, 14 × 3.5 = 49 קילוואט־שעה; אתגר — 30 × 1.46 = 43.8 מטר, 43.8 ÷ 105 ≈ 42%; שאלת המחשבה — באוסטרליה דצמבר הוא קיץ, הצל קצר, הצל הארוך ביוני, ושם השמש בצפון — היציע הצפוני מצל על הצד הצפוני של המגרש.';
+const CHIPS = ['למה הדשא באצטדיון צריך מנורות?', 'למה בחורף הצל ארוך יותר?', 'למה הדשא ירוק?', 'מה קרה באסטרודום?'];
+let chatHistory=[], chatBusy=false, chatInit=false, chatRec=null;
+function personaPrompt(){
+  const k = KIDS[S.kid];
+  /* lint-ignore: math */
+  const kid = (!k ? 'ילד או ילדה בגילאי 8–11.' : k.f ? k.name+', ילדה בת '+k.age+' (כיתה '+k.grade+'). פנה אליה בלשון נקבה.' : k.name+', ילד בן '+k.age+' (כיתה '+k.grade+'). פנה אליו בלשון זכר'+(S.track==='younger'?', במשפטים קצרים במיוחד.':'.'))
+    + (k&&k.push==='ontrack' && k.level!=='advanced' ? ' אחרי כל תשובה שאל שאלת המשך אחת קצרה שמזמינה לחשוב צעד אחד קדימה.' : '')
+    /* lint-ignore: math */
+    + (k&&k.level==='advanced' ? ' חשוב: '+(k.f?'היא חדה במיוחד ואוהבת אתגר — אל תפשט בשבילה':'הוא חד במיוחד ואוהב אתגר — אל תפשט בשבילו')+'. תן את ההסבר המלא (כולל המספרים והמנגנון: פוטוסינתזה — פחמן דו־חמצני + מים + אור ← סוכר + חמצן, והאור הוא האנרגיה; כלורופיל בולע בעיקר כחול (כ־430 ננומטר) ואדום (כ־660 ננומטר); גובה השמש בצהרי דצמבר ≈ 90 − קו הרוחב − 23.4, ולכן בלונדון כ־15 מעלות ובתל אביב כ־34.5; אורך הצל = גובה × מקדם, והמקדם הוא 3.7 ב־15 מעלות ו־1.46 ב־34.5; שעות מנורות = (מה שצריך − מה שהשמש נותנת) ÷ מה שהמנורה נותנת בשעה), שאל שאלות המשך שדורשות חשיבה (למשל: למה הצל לא גדל בקצב קבוע כשהשמש יורדת? מה יקרה באצטדיון באוסטרליה בדצמבר? למה מנורת לד אדומה־כחולה חוסכת חשמל לעומת מנורה צהובה? איך היית מחליט/ה כמה שעות להדליק כל לילה? למה מגרש שהכיוון שלו מזרח־מערב מקבל צל אחר?), הצע את הגרסה הקשה של כל רעיון, והזמן לנמק ולחשב.' : '');
+  /* lint-ignore: math */
+  return 'אתה ארטו — ספרן חכם, סבלני וקצת מצחיק מהספרייה הגדולה של אלכסנדריה, שמלווה ילדים ב"שורשים וכנפיים". המשתמש/ת: '+kid+'\n'+LESSON_CONTEXT+'\n\nכללים: כתוב בעברית פשוטה, חמה, בגובה העיניים. 2–5 משפטים בכל תשובה (יותר רק אם מבקשים סיפור). תמיד הסבר עם דוגמה מהחיים של ילדים (כדורגל, פיצה, חצר, אופניים). כשהילד/ה שואל/ת על שאלה מהמבחן — אל תיתן את התשובה; תן רמז או שאלה מכוונת. אם שואלים מעבר לשיעור (חלל, היסטוריה, מתמטיקה, כל דבר) — ענה בשמחה ובדיוק מדעי, וחבר בחזרה לנושא אם אפשר. דבר רק על נושאים שמתאימים לילדים; אם עולה משהו לא מתאים, החזר בעדינות לשיעור. חישובים כותבים תמיד משמאל לימין, למשל 1240 ÷ 450 ≈ 2.76. אל תשתמש באמוג׳י. סיים לפעמים בשאלה קטנה שמזמינה להמשיך לחשוב. אל תמציא עובדות; אם אינך בטוח, אמור זאת.';
+}
+/* a one-time nudge at the first question: the assistant is here for exactly this */
+function showArtoTip(){ try{ if(localStorage.getItem('wow-artotip')) return; }catch(e){} if(!PROXY.url && !IN_CLAUDE) return; setTimeout(()=>{ if(chat.classList.contains('open') || document.getElementById('artoTip')) return; const t=document.createElement('button'); t.id='artoTip'; t.className='artotip'; t.type='button'; t.innerHTML='<b>'+G('לא בטוח? שאל את ארטו','לא בטוחה? שאלי את ארטו')+'</b><span>הוא כאן בשביל בדיוק זה: להסביר שוב, לתת רמז, לא לתת תשובה.</span>'; t.onclick=()=>{ hideArtoTip(); openChat(); }; document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('on')); try{ localStorage.setItem('wow-artotip','1'); }catch(e){} setTimeout(hideArtoTip, 12000); }, 1500); }
+function hideArtoTip(){ const t=document.getElementById('artoTip'); if(t){ t.classList.remove('on'); setTimeout(()=>t.remove(), 300); } }
+function openChat(){ hideArtoTip(); chat.classList.add('open'); document.body.classList.add('chat-open'); fab.style.display='none'; if(!chatInit){ chatInit=true; initChat(); } chatIn.focus(); setTimeout(()=>{ msgs.scrollTop=msgs.scrollHeight; }, 250); }
+function closeChat(){ chat.classList.remove('open'); document.body.classList.remove('chat-open'); fab.style.display=''; chatIn.blur(); }
+/* when the on-screen keyboard resizes the viewport, keep the latest message in view */
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ if(chat.classList.contains('open')) msgs.scrollTop=msgs.scrollHeight; }); }
+function addMsg(kind, html){ const m=document.createElement('div'); m.className='msg '+kind; m.innerHTML=html; msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m; }
+function renderChips(){ chips.innerHTML=CHIPS.map(c=>'<button onclick="askChip(this)">'+esc(c)+'</button>').join(''); }
+function askChip(b){ chatIn.value=b.textContent; sendChat(); }
+function fmtBot(t){ let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); h=h.replace(/(\d[\d.,]*\s*(?:[÷×+\-−=]\s*[\d.,]*[%°]?\s*)+)/g, m=>'<span class="math">'+m.trim()+'</span>'); return h; }
+function chatOff(placeholder){ chatIn.disabled=true; chatSend.disabled=true; chatMic.disabled=true; chatIn.placeholder=placeholder||'ארטו לא זמין עכשיו'; chips.innerHTML=''; }
+async function initChat(){
+  const name = S.kid?NAME():'';
+  const mode = await AI.init();
+  if(mode==='none'){
+    addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן. בדפדפן הזה אני לא יכול לענות על שאלות, אבל הנה תשובות לשתי השאלות הנפוצות:');
+    addMsg('bot','<b>למה הדשא באצטדיון צריך מנורות?</b> דשא מכין לעצמו אוכל מאור. בחורף השמש נמוכה, והיציעים הגבוהים מטילים צל ארוך — לפעמים על כל המגרש. המנורות משלימות לדשא את האור שחסר לו, בעיקר בלילה.<br><br><b>ולמה הדשא ירוק?</b> כי הוא אוכל בעיקר אור אדום וכחול, ומחזיר הרבה מהירוק — וזה מה שמגיע לעיניים שלנו.');
+    return;
+  }
+  addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן של אלכסנדריה. לא הבנתם משהו? מסקרן אתכם עוד משהו? תשאלו — אני כאן.');
+  renderChips();
+}
+async function sendChat(){
+  const txt=chatIn.value.trim(); if(!txt||chatBusy||chatIn.disabled) return;
+  chatIn.value=''; chatBusy=true; chatSend.disabled=true; chips.innerHTML='';
+  addMsg('me', esc(txt));
+  chatHistory.push({role:'user', content: txt});
+  const bubble=addMsg('bot','<span class="typing"><i></i><i></i><i></i></span>');
+  try{
+    const text = await AI.chat(personaPrompt(), chatHistory.slice(), t=>{ bubble.innerHTML=fmtBot(t); msgs.scrollTop=msgs.scrollHeight; });
+    bubble.innerHTML=fmtBot(text); chatHistory.push({role:'assistant', content:text});
+  }catch(e){
+    const code=e&&e.code;
+    bubble.className='msg sys'; bubble.textContent=artoError(e);
+    if(code==='cap' && e.data && e.data.demo && RT){ const a=document.createElement('a'); a.href='/join'; a.textContent='לקבל את השיעור למייל ›'; a.style.cssText='display:block;margin-top:6px;font-weight:700;color:var(--nile)'; bubble.appendChild(a); }
+    if(code==='cap' && e.data && !e.data.demo && !e.data.subscribed && RT && RT.kidToken){ const b=document.createElement('button'); b.className='btn small'; b.style.marginTop='8px'; b.textContent=G('שלח להורים בקשה','שלחי להורים בקשה'); b.onclick=async()=>{ b.disabled=true; b.textContent='שולחים…'; try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/ask-parent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken, edition_n:EDITION.n})}); const j=await r.json().catch(()=>({})); b.replaceWith(Object.assign(document.createElement('div'),{className:'small',style:'margin-top:8px',textContent: j.already ? 'שלחנו להורים מייל היום. כשהם יפעילו, ארטו חוזר.' : 'שלחנו להורים מייל עם קישור. כשהם יפעילו, ארטו חוזר.'})); }catch(err){ b.disabled=false; b.textContent='לא הצלחנו לשלוח — נסו שוב'; } }; bubble.appendChild(b); }
+    chatHistory.pop();
+    if(ARTO_OFF(code)) chatOff((code==='daily_limit'||code==='cap'||code==='off_closed')?'ארטו נח — נתראה מחר!':'ארטו לא זמין עכשיו');
+  }
+  chatBusy=false; if(!chatIn.disabled){ chatSend.disabled=false; renderChips(); chatIn.focus(); }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+chatIn.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+function chatDictate(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ addMsg('sys','ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד.'); return; }
+  if(chatRec){ chatRec.stop(); return; }
+  chatRec=new SR(); chatRec.lang='he-IL'; chatRec.interimResults=true; chatRec.continuous=false;
+  chatRec.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; chatIn.value=t; };
+  chatRec.onend=()=>{ chatMic.classList.remove('rec'); chatRec=null; if(chatIn.value.trim()) sendChat(); };
+  chatRec.onerror=e=>{ chatMic.classList.remove('rec'); chatRec=null; addMsg('sys', e.error==='not-allowed'?'אין הרשאה למיקרופון כאן — אפשר להקליד.':'ההקלטה נעצרה — אפשר להקליד.'); };
+  try{ chatRec.start(); chatMic.classList.add('rec'); }catch(err){ chatRec=null; }
+}
+
+/* hide the Arto button while a field is being typed in, so it never covers a "check" button */
+document.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea') && !chat.contains(e.target)) fab.style.visibility='hidden'; });
+document.addEventListener('focusout', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ if(!document.activeElement || !document.activeElement.matches('input, textarea')) fab.style.visibility=''; },150); });
+
+/* ---------- init ---------- */
+document.querySelectorAll('details.bonus, details.src').forEach(d=>d.addEventListener('toggle', ()=>{ if(d.open) WOW.emit('open', { id: d.classList.contains('src') ? 'sources' : 'bonus' }); }));
+/* this edition's canvases redraw on open (goTo) and on every control; only the field runs a short timer */
+if(RT){ bootFromRuntime().then(restore); } else { restore(); }
+paintProgress(); gateCheck();
+</script>
