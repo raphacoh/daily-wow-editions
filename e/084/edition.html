@@ -1,0 +1,1748 @@
+<title>שורשים וכנפיים #84 · חפיסת השוקולד שמודדת את מהירות האור — במיקרוגל שבמטבח</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700;800&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --bg:#F5F1E6; --card:#FFFFFF; --card2:#F8F5EC; --ink:#1B1F33; --muted:#585C72;
+  --sun:#E0954A; --sun-deep:#874A14; --sun-soft:#FBE6D2;
+  --nile:#2F6F9F; --nile-soft:#DCEAF5; --shadow:#2F7D4F; --shadow-soft:#DDF0E0;
+  --night:#1A2238; --aur:#F6C454; --aur2:#F39A6B;
+  --sand:#DDD4BE; --line:#E5DFCF; --ok:#1F8A5B; --ok-soft:#DDF3E7; --bad:#C8452D; --bad-soft:#FBE3DE;
+  --sky1:#C9E1F2; --sky2:#F4EEDF; --sea:#1B6FA8; --earth:#E3CC9E; --earth2:#B08A55; --leaf:#4DA36A; --leaf2:#2F7D4F; --water:#3E9BD6;
+  --focus:#B5521B;
+  --calpage:#FFFDF6; --calred:#C8452D; --calgold:#E2A21F; --iron:#8C5A3C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+    --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+    --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+    --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+    --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+    --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+  --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+  --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+  --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+  --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+  --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Noto Sans Hebrew",Arial,sans-serif;font-size:18px;line-height:1.65;direction:rtl}
+#app{direction:rtl;text-align:right;overflow-x:hidden}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.hand{font-family:"Amatic SC",Rubik,sans-serif;font-weight:700;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--nile)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Secular One",Rubik,sans-serif;font-size:1.15rem;white-space:nowrap}
+.brand .disc{width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.progress{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.progress span{height:8px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress span.done{background:var(--sun)}
+.progress span.cur{background:var(--sun);box-shadow:0 0 0 2px var(--sun-soft)}
+.who{font-size:.9rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.who b{color:var(--ink)}
+.statpill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.85rem;white-space:nowrap}
+.statpill svg{width:15px;height:15px}
+.flame{color:var(--sun-deep);display:inline-flex}
+@media (max-width:640px){.brand span.t{display:none}.who .lvl{display:none}}
+
+main{max-width:760px;margin:0 auto;padding:0 20px 120px}
+.step{display:none;padding:44px 0 8px;border-bottom:1px dashed var(--line)}
+.step.shown{display:block;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.shown{animation:none} *{transition:none!important}}
+
+/* chapter marker: a tiny calendar page */
+.ch{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px;color:var(--muted);font-size:.95rem;letter-spacing:.06em}
+.ch .stick{position:relative;width:30px;height:32px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--calpage);box-sizing:border-box}
+.ch .stick::before{content:"";position:absolute;right:-2px;left:-2px;top:-2px;height:10px;border-radius:6px 6px 0 0;background:var(--calred);border:2px solid var(--ink);box-sizing:border-box}
+.ch .stick::after{content:"";position:absolute;right:6px;left:6px;top:15px;height:9px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);opacity:.35;box-sizing:border-box}
+
+/* hero: a clock face whose hand loops back */
+.hero{position:relative;padding-top:56px}
+.scaleq{display:grid;gap:8px;margin-top:6px}
+@media (min-width:560px){.scaleq{grid-template-columns:1fr 1fr}}
+.scaleopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.scaleopt b{font-size:1.12rem}
+.scaleopt span{color:var(--muted);font-size:.88rem}
+.scaleopt:hover{border-color:var(--nile)}
+.scaleopt:active{transform:scale(.99)}
+.scaleopt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scaleopt[data-state="picked"]{border-color:var(--nile);background:var(--nile-soft)}
+.scaleopt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
+.scaleopt[data-state="wrong"]{border-color:var(--bad);background:var(--bad-soft)}
+.scaleq.done .scaleopt{cursor:default}
+.hero .skyart{position:absolute;top:8px;left:-40px;width:300px;height:300px;z-index:0;opacity:.9;pointer-events:none}
+.hero > *:not(.skyart){position:relative;z-index:1}
+@media (max-width:640px){.hero .skyart{width:150px;height:150px;left:-30px;top:-6px;opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.hero .skyart .spark{animation:spark 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.hero .skyart .spark2{animation:spark2 3.6s ease-in-out infinite .8s;transform-box:fill-box;transform-origin:center}}
+@keyframes tick{0%{opacity:.95}30%{opacity:.75}100%{opacity:.08}}
+@keyframes spark{0%{transform:translate(110px,143px);opacity:0}15%{opacity:1}100%{transform:translate(40px,150px);opacity:0}}
+@keyframes spark2{0%{transform:translate(195px,203px);opacity:0}15%{opacity:1}100%{transform:translate(265px,210px);opacity:0}}
+/* this edition's widgets */
+[hidden]{display:none!important}   /* reveal notes and control rows stay hidden until earned */
+.calfig{margin:18px 0 24px}
+.cdot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none;align-self:center}
+.cdot.c1{background:var(--nile)} .cdot.c2{background:var(--bad)} .cdot.c3{background:var(--shadow)} .cdot.c4{background:var(--ok)}
+@media (max-width:640px){.seg{border-radius:16px}.seg button{flex:1 1 auto}}
+.calfig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media (max-width:640px){.calfig svg{width:calc(100% + 40px);max-width:none;margin:0 -20px}}   /* phones: figure labels stay ≥18 CSS px */
+.calfig figcaption{color:var(--muted);font-size:.98rem;margin-top:10px;text-align:center}
+sub{font-size:.72em;line-height:0}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow .tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.eyebrow a.tag{text-decoration:none;color:inherit;border-color:var(--sun)}
+.lede{font-size:1.2rem;max-width:34em;margin-top:18px}
+.lede b{color:var(--sun-deep)}
+
+/* cards & panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.panel.instrument{border:2px solid var(--sand);background:var(--card2)}
+.panel h3{margin-bottom:10px}
+.panel .cap{color:var(--muted);font-size:.95rem;margin:0}
+.note{background:var(--sun-soft);border-radius:12px;padding:16px 18px;margin:20px 0;display:flex;gap:14px;align-items:flex-start}
+.note .hand{font-size:1.9rem;line-height:1;color:var(--sun-deep);flex:none;margin-top:2px}
+.note p{margin:0}
+.aha{border-right:6px solid var(--sun);padding:6px 18px;margin:22px 0;font-size:1.15rem}
+.aha b{color:var(--sun-deep)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.twocol{grid-template-columns:1fr} .panel.instrument canvas{width:calc(100% + 44px);margin:0 -22px;border-radius:0}}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--sky2)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.95rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--sun)}
+input[type=number],input[type=text],textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input[type=number]{direction:ltr;text-align:right}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.readout{font-size:1.05rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-flex;gap:8px;align-items:baseline}
+.readout b{font-size:1.5rem;color:var(--sun-deep)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:2px solid var(--sand);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:8px 16px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1E2140;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand);box-shadow:none}
+.btn.ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.95rem;color:#1E2140}   /* .small alone would inherit the muted colour */
+.btn.ghost.small{color:var(--ink)} .btn.ghost.small.on{color:var(--bg)}
+.next{margin:26px 0 12px;display:flex;justify-content:flex-start}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.track{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;text-align:right;display:flex;gap:14px;align-items:center;transition:border-color .2s,transform .1s}
+.track:hover:not(:disabled){transform:translateY(-2px)}
+.track:disabled{cursor:default;opacity:.7}
+.track.on:disabled{opacity:1}
+.track .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Secular One";font-size:1.05rem;color:#fff;flex:none}
+.track[data-trk=younger] .av{background:var(--nile)} .track[data-trk=older] .av{background:var(--shadow)}
+.track[data-trk=younger].on{border-color:var(--nile)} .track[data-trk=older].on{border-color:var(--shadow)}
+.track small{display:block;color:var(--muted)}
+body[data-track=younger] [data-track=older]{display:none!important}
+body[data-track=older] [data-track=younger]{display:none!important}
+body:not([data-track]) [data-track]{display:none!important}
+body:not([data-level=advanced]) [data-level=advanced]{display:none!important}
+body[data-level=advanced] [data-level=standard]{display:none!important}
+/* app levels: body[data-push=ontrack] = 'on track' (standard content, the challenge recommended by name) */
+span[data-push]{display:none!important}
+body[data-push=ontrack] span[data-push=ontrack]{display:inline!important}
+body[data-push=ontrack] .challenge [data-level=standard]{display:none!important}
+body[data-runtime] .tracks{display:none} body[data-runtime=demo] .tracks{display:grid}
+.demo-level{margin:14px 0 0;display:grid;gap:12px;font-size:.95rem;color:var(--muted)} .demo-level label{display:grid;gap:4px} .demo-level label>span:first-child{color:var(--ink)} .demo-level input[type=range]{width:100%;accent-color:var(--ink);direction:rtl} .demo-level .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:0 4px} .demo-level .ticks i{font-style:normal}
+body[data-runtime] #mailBtn{display:none}   /* the app emails the parent itself; no placeholder address on demo pages either */
+.challenge{border:2px dashed var(--shadow);background:var(--shadow-soft)}
+.challenge h3{color:var(--shadow)}
+.trackpill{display:inline-block;font-size:.85rem;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+[data-track=younger] .trackpill{background:var(--nile-soft);color:var(--nile)}
+[data-track=older] .trackpill{background:var(--shadow-soft);color:var(--shadow)}
+
+/* quiz */
+.q{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.q .qt{font-weight:700;font-size:1.08rem;margin-bottom:12px}
+.q .opts{display:grid;gap:8px}
+.q .opt{text-align:right;background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.q .opt .k{width:26px;height:26px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-size:.85rem;flex:none}
+.q .opt:hover{border-color:var(--sun)}
+.q.locked .opt{cursor:default}
+.q .opt.right{border-color:var(--ok);background:var(--ok-soft)} .q .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .q .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.q .fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sun-soft);display:none}
+.q .fb.show{display:block}
+.qc-label{font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+/* ordering */
+.order{display:grid;gap:8px}
+.order .card{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:right}
+.order .card .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.order .card.picked{border-color:var(--sun);background:var(--sun-soft)} .order .card.picked .n{background:var(--sun)}
+.order .card.ok{border-color:var(--ok)} .order .card.ok .n{background:var(--ok);color:#fff}
+.order .card.ko{border-color:var(--bad)} .order .card.ko .n{background:var(--bad);color:#fff}
+
+details.bonus{background:var(--card2);border:2px dashed var(--sand);border-radius:14px;padding:14px 18px;margin:22px 0;color:var(--ink);font-size:1rem}
+details.bonus summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.latbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.98rem}
+.latbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.latbl td:first-child{font-weight:700}
+
+/* connections */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .dom{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.tile h3{margin-bottom:6px;font-size:1.1rem}
+.tile p{margin:0;font-size:1rem}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-family:"Secular One";font-size:2rem}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--shadow),var(--sun));width:0;transition:width 1.2s ease-out}
+.stars{font-size:1.6rem;letter-spacing:.1em;color:var(--sun)}
+.stars .off{color:var(--line)}
+.mic{width:48px;height:48px;border-radius:50%;border:2px solid var(--sand);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.rec{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}
+.mic svg{width:22px;height:22px}
+.small{font-size:.92rem;color:var(--muted)}
+details.src{margin-top:30px;color:var(--muted);font-size:.9rem}
+details.src summary{cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--sun)}
+.pill-ok{color:var(--ok);font-weight:700}
+.pill-bad{color:var(--bad);font-weight:700}
+.wow{font-family:"Amatic SC";font-size:2.6rem;color:var(--sun-deep);line-height:1;transform:rotate(-4deg);display:inline-block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+
+/* game layer */
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width 1s ease-out}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);border-radius:999px;padding:6px 14px 6px 8px;font-weight:500}
+.badge .dot{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:#1E2140;font-family:"Secular One";font-size:.9rem}
+.badge.new{outline:2px solid var(--sun)}
+.vault{position:relative;border:3px dashed var(--sand);border-radius:16px;padding:22px;text-align:center;margin:22px 0;background:var(--card2)}
+.vault.open{border-style:solid;border-color:var(--sun);background:linear-gradient(180deg,var(--sun-soft),var(--card2))}
+.vault .lock{font-size:2.2rem;line-height:1}
+.vault .pw{font-family:"Secular One";font-size:clamp(1.8rem,6vw,2.8rem);letter-spacing:.04em;color:var(--sun-deep);margin:8px 0 4px;user-select:all}
+.vault .todo{display:inline-block;text-align:right;margin-top:8px}
+.vault .todo span{display:block}
+.vault .todo .ok{color:var(--ok)} .vault .todo .no{color:var(--bad)}
+.streakrow{display:flex;gap:6px;margin-top:10px;direction:ltr}
+.streakrow span{flex:1;height:38px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted);line-height:1.1;text-align:center}
+.streakrow span.hit{background:var(--sun);color:#1E2140;font-weight:700}
+.streakrow span.today{outline:2px dashed var(--sun-deep);outline-offset:2px}
+
+/* assistant: Arto the librarian */
+.fab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px 10px 10px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fab .av{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.artotip{position:fixed;left:18px;bottom:calc(var(--rw-h,0px) + 78px);z-index:32;max-width:min(320px,calc(100vw - 36px));background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 14px;text-align:right;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;direction:rtl}
+.artotip.on{opacity:1;transform:none}
+.artotip b{display:block;font-size:1rem;margin-bottom:2px}
+.artotip span{display:block;font-size:.88rem;opacity:.85;line-height:1.4}
+.artotip::after{content:'';position:absolute;left:22px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+body[data-runtime=app] .artotip{bottom:calc(var(--rw-h,0px) + 78px)}
+.fab .av svg{width:20px;height:20px}
+.fab:hover{transform:translateY(-1px)}
+.chat{position:fixed;left:14px;bottom:14px;z-index:31;width:min(430px,calc(100vw - 28px));height:min(640px,calc(100vh - 28px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+/* phones: the chat takes the whole screen and follows the keyboard (dvh shrinks with it; 100vh does not on iOS) */
+@media (max-width:640px){.chat{left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;box-shadow:none} body.chat-open{overflow:hidden;overscroll-behavior:none}}
+.chat header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sun-soft);border-bottom:1px solid var(--line)}
+.chat header .av{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.chat header .av svg{width:24px;height:24px}
+.chat header b{display:block;font-family:"Secular One";font-weight:400;font-size:1.1rem}
+.chat header small{color:var(--muted)}
+.chat header .left{display:block;color:var(--sun-deep);font-size:.85rem}
+.chat header .x{margin-inline-start:auto;background:transparent;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;font-size:1rem}
+.msg.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--nile-soft);align-self:flex-end;border-top-left-radius:4px}
+body[data-track=older] .msg.me{background:var(--shadow-soft)}
+.msg.sys{background:transparent;color:var(--muted);font-size:.9rem;align-self:center;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.chips button{background:var(--card);border:1px solid var(--sand);border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:var(--sun)}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{min-height:44px;max-height:120px;padding:9px 12px;border-radius:12px;resize:none;font-size:max(16px,1rem)}   /* ≥16px: iOS does not zoom the page on focus */
+.composer .send{background:var(--sun);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 var(--sun-deep)}
+.composer .send:disabled{opacity:.4;box-shadow:none}
+.composer .send svg{width:20px;height:20px}
+.composer .mic{width:44px;height:44px;border-radius:12px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:640px){.fab span.lbl{display:none}.fab{padding:8px}}
+
+/* entrance gate (public site only) */
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;direction:rtl;text-align:right}
+.gate.on{display:flex}
+.gate .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;max-width:420px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.gate .disc{width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px var(--sun-soft);margin-bottom:14px}
+.gate h2{margin-bottom:6px}
+.gate p{color:var(--muted);font-size:1rem}
+.gate form{display:flex;gap:8px;margin-top:14px}
+.gate input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);direction:ltr;text-align:center}
+.gate .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="disc"></span><span class="t">שורשים וכנפיים</span></div>
+  <div class="progress" id="progress"></div>
+  <div class="who" id="who">גיליון 84</div>
+</div></header>
+
+
+
+
+<main>
+<!-- 0 · HERO -->
+<section class="step hero shown" data-step="0">
+  <svg class="skyart" viewBox="0 0 300 300" aria-hidden="true" focusable="false" style="opacity:.6">
+    <rect x="30" y="90" width="240" height="150" rx="14" fill="#8C90AE"/>
+    <rect x="48" y="108" width="160" height="114" rx="8" fill="#1A2238"/>
+    <rect x="70" y="160" width="116" height="30" rx="5" fill="#5B3A29"/>
+    <circle cx="86" cy="175" r="9" fill="#D9A06A"/><circle cx="128" cy="175" r="9" fill="#D9A06A"/><circle cx="170" cy="175" r="9" fill="#D9A06A"/>
+    <rect x="222" y="116" width="34" height="14" rx="4" fill="#F6C454"/>
+    <circle cx="239" cy="160" r="10" fill="#F4EEDF"/><circle cx="239" cy="194" r="10" fill="#F4EEDF"/>
+  </svg>
+  <div class="eyebrow"><span class="tag">גיליון <span class="num">84</span></span><span class="tag">יום שני, <span class="num">7</span> בדצמבר <span class="num">2026</span></span><span class="tag">כ״ז בכסלו תשפ״ז · היום השלישי של חנוכה</span><span class="tag">כ־<span class="num">30</span> דקות</span><a class="tag libLink" href="e/" hidden>כל הגיליונות ›</a></div>
+  <h1>חפיסת השוקולד שמודדת את מהירות האור — במיקרוגל שבמטבח</h1>
+  <p class="lede">לפני יותר משמונים שנה, ליד מכשיר מכ״ם, נמסה למהנדס אמריקאי <b>חפיסת שוקולד בכיס</b> — בלי אש ובלי שמש. מהתאונה הזאת נולד המיקרוגל. והיום, בחנוכה, חג האורים, נמדוד עם <b>שוקולד, מיקרוגל וסרגל</b> את הדבר הכי מהיר ביקום — <b>את מהירות האור</b>.</p>
+
+  <div class="panel instrument">
+    <h3>לפני שמתחילים — נחשו!</h3>
+    <p class="cap">כדור הארץ הוא כדור ענק: סביב קו המשווה יש כ־<span class="num">40,000</span> קילומטר. אילו אור היה יכול להתעקם ולטוס סביב כדור הארץ — כמה פעמים הוא היה מקיף אותו <b>בשנייה אחת</b>?</p>
+    <div class="scaleq" id="scaleQ" role="group" aria-label="בחירת ניחוש">
+      <button type="button" class="scaleopt" data-scale="1"><b>פעם אחת</b><span>סיבוב שלם בשנייה</span></button>
+      <button type="button" class="scaleopt" data-scale="2"><b>בערך שבע וחצי פעמים</b><span>כמה סיבובים בשנייה</span></button>
+      <button type="button" class="scaleopt" data-scale="3"><b>בערך מאה פעמים</b><span>מהר כמו מחשבה</span></button>
+      <button type="button" class="scaleopt" data-scale="4"><b>אין לאור מהירות</b><span>הוא פשוט מגיע מיד</span></button>
+    </div>
+    <div class="fb" id="scaleFb"></div>
+  </div>
+
+  <h3>מי כאן היום?</h3>
+  <div class="tracks">
+    <!-- one button per kid, generated from KIDS -->
+  </div>
+  <div class="demo-level" id="demoLevel" hidden>
+    <label><span>כיתה <b id="demoGradeOut">ה</b></span><input type="range" id="demoGrade" min="0" max="6" step="1" value="3" oninput="demoLevelChange()" aria-label="כיתה"><span class="ticks" aria-hidden="true"><i>ב</i><i>ג</i><i>ד</i><i>ה</i><i>ו</i><i>ז</i><i>ח</i></span></label>
+    <label><span>רמה <b id="demoLevelOut">רגיל</b></span><input type="range" id="demoLevelSel" min="0" max="2" step="1" value="1" oninput="demoLevelChange()" aria-label="רמה"><span class="ticks" aria-hidden="true"><i>צריך/ה עזרה</i><i>רגיל</i><i>מתקדם/ת</i></span></label>
+  </div>
+  <p class="small" id="rtStatus" hidden></p>
+  <div class="next"><button class="btn" id="startBtn" disabled onclick="startLesson()">מתחילים לגלות ←</button></div>
+</section>
+
+<!-- 1 · THE CHOCOLATE IN THE POCKET (figure) -->
+<section class="step" data-step="1">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">1</span></div>
+  <h2>השוקולד שנמס בכיס</h2>
+  <p>קוראים לו <b>פרסי ספנסר</b>. הוא עבד בחברה אמריקאית בשם רייתיאון, שבנתה חלקים למכ״ם — מכשיר שמגלה מטוסים וספינות מרחוק, בעזרת גלים בלתי נראים. הלב של המכ״ם הוא שפופרת מיוחדת בשם <b>מגנטרון</b>, שיורה גלים כאלה. לגלים האלה קוראים <b>גלי מיקרו</b>.</p>
+  <p>יום אחד, בסביבות סוף מלחמת העולם השנייה, ספנסר עמד ליד מגנטרון שעבד — והשוקולד בכיס שלו נמס. כל אחד אחר היה מנקה את הכיס ושוכח. ספנסר שאל: <b>מה המיס אותו?</b></p>
+
+  <figure class="calfig" aria-label="ציור: משמאל קופסה אפורה גדולה — המגנטרון — ויוצאים ממנה קווים מתעקלים של גלים. מימין מעיל עם כיס, ומהכיס מבצבצת חפיסת שוקולד חומה שנוטפת למטה. למעלה כתוב: השוקולד נמס">
+    <svg viewBox="0 0 640 520" role="img" aria-hidden="true" focusable="false" style="direction:ltr">
+      <rect x="0" y="0" width="640" height="520" rx="14" fill="#F4EEDF"/>
+      <rect x="0" y="420" width="640" height="100" fill="#C9B79A"/>
+      <rect x="40" y="250" width="170" height="170" rx="14" fill="#8C90AE" stroke="#585C72" stroke-width="5"/>
+      <circle cx="125" cy="335" r="42" fill="#585C72"/><circle cx="125" cy="335" r="18" fill="#F6C454"/>
+      <rect x="110" y="200" width="30" height="52" fill="#585C72"/>
+      <g fill="none" stroke="#E07B1F" stroke-width="7" stroke-linecap="round">
+        <path d="M232 290 q22 45 0 90"/><path d="M268 270 q34 65 0 130"/><path d="M304 250 q46 85 0 170"/>
+      </g>
+      <path d="M380 150 L560 150 L590 420 L350 420 Z" fill="#2F6F9F"/>
+      <path d="M470 150 L470 420" stroke="#1B4F7E" stroke-width="4"/>
+      <rect x="380" y="290" width="80" height="70" rx="6" fill="#1B4F7E"/>
+      <rect x="392" y="250" width="56" height="70" rx="5" fill="#5B3A29"/>
+      <rect x="392" y="250" width="56" height="18" fill="#C8452D"/>
+      <path d="M402 360 q6 30 0 44 q-6 -14 0 -44 Z M430 360 q8 40 0 56 q-8 -16 0 -56 Z" fill="#7A4A30"/>
+      <g font-family="Rubik,Arial" font-weight="700" font-size="30" text-anchor="middle" direction="rtl">
+        <rect x="170" y="40" width="300" height="50" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="320" y="75" fill="#C8452D">השוקולד נמס!</text>
+        <rect x="45" y="460" width="160" height="44" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="125" y="492" fill="#1B1F33">מגנטרון</text>
+        <rect x="380" y="460" width="200" height="44" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="480" y="492" fill="#1B1F33">הכיס של ספנסר</text>
+      </g>
+    </svg>
+    <figcaption>ציור פשוט: המגנטרון יורה גלי מיקרו, והשוקולד בכיס נמס.</figcaption>
+  </figure>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>ספנסר היה סקרן. למחרת הוא הביא גרעיני תירס והחזיק אותם ליד המגנטרון — והם התפוצצו לפופקורן בכל המעבדה! אחר כך ניסה ביצה, והיא התפוצצה על הפנים של חבר לעבודה שבא להציץ. עכשיו כבר היה ברור: הגלים הבלתי נראים מחממים אוכל. ספנסר והחברה שבה עבד, רייתיאון, רשמו פטנט — וכך נולד תנור המיקרוגל.</p>
+    <p>התנור הראשון לא דמה בכלל לזה שיש לכם במטבח: הוא היה גבוה כמו מבוגר, שקל כמו פסנתר, ועלה הון. רק אחרי עשרים שנה התנורים נהיו קטנים מספיק כדי לעמוד על השיש בבית.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>ספנסר לא היה מדען רגיל. הוא נולד ב־<span class="num">1894</span> במדינת מיין, אביו מת כשהיה תינוק, ובגיל <span class="num">12</span> בערך כבר עזב את בית הספר כדי לעבוד במפעל. את החשמל והרדיו למד לבד: כאיש קשר בחיל הים, בלילות של משמרת, עם ספרי לימוד. במלחמת העולם השנייה הוא מצא דרך לייצר מגנטרונים במהירות — ממאה ביום לאלפים ביום — וזה עזר למכ״ם של בעלות הברית.</p>
+    <p>ב־<span class="num">8</span> באוקטובר <span class="num">1945</span> הגישה רייתיאון בקשה לפטנט על "בישול בעזרת גלי מיקרו", וב־<span class="num">1947</span> יצא התנור המסחרי הראשון, "ראדאריינג׳": כמעט <span class="num">1.8</span> מטר גובה, כ־<span class="num">340</span> קילו, ומחיר של כ־<span class="num">5,000</span> דולר של אז. ספנסר, שלא סיים בית ספר יסודי, קיבל בסוף תואר דוקטור של כבוד. חשוב להיות הוגנים: את סיפור השוקולד מספרים בכמה גרסאות (איזה ממתק בדיוק, ובאיזו שנה), ואין עליו מסמך מאותו יום — אבל הפטנט, התנור והפופקורן אמיתיים לגמרי.</p>
+  </div>
+
+  <div class="q qc" id="goalQ"></div>
+  <p class="small" id="hint1" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next1" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 2 · WHAT IS A WAVE? (interactive 1) -->
+<section class="step" data-step="2">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">2</span></div>
+  <h2>החבל שמלמד על גלים</h2>
+  <p>גלי מיקרו, גלי רדיו ואור רגיל הם <b>אותו סוג של גל</b>, וכולם טסים במהירות האור. ההבדל ביניהם הוא רק <b>האורך של הגל</b>. כדי להבין מה זה, נתחיל בחבל שקשור לקיר.</p>
+
+  <!-- ===== INTERACTIVE 1 — החבל ===== -->
+  <div class="panel instrument">
+    <h3>מנענעים חבל</h3>
+    <p class="cap">בציור: יד שמנענעת חבל. כל גל רץ על החבל באותה מהירות — <span class="num">6</span> מטר בשנייה. הקו הצהוב מראה כמה דרך הגל עובר בשנייה אחת. נחשו קודם: אם מנענעים <b>מהר יותר</b>, הגלים יוצאים...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="wvP0" onclick="wvPredict(0)">ארוכים יותר</button>
+        <button id="wvP1" onclick="wvPredict(1)">קצרים יותר</button>
+        <button id="wvP2" onclick="wvPredict(2)">באותו אורך</button>
+      </div>
+    </div>
+    <canvas role="img" id="wvCv" width="640" height="560" aria-label="משמאל יד שמחזיקה קצה של חבל. החבל עושה גלים — הרים ועמקים — עד הקיר מימין. מעל הגל הראשון חץ כפול שמראה את אורך הגל. למטה סרגל של 6 מטר: הדרך שהגל עובר בשנייה. כשמנענעים מהר יותר, נכנסים יותר גלים, וכל גל קצר יותר"></canvas>
+    <div class="controls">
+      <label>כמה פעמים מנענעים בשנייה
+        <input type="range" id="wvF" min="1" max="6" step="1" value="1" oninput="wvSet()" aria-label="נענועים בשנייה" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">נענועים בשנייה: <b id="wvOutF">?</b></div>
+      <div class="readout">אורך גל: <b id="wvOutL">?</b></div>
+      <div class="readout">מהירות: <b id="wvOutV">?</b></div>
+    </div>
+    <p class="cap" id="wvMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="wvReveal" hidden><span class="hand">!</span><p><b>קצרים יותר!</b> הגל רץ תמיד <span class="num">6</span> מטר בשנייה. אם מנענעים פעמיים בשנייה, נכנסים בששת המטרים האלה שני גלים, וכל אחד ארוך <span class="num">3</span> מטר. שלוש פעמים — שלושה גלים של <span class="num">2</span> מטר. תמיד: <span class="math">נענועים בשנייה × אורך גל = מהירות</span>, למשל <span class="math">3 × 2 = 6</span>. זה החוק הכי חשוב של היום — והוא עובד גם על אור.</p></div>
+
+  <div id="wvAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>תחשבו על רכבת שנוסעת תמיד באותה מהירות: אם הקרונות קצרים, עוברים מולכם הרבה קרונות בכל שנייה; אם הם ארוכים — מעט. <b>גל קצר — הרבה גלים בשנייה. גל ארוך — מעט.</b> יודעים כמה גלים עוברים בשנייה, מודדים כמה ארוך גל אחד — ומקבלים את המהירות. זה כל הטריק של השוקולד!</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>למספר הנענועים בשנייה קוראים <b>תדירות</b>, ומודדים אותה ב<b>הרץ</b>: <span class="num">1</span> הרץ הוא גל אחד בשנייה. הנוסחה היא <span class="math">מהירות = תדירות × אורך גל</span>. באור, המהירות קבועה: כמעט <span class="num">300,000</span> קילומטר בשנייה. לכן כל צבע של אור, וכל סוג של גל, נבדל רק בתדירות ובאורך הגל: גלי רדיו ארוכים כמו בניין, גלי מיקרו באורך של כף יד, ואור שאנחנו רואים — קצר פי מאות אלפים.</p>
+    <p>במיקרוגל, המגנטרון "מנענע" את הגל <span class="num">2,450,000,000</span> פעמים בשנייה — <span class="num">2.45</span> גיגה־הרץ. המספר הזה כתוב על מדבקה בגב של כמעט כל מיקרוגל בבית. אם נמדוד את אורך הגל — נדע את מהירות האור.</p>
+  </div>
+
+  <div class="q qc" id="beatQ"></div>
+  </div>
+  <p class="small" id="hint2" style="text-align:center">כדי להמשיך, נחשו, ונסו לפחות שלוש מהירויות נענוע.</p>
+  <div class="next"><button class="btn" id="next2" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 3 · INSIDE THE MICROWAVE (interactive 2) -->
+<section class="step" data-step="3">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">3</span></div>
+  <h2>למה יש במיקרוגל צלחת מסתובבת?</h2>
+  <p>הדפנות של המיקרוגל עשויות מתכת, ומתכת מחזירה גלי מיקרו כמו שמראה מחזירה אור. הגלים קופצים הלוך ושוב בתוך התנור ונפגשים עם עצמם. במקומות מסוימים הם מחזקים זה את זה — שם חם מאוד. ובמקומות אחרים הם מבטלים זה את זה — שם כמעט לא מתחמם כלום. מדענים קוראים לזה <b>גל עומד</b>.</p>
+
+  <!-- ===== INTERACTIVE 2 — בתוך המיקרוגל ===== -->
+  <div class="panel instrument">
+    <h3>חפיסה בתוך התנור</h3>
+    <p class="cap">בציור: מיקרוגל מלמעלה, ובתוכו חפיסת שוקולד ארוכה. הקו הכתום מעל החפיסה הוא הגל: הוא מתנדנד כל הזמן בין הקו המלא לקו המקווקו. איפה שהוא מתנדנד הכי חזק — בכל פסגה ובכל עמק — חם. בחרו אם הצלחת מסתובבת, והזיזו את הזמן. נחשו קודם: <b>בלי הצלחת המסתובבת</b>, איך השוקולד יימס?</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="ovP0" onclick="ovPredict(0)">בכל מקום באותה מידה</button>
+        <button id="ovP1" onclick="ovPredict(1)">בכתמים, עם רווחים</button>
+        <button id="ovP2" onclick="ovPredict(2)">הוא לא יימס</button>
+      </div>
+    </div>
+    <canvas role="img" id="ovCv" width="640" height="560" aria-label="מיקרוגל מלמעלה: קופסה אפורה, ובתוכה חפיסת שוקולד חומה ארוכה. מעל החפיסה קו כתום גלי — הגל, עם פסגות ועמקים לסירוגין. כשהצלחת לא מסתובבת, נוצרים על החפיסה כתמים בהירים של שוקולד נמס, מתחת לכל פסגה ולכל עמק. כשהצלחת מסתובבת, כל החפיסה מתרככת לאט ובאופן שווה"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="הצלחת">
+        <button id="ovT0" onclick="ovTurn(0)">צלחת מסתובבת</button>
+        <button id="ovT1" onclick="ovTurn(1)">בלי סיבוב</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>שניות בתנור
+        <input type="range" id="ovS" min="0" max="30" step="5" value="0" oninput="ovSet()" aria-label="שניות בתנור" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">זמן: <b id="ovOutT">?</b></div>
+      <div class="readout">כתמים נמסים: <b id="ovOutN">?</b></div>
+      <div class="readout">רווח בין כתמים: <b id="ovOutD">?</b></div>
+    </div>
+    <p class="cap" id="ovMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="ovReveal" hidden><span class="hand">!</span><p><b>בכתמים, עם רווחים!</b> בלי סיבוב, השוקולד נמס רק במקומות החמים של הגל העומד, ובין הכתמים הוא נשאר קשה. הכתמים יוצאים במרחקים שווים: כ־<span class="num">6</span> סנטימטר זה מזה. בגלל זה יש במיקרוגל צלחת מסתובבת — היא מעבירה כל חתיכה של אוכל דרך המקומות החמים והקרים, וכך הכול מתחמם יותר שווה. ובשביל הניסוי שלנו — דווקא מוציאים אותה.</p></div>
+
+  <div id="ovAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>דמיינו קפיצה על טרמפולינה עם חבר או חברה: אם קופצים ביחד, לפעמים עולים גבוה במיוחד, ולפעמים הקפיצות "נבלעות". הגלים בתוך המיקרוגל עושים אותו דבר: במקום אחד הם מתחזקים, ובמקום אחר נבלעים. הכתמים הנמסים הם המקומות שבהם הגלים חזקים. והחשוב ביותר: <b>המרחק בין שני כתמים הוא בדיוק חצי מאורך הגל.</b> אז אם נמדוד אותו — ונכפיל בשתיים — נדע כמה ארוך גל אחד.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>בגל עומד יש <b>צמתים</b> — נקודות שבהן הגל תמיד אפס — ו<b>בטנים</b>, שבהן הוא מתנדנד הכי חזק. מבטן לבטן יש בדיוק <b>חצי אורך גל</b>, כי הגל עולה לפסגה ויורד לעמק, ובשני המקרים השוקולד מתחמם. במיקרוגל של <span class="num">2.45</span> גיגה־הרץ אורך הגל הוא כ־<span class="num">12.2</span> סנטימטר, ולכן הכתמים רחוקים כ־<span class="num">6.1</span> סנטימטר זה מזה.</p>
+    <p>במציאות הגלים קופצים בשלושה כיוונים, והכתמים יוצאים לפעמים עקומים — לכן מודדים כמה מרווחים ולוקחים ממוצע.</p>
+  </div>
+
+  <div class="q qc" id="frameQ"></div>
+  </div>
+  <p class="small" id="hint3" style="text-align:center">כדי להמשיך, נחשו, נסו את שני מצבי הצלחת, וחממו לפחות <span class="num">15</span> שניות בלי סיבוב.</p>
+  <div class="next"><button class="btn" id="next3" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 4 · MEASURE THE SPEED OF LIGHT (interactive 3) -->
+<section class="step" data-step="4">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">4</span></div>
+  <h2>מודדים את מהירות האור</h2>
+  <p>הוצאנו את השוקולד מהתנור, ועליו כתמים נמסים. עכשיו מגיע החלק של המדענים: מודדים בסרגל את המרחק בין שני כתמים שכנים, מכפילים בשתיים כדי לקבל את אורך הגל, וכופלים במספר מהמדבקה שבגב התנור.</p>
+
+  <!-- ===== INTERACTIVE 3 — הסרגל ===== -->
+  <div class="panel instrument">
+    <h3>הסרגל והחפיסה</h3>
+    <p class="cap">בציור: החפיסה מקרוב, עם שני כתמים נמסים, וסרגל מתחתיה. הסמן האדום כבר עומד במרכז של הכתם הראשון. הזיזו את הסמן הכחול עד המרכז של הכתם השני. נחשו קודם: המהירות שתצא מהחשבון תהיה כמו של...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="rlP0" onclick="rlPredict(0)">מכונית</button>
+        <button id="rlP1" onclick="rlPredict(1)">מטוס סילון</button>
+        <button id="rlP2" onclick="rlPredict(2)">האור</button>
+      </div>
+    </div>
+    <canvas role="img" id="rlCv" width="640" height="560" aria-label="חפיסת שוקולד חומה גדולה, ועליה שני כתמים עגולים בהירים של שוקולד נמס. מתחת לחפיסה סרגל בסנטימטרים, מ־0 עד 16. סמן אדום עומד מתחת למרכז הכתם השמאלי, וסמן כחול זז לאורך הסרגל. בין הסמנים חץ כפול עם המרחק בסנטימטרים"></canvas>
+    <div class="controls">
+      <label>הסמן הכחול (סנטימטר)
+        <input type="range" id="rlX" min="4" max="15" step="0.1" value="5" oninput="rlSet()" aria-label="מיקום הסמן הכחול" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">המרחק: <b id="rlOutD">?</b></div>
+      <div class="readout">אורך הגל: <b id="rlOutL">?</b></div>
+      <div class="readout">המהירות: <b id="rlOutV">?</b></div>
+    </div>
+    <p class="cap" id="rlMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="rlReveal" hidden><span class="hand">!</span><p><b>האור!</b> המרחק בין הכתמים הוא <span class="num">6.1</span> סנטימטר, אז אורך הגל הוא <span class="math">2 × 6.1 = 12.2</span> סנטימטר, כלומר <span class="num">0.122</span> מטר. ועכשיו: <span class="math">0.122 × 2,450,000,000 = 298,900,000</span> מטר בשנייה — כמעט <span class="num">300,000</span> קילומטר <b>בכל שנייה</b>. הערך המדויק הוא <span class="num">299,792</span> קילומטר בשנייה, אז טעינו בפחות מאחוז אחד — עם שוקולד וסרגל! ומאחר שאור מקיף את כדור הארץ ב־<span class="num">40,000</span> קילומטר, בשנייה אחת הוא היה מספיק כשבע וחצי הקפות.</p></div>
+
+  <div id="rlAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>איך מספר ענק יוצא מכתמים קטנים? הגל מתנדנד <span class="num">2,450,000,000</span> פעמים בשנייה — שני מיליארד וחצי! כל נדנוד מתקדם רק <span class="num">12</span> סנטימטר, אבל מיליארדי צעדים קטנים בשנייה הם מרחק עצום — כמעט כל הדרך מכאן לירח.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>שימו לב ליחידות: את אורך הגל חייבים להפוך למטרים לפני הכפל, אחרת יוצאת תוצאה במאה פעמים גדולה מדי. <span class="math">12.2 ס״מ = 0.122 מ׳</span>, והתוצאה יוצאת במטרים לשנייה. כדי לעבור לקילומטרים בשנייה מחלקים ב־<span class="num">1,000</span>.</p>
+    <p>וכמה הניסוי מדויק? טעות של מילימטר אחד במדידת המרחק — <span class="num">6.0</span> במקום <span class="num">6.1</span> — משנה את התוצאה בכ־<span class="num">5,000</span> קילומטר בשנייה. זה פחות משני אחוזים: לא רע בכלל למטבח. מדענים אמיתיים תמיד שואלים "בכמה אפשר לטעות?" — ולא רק "מה יצא?".</p>
+  </div>
+
+  <div class="q qc" id="lineQ"></div>
+  </div>
+  <p class="small" id="hint4" style="text-align:center">כדי להמשיך, נחשו, והביאו את הסמן הכחול בדיוק למרכז הכתם השני.</p>
+  <div class="next"><button class="btn" id="next4" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 5 · THE DEEP DIVE: HOW MICROWAVES HEAT + challenge -->
+<section class="step" data-step="5">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">5</span></div>
+  <h2>איך גל בלתי נראה מחמם אוכל?</h2>
+  <p>בכל אוכל יש מים, ולמולקולה של מים יש צד אחד קצת חיובי וצד אחד קצת שלילי, כמו מגנט קטנטן. הגל במיקרוגל הוא שדה חשמלי שמתהפך הלוך ושוב מיליארדי פעמים בשנייה, והמולקולות מנסות להסתובב אחריו כל הזמן. כשהן מסתובבות, הן מתחככות ונתקלות בשכנות — <b>והחיכוך הזה הוא חום</b>.</p>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>שפשפו את כפות הידיים מהר — הן מתחממות. במיקרוגל, מיליארדי מולקולות "משתפשפות" ככה בתוך האוכל עצמו, ולכן הוא מתחמם מהר מבפנים.</p>
+    <p>ולמה גלי המיקרו לא יוצאים מהתנור? בדלת יש רשת מתכת עם חורים קטנטנים. הגל ארוך הרבה יותר מהחורים ולא עובר דרכם — אבל האור, שהגל שלו קצרצר, עובר, ולכן רואים את האוכל. וכשפותחים את הדלת, התנור נכבה והגלים נעלמים מיד, כמו אור כשמכבים מנורה.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>המנגנון.</b> מולקולת מים היא <b>קוטבית</b>: לחמצן יש מטען שלילי חלקי, ולמימנים — חיובי חלקי. השדה החשמלי של הגל מתהפך <span class="num">2.45</span> מיליארד פעמים בשנייה, והמולקולות מנסות להתיישר לפיו בכל פעם. התנועה המסודרת הזאת מתפזרת להתנגשויות אקראיות עם השכנות — וזה בדיוק חום. לא רק מים: גם סוכרים ושומנים נענים, אם כי פחות טוב.</p>
+    <p><b>מיתוס נפוץ.</b> אולי שמעתם ש־<span class="num">2.45</span> גיגה־הרץ הוא "התדר המיוחד של המים". זה לא נכון: המים בולעים טוב טווח רחב של תדרים. את התדר הזה בחרו בעיקר בגלל חוקים שקבעו אילו תדרים מותר לתנורים להשתמש בהם, ובגלל שהוא חודר כמה סנטימטרים לתוך האוכל — לא נבלע כולו בשכבה החיצונית. אגב, אותו "אזור" של תדרים משמש גם את הוויי־פיי בבית.</p>
+    <p><b>החשבון המלא.</b> <span class="math">אורך גל = 2 × רווח בין כתמים</span>, ואז <span class="math">מהירות = תדירות × אורך גל</span>. עם <span class="num">6.1</span> סנטימטר: <span class="math">2.45 × 10⁹ × 0.122 ≈ 3 × 10⁸</span> מטר בשנייה.</p>
+
+    <div class="panel challenge">
+      <h3>אתגר <span data-level="standard">(לא חובה — למי שרוצה עוד)</span><span data-push="ontrack">— <span data-kidname></span>, מומלץ בשבילך</span><span data-level="advanced">— <span data-kidname></span>, זה בשבילך</span></h3>
+      <p><b><span class="num">1</span>. שאלה כמותית:</b> במפעלי מזון יש תנורי מיקרוגל ענקיים שעובדים בתדר נמוך יותר: <span class="num">915</span> מגה־הרץ, כלומר <span class="num">915,000,000</span> פעמים בשנייה. מכניסים לתנור כזה פס שוקולד ארוך מאוד, בלי סיבוב, והכתמים הנמסים יוצאים במרחק <span class="num">16.2</span> סנטימטר זה מזה. (א) איזו מהירות של אור יוצאת מהמדידה, ב<b>קילומטרים בשנייה</b>? (ב) בכמה <b>אחוזים</b> המדידה רחוקה מ־<span class="num">300,000</span> קילומטר בשנייה? עגלו לאחוז שלם.</p>
+      <div class="controls">
+        <label>(א) ק״מ בשנייה <input type="number" id="chalA" inputmode="decimal" step="any" placeholder="?"></label>
+        <label>(ב) אחוזים <input type="number" id="chalB" inputmode="decimal" step="any" placeholder="?"></label>
+        <button class="btn small" onclick="checkChallenge()">בדקו</button>
+      </div>
+      <div class="fb" id="chalFb"></div>
+      <p style="margin-top:14px"><b><span class="num">2</span>. שאלה למחשבה:</b> בניסוי במטבח, במקום למדוד בין שני כתמים שכנים, מישהו מדד מהמרכז של הכתם <b>הראשון</b> עד המרכז של הכתם <b>הרביעי</b>, וחילק את התוצאה. למה זו שיטה חכמה יותר? ובמה צריך לחלק — ב־<span class="num">3</span> או ב־<span class="num">4</span>? מה יקרה למהירות אם יחלקו במספר הלא נכון?</p>
+      <details><summary>רמז</summary><p>ציירו ארבע נקודות בשורה. כמה רווחים יש ביניהן? ונניח שהסרגל טועה במילימטר אחד בכל מדידה — מה קורה לטעות הזאת כשמחלקים אותה בין כמה רווחים?</p></details>
+      <details><summary>התשובה</summary><p>בין ארבעה כתמים יש רק <b>שלושה</b> רווחים, ולכן מחלקים ב־<span class="num">3</span>. השיטה חכמה כי הטעות של הסרגל — מילימטר בערך בכל קצה — מתחלקת עכשיו בין שלושה רווחים, ולכן הטעות בכל רווח קטנה פי <span class="num">3</span>. וגם אם הכתמים לא בדיוק במרחקים שווים, מקבלים ממוצע. מי שמחלק ב־<span class="num">4</span> בטעות מקבל רווח קטן מדי ברבע, ומהירות קטנה ברבע: בערך <span class="num">225,000</span> במקום <span class="num">300,000</span> קילומטר בשנייה. לטעות הזאת קוראים "בעיית עמודי הגדר": בגדר עם ארבעה עמודים יש שלושה קטעים.</p></details>
+    </div>
+  </div>
+
+  <div class="q qc" id="deepQ"></div>
+  <p class="small" id="hint5" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next5" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 6 · TRY AT HOME (shared) -->
+<section class="step" data-step="6">
+  <div class="ch"><span class="stick"></span>לנסות בבית</div>
+  <h2>לנסות בבית: השוקולד, המדבקה והסרגל</h2>
+  <p>את הניסוי הזה עושים <b>רק עם מבוגר</b>: שוקולד מתחמם מהר מאוד, לא מכניסים לתנור מתכת או נייר כסף, ואף פעם לא מפעילים מיקרוגל ריק. בסוף מחזירים את הצלחת המסתובבת — ואוכלים את התוצאה.</p>
+
+  <div class="panel">
+    <h3>חלק א׳ — הכתמים (<span class="num">5</span> דקות)</h3>
+    <p>צריך: חפיסת שוקולד שטוחה וארוכה (בלי עטיפה, ובלי שום נייר כסף!), צלחת שמתאימה למיקרוגל, וסרגל. מוציאים מהתנור את הצלחת המסתובבת, כדי שהשוקולד לא יזוז. אם יש באמצע ציר שמסתובב, הופכים עליו צלחת או מניחים את הצלחת לידו. שמים את השוקולד על הצלחת, ומחממים <span class="num">15</span> עד <span class="num">20</span> שניות. מסתכלים. אם עוד לא רואים כתמים מבריקים ורכים — עוד <span class="num">5</span> שניות, ושוב מסתכלים.</p>
+    <details><summary>מה אמור לקרות?</summary><p>בכמה מקומות השוקולד מתחיל להבריק ולהתרכך, ובין המקומות האלה הוא נשאר קשה. אם עוצרים מוקדם, הכתמים קטנים וקל למדוד את המרכז שלהם; אם מחכים יותר מדי, הכול נמס. ואם אין כתמים — הזיזו את החפיסה למקום אחר בתנור.</p></details>
+  </div>
+
+  <div class="panel">
+    <h3>חלק ב׳ — המדבקה (<span class="num">2</span> דקות)</h3>
+    <p>חפשו על המדבקה בגב המיקרוגל מספר עם <b>MHz</b> או <b>GHz</b>. מודדים את המרחק בין מרכזי שני כתמים שכנים, ומחשבים כמו בפרק <span class="num">4</span>.</p>
+    <details><summary>מה אמור לקרות?</summary><p>כמעט בכל מיקרוגל ביתי כתוב <span class="num">2450</span> MHz — אותו מספר בזכרון יעקב, בניו יורק ובטוקיו. יוצא בסביבות <span class="num">300,000</span> קילומטר בשנייה; גם <span class="num">270,000</span> או <span class="num">320,000</span> הם ניסוי מצוין.</p></details>
+  </div>
+
+  <div class="next"><button class="btn" onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 7 · THE BIG PICTURE: RØMER AND IO (interactive 4) -->
+<section class="step" data-step="7">
+  <div class="ch"><span class="stick"></span>התמונה הגדולה</div>
+  <h2>הירח של צדק שאיחר — והאיש שהבין למה</h2>
+  <p>במשך אלפי שנים אנשים חשבו שהאור מגיע מיד, בלי שום זמן. ב־<span class="num">1676</span> אסטרונום דני בשם <b>אולה רומר</b> הוכיח שזה לא נכון — בלי שוקולד ובלי מיקרוגל, רק עם טלסקופ, שעון וסבלנות. הוא עקב אחרי <b>איו</b>, ירח קטן של כוכב הלכת צדק, שנעלם כמעט כל יומיים בצל של צדק.</p>
+
+  <!-- ===== INTERACTIVE 4 — רומר ואיו ===== -->
+  <div class="panel instrument">
+    <h3>האיחור של איו</h3>
+    <p class="cap">בציור: השמש באמצע, כדור הארץ סביבה, וצדק עם הירח איו בצד. הקו הצהוב הוא האור שיוצא מאיו אל הטלסקופ בכדור הארץ. הזיזו את כדור הארץ במסלול. (הציור לא בקנה מידה.) נחשו קודם: כשכדור הארץ <b>רחוק</b> מצדק, את ההיעלמות של איו רואים...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="rmP0" onclick="rmPredict(0)">מוקדם יותר</button>
+        <button id="rmP1" onclick="rmPredict(1)">מאוחר יותר</button>
+        <button id="rmP2" onclick="rmPredict(2)">בדיוק בזמן</button>
+      </div>
+    </div>
+    <canvas role="img" id="rmCv" width="640" height="560" aria-label="שמש צהובה במרכז, ומסביבה מעגל — המסלול של כדור הארץ. כדור הארץ הכחול זז על המעגל. משמאל צדק הגדול והכתום, ולידו נקודה קטנה — הירח איו. קו צהוב מקווקו יוצא מאיו אל כדור הארץ. כשכדור הארץ בצד הרחוק של השמש, הקו ארוך הרבה יותר, ושעון מראה איחור של כ־16 דקות"></canvas>
+    <div class="controls">
+      <label>איפה כדור הארץ במסלול (משמאל — קרוב לצדק, מימין — רחוק ממנו)
+        <input type="range" id="rmA" min="0" max="180" step="15" value="0" oninput="rmSet()" aria-label="מיקום כדור הארץ" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">דרך נוספת לאור: <b id="rmOutD">?</b></div>
+      <div class="readout">איחור: <b id="rmOutT">?</b></div>
+    </div>
+    <p class="cap" id="rmMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="rmReveal" hidden><span class="hand">!</span><p><b>מאוחר יותר!</b> כשכדור הארץ בצד הרחוק של המסלול, האור מאיו צריך לעבור עוד כ־<span class="num">300</span> מיליון קילומטר — כל הרוחב של המסלול שלנו. רומר ראה שההיעלמויות של איו "מאחרות" כשאנחנו מתרחקים מצדק, ו"מקדימות" כשאנחנו מתקרבים. הוא הבין שהאיחור הוא הזמן שהאור צריך כדי לעבור את הדרך הנוספת. הוא העריך כ־<span class="num">22</span> דקות; היום אנחנו יודעים שזה קצת פחות מ־<span class="num">17</span> דקות. השעונים של אז פשוט לא היו מדויקים מספיק — אבל הרעיון היה נכון לגמרי.</p></div>
+
+  <div id="rmAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p><b>מה למדנו היום:</b> שוקולד שנמס בכיס הוליד את המיקרוגל. בתוך המיקרוגל הגלים יוצרים מקומות חמים במרחקים שווים, ולכן השוקולד נמס בכתמים — במרחק חצי גל. כופלים בשתיים, כופלים במספר מהמדבקה — ויוצאת מהירות האור. ורומר גילה אותה, לפני יותר מ־<span class="num">300</span> שנה, בזכות ירח שאיחר. שאלה לחקור: למה בסופת ברקים רואים את הברק לפני ששומעים את הרעם?</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>שתי דרכים, מהירות אחת.</b> רומר מדד <b>מרחק ענק וזמן גדול</b>: כ־<span class="num">300</span> מיליון קילומטר בכ־<span class="num">1,000</span> שניות, <span class="math">300,000,000 ÷ 1,000 = 300,000</span> קילומטר בשנייה. השוקולד מודד <b>מרחק זעיר ותדירות ענקית</b>: <span class="math">0.122 × 2,450,000,000 ≈ 300,000,000</span> מטר בשנייה. שתי השיטות נשענות על אותה נוסחה, <span class="math">מהירות = דרך ÷ זמן</span>, כי תדירות היא בעצם "כמה גלים בשנייה". ההיסטוריה, האסטרונומיה, המתמטיקה והפיזיקה נפגשות כאן בחפיסת שוקולד אחת. שאלה לחקור: אם אור כל כך מהיר, למה תשובה מרובר על מאדים מגיעה אלינו רק אחרי כמה דקות?</p>
+  </div>
+  </div>
+
+  <p class="small" id="hint7" style="text-align:center">כדי להמשיך, נחשו, נסו לפחות שלושה מקומות במסלול — וגם את הצד הרחוק ביותר.</p>
+  <div class="next"><button class="btn" id="next7" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 8 · CONNECTIONS + BONUS -->
+<section class="step" data-step="8">
+  <div class="ch"><span class="stick"></span>החיבורים</div>
+  <h2>איפה עוד פוגשים את מהירות האור?</h2>
+  <div class="grid2">
+    <div class="tile"><div class="dom">חלל</div><h3>האור הישן של השמש</h3><p>האור מהשמש מגיע אלינו אחרי כ־<span class="num">8</span> דקות ו־<span class="num">20</span> שניות — השמש שאתם רואים היא השמש של לפני שמונה דקות. מהירח: כשנייה ורבע.</p></div>
+    <div class="tile"><div class="dom">ישראל · גאוגרפיה</div><h3>ממטולה לאילת</h3><p>ממטולה עד אילת יש בקו ישר כ־<span class="num">420</span> קילומטר — יותר מחמש שעות במכונית. אור עובר את כל ישראל בפחות משתי אלפיות שנייה, ובשנייה אחת היה עושה את הדרך יותר מ־<span class="num">700</span> פעמים.</p></div>
+    <div class="tile" data-track="older"><div class="dom">טכנולוגיה</div><h3>המיקרוגל והוויי־פיי</h3><p>הנתב בבית משדר הרבה פעמים בתדרים של <span class="num">2.4</span> גיגה־הרץ — שכנים קרובים מאוד של המיקרוגל. מיקרוגל שעובד יכול "לדלוף" מעט גלים ולהפריע לוויי־פיי שקרוב אליו. הנזילה קטנה מאוד ולא מסוכנת לגוף, אבל מספיקה כדי לבלבל סרטון שנטען.</p></div>
+    <div class="tile" data-track="older"><div class="dom">היסטוריה</div><h3>המראות על ההרים</h3><p>הפיזיקאי אלברט מייקלסון מדד את מהירות האור בעזרת מראה מסתובבת, ושלח אור בין שני הרים בקליפורניה, במרחק של כ־<span class="num">35</span> קילומטר. ב־<span class="num">1907</span> הוא היה האמריקאי הראשון שזכה בפרס נובל במדעים. היום מהירות האור כבר לא נמדדת בכלל — היא <b>קבועה בהגדרה</b>: <span class="num">299,792,458</span> מטר בשנייה, ולפיה מגדירים מה זה מטר.</p></div>
+  </div>
+
+  <details class="bonus" id="giantBox">
+    <summary>בונוס (<span class="num">2</span> דקות): למה אוכל קפוא מפשיר במיקרוגל בצורה כל כך לא שווה?</summary>
+    <p>שמתם לב שכשמפשירים במיקרוגל, חלק מהאוכל כבר רותח וחלק עדיין קפוא? יש לזה סיבה מפתיעה.</p>
+    <details><summary>התשובה</summary>
+      <p>בקרח, המולקולות של המים תפוסות במבנה קשיח, כמו ילדים שמחזיקים ידיים במעגל. הן כמעט לא יכולות להסתובב אחרי הגל — ולכן קרח מתחמם במיקרוגל לאט מאוד. אבל ברגע שפינה קטנה נמסה, המים הנוזליים שם בולעים את הגלים הרבה יותר טוב, מתחממים עוד יותר — וממשיכים "לגנוב" את האנרגיה. כך נוצרים איים רותחים בתוך אוכל קפוא. בגלל זה יש במיקרוגל מצב הפשרה מיוחד: הוא עובד בהפסקות, כדי לתת לחום זמן להתפזר.</p>
+    </details>
+  </details>
+
+  <div class="next"><button class="btn" onclick="next()">למבחן! ←</button></div>
+</section>
+
+<!-- 9 · TEST -->
+<section class="step" data-step="9">
+  <div class="ch"><span class="stick"></span>המבחן</div>
+  <h2>בואו נראה מה נשאר בראש</h2>
+  <p>ארבע שאלות, סידור אחד, חישוב אחד — ובסוף אתם המורים. על כל שאלה תקבלו מיד הסבר.</p>
+
+  <div id="mcqs"></div>
+
+  <div class="q">
+    <div class="qt">סדרו את שלבי הניסוי לפי הסדר, מהראשון לאחרון. לחצו על הכרטיסים לפי הסדר (לחיצה נוספת מבטלת):</div>
+    <div class="order" id="order"></div>
+    <div class="controls" style="margin-top:12px">
+      <button class="btn small" id="orderCheck" onclick="checkOrder()" disabled>בדקו את הסדר</button>
+      <button class="btn small ghost" onclick="resetOrder()">מהתחלה</button>
+    </div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+
+  <div class="q" data-track="younger">
+    <div class="qt">חישוב: בניסוי, הכתמים הנמסים יצאו במרחק <span class="num">6</span> סנטימטר זה מזה. גל שלם ארוך <b>פי שניים</b> מהמרחק בין הכתמים. המיקרוגל רחב <span class="num">36</span> סנטימטר. כמה גלים שלמים נכנסים לאורך הרוחב של התנור?</div>
+    <div class="controls"><label>גלים <input type="number" id="numYounger" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('younger')">בדקו</button></div>
+    <div class="fb" id="numFbYounger"></div>
+  </div>
+  <div class="q" data-track="older" data-level="advanced">
+    <div class="qt">חישוב: בניסוי אחר הכתמים יצאו במרחק <span class="num">6.3</span> סנטימטר זה מזה, והתדירות היא <span class="num">2,450,000,000</span> פעמים בשנייה. (א) איזו מהירות של אור יוצאת, ב<b>קילומטרים בשנייה</b>? (ב) השמש רחוקה מאיתנו <span class="num">150,000,000</span> קילומטר. לפי המהירות שמצאתם ב־(א), כמה <b>שניות</b> לוקח לאור להגיע מהשמש אלינו? (<span class="math">זמן = דרך ÷ מהירות</span>; מותר מחשבון.) עגלו לשנייה שלמה.</div>
+    <div class="controls"><label>(א) ק״מ בשנייה <input type="number" id="numAdvR" inputmode="decimal" step="any" placeholder="?"></label><label>(ב) שניות <input type="number" id="numAdv" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('adv')">בדקו</button></div>
+    <div class="fb" id="numFbAdv"></div>
+  </div>
+  <div class="q" data-track="older" data-level="standard">
+    <div class="qt">חישוב: הכתמים יצאו במרחק <span class="num">6</span> סנטימטר זה מזה, והתדירות היא <span class="num">2,450,000,000</span> פעמים בשנייה. איזו מהירות של אור יוצאת, ב<b>קילומטרים בשנייה</b>? (רמז: קודם אורך הגל, ואז במטרים.)</div>
+    <div class="controls"><label>ק״מ בשנייה <input type="number" id="numOlder" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('older')">בדקו</button></div>
+    <div class="fb" id="numFbOlder"></div>
+  </div>
+
+  <div class="q">
+    <div class="qt">עכשיו אתם המורים. הסבירו לחבר או לחברה, ב־<span class="math">3–4</span> משפטים: <b>איך אפשר למדוד את מהירות האור בעזרת חפיסת שוקולד ומיקרוגל?</b> אפשר להקליד — או ללחוץ על המיקרופון ולדבר.</div>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <textarea id="explain" placeholder="מוציאים את הצלחת המסתובבת כי..."></textarea>
+      <button class="mic" id="micBtn" onclick="toggleDictation()" title="הקלטה בעברית" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <p class="small" id="micMsg" style="margin:8px 0 0"></p>
+    <div class="controls"><button class="btn small" id="explainBtn" onclick="gradeExplain()">בדקו את ההסבר שלי</button></div>
+    <div class="fb" id="explainFb"></div>
+  </div>
+
+  <p class="small" data-track="older">תזכורת: האתגר שבפרק <span class="num">5</span> שווה שתי נקודות ותג. אפשר לחזור אליו גם אחרי המבחן.</p>
+  <div class="next"><button class="btn" id="finishBtn" onclick="finish()">סיימתי — לתוצאות ←</button></div>
+</section>
+<section class="step" data-step="10">
+  <div class="ch"><span class="stick"></span>הסיכום</div>
+  <h2 id="resTitle">כל הכבוד!</h2>
+  <div class="panel">
+    <div class="score">
+      <div class="ring" id="ring" style="--p:0"><b class="num" id="ringTxt"><span class="num">0</span></b></div>
+      <div style="flex:1;min-width:220px">
+        <p id="resLine" style="font-size:1.15rem"></p>
+        <p class="small" id="resDetail"></p>
+        <div class="small">מד הוואו</div>
+        <div class="meter"><i id="wowMeter"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vault" id="vault">
+    <div class="lock" id="vaultLock" aria-hidden="true">🔒</div>
+    <h3 id="vaultTitle">הסיסמה הסודית של היום</h3>
+    <div id="vaultBody"></div>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>הנקודות שלי</h3>
+      <p style="margin:0"><b class="num" id="xpToday">+<span class="num">0</span></b> XP היום</p>
+      <p class="small" id="xpDetail" style="margin:4px 0 0"></p>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <p class="small" id="xpLevel" style="margin:6px 0 0"></p>
+    </div>
+    <div class="panel">
+      <h3>הרצף שלי</h3>
+      <p style="margin:0" id="streakLine"></p>
+      <div class="streakrow" id="streakRow"></div>
+      <p class="small" id="streakNext" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 id="badgesTitle">תגים שזכית בהם היום</h3>
+    <div class="badges" id="badges"></div>
+    <p class="small" id="badgeNone" style="margin:8px 0 0"></p>
+    <div data-wow="progress"></div>
+  </div>
+
+  <div class="panel">
+    <h3>הניחוש מול המציאות</h3>
+    <p id="resGuess" style="margin:0"></p>
+  </div>
+  <div class="panel">
+  <div class="panel">
+    <h3><span class="num">3</span> דברים לספר בארוחת ערב</h3>
+    <p style="margin:0"><span class="num">1</span>. את המיקרוגל המציא מהנדס שלא סיים בית ספר יסודי — אחרי ששוקולד נמס לו בכיס ליד מכשיר מכ״ם. אחר כך הוא פוצץ שם פופקורן, וגם ביצה.<br>
+    <span class="num">2</span>. אם מוציאים מהמיקרוגל את הצלחת המסתובבת, שוקולד נמס בכתמים במרחקים שווים — כ־<span class="num">6</span> סנטימטר. זה חצי מאורך הגל.<br>
+    <span class="num">3</span>. עם המרחק הזה והמספר שעל המדבקה בגב התנור אפשר לחשב את מהירות האור: כמעט <span class="num">300,000</span> קילומטר בשנייה — מספיק כדי להקיף את כדור הארץ שבע וחצי פעמים בשנייה אחת.</p>
+  </div>
+  <div class="controls">
+    <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">שלחו את התוצאה לאבא במייל</a>
+    <button class="btn ghost" onclick="copyResults()">או העתיקו לוואטסאפ</button>
+    <button class="btn ghost small" onclick="restart()">להתחיל מחדש</button>
+    <a class="btn ghost small libLink" href="e/" hidden style="text-decoration:none">כל הגיליונות ›</a>
+  </div>
+
+  <details class="src"><summary>למבוגרים: מקורות ודיוק</summary>
+    <p>פרסי ספנסר והמיקרוגל: APS News, "This Month in Physics History — October 8, 1945: First Patent for Microwave Cooking" (<span class="num">2015</span>) — נולד ב־Howland, Maine ב־<span class="num">1894</span>, אביו מת כשהיה בן <span class="num">18</span> חודשים, עזב את בית הספר כדי לעבוד, למד לבד כאיש קשר בחיל הים ("taught myself while I was standing watch at night"), ניסויי הפופקורן והביצה, תואר דוקטור של כבוד מאוניברסיטת מסצ׳וסטס. Wikipedia, "Percy Spencer" — עבד במפעל מגיל <span class="num">12</span>, העלה את ייצור המגנטרונים "from 100 to 2600 magnetrons per day"; הסיפור על הממתק מתואר שם "According to legend", בלי מקור ראשוני. Lemelson–MIT, "Percy Spencer"; History.com, "Microwave oven is patented" — בקשת פטנט ב־<span class="num">8</span> באוקטובר <span class="num">1945</span>, הפטנט ניתן ב־<span class="num">24</span> בינואר <span class="num">1950</span> (US 2,495,429). ראדאריינג׳ <span class="num">1947</span>: כ־<span class="num">6</span> רגל (כ־<span class="num">1.8</span> מ׳), כ־<span class="num">750</span> ליברות (כ־<span class="num">340</span> ק״ג), כ־<span class="num">5,000</span> דולר (Lemelson נותן <span class="num">3,000</span>; APS נותן <span class="num">1946</span> לשנת היציאה). IEEE Spectrum, "A Brief History of the Microwave Oven" — דגם שולחני של אמאנה ב־<span class="num">1967</span>. המקורות חלוקים על הממתק (חפיסת שוקולד, חטיף בוטנים) ועל השנה (<span class="num">1945</span> או <span class="num">1946</span>); בשיעור נכתב "בסביבות סוף מלחמת העולם השנייה" ונאמר במפורש שיש כמה גרסאות.</p>
+    <p>ניסוי השוקולד: Royal Society of Chemistry, Education in Chemistry, "Measuring the speed of light with chocolate" — להוציא את הצלחת המסתובבת, המרחק בין האזורים הנמסים הוא בערך חצי אורך גל, התדר על לוחית התנור "likely to be 2.45 GHz". The Open University (OpenLearn), "Measure the speed of light with your microwave" — "the melt points on the chocolate are 6cm apart", <span class="math">wave speed = frequency × wavelength</span>, תוצאה של כ־<span class="num">2%</span> מתחת לערך האמיתי. אורך הגל ב־<span class="num">2.45</span> GHz: <span class="math">299,792,458 ÷ 2,450,000,000 ≈ 0.1224</span> מ׳, ומרווח הבטנים כ־<span class="num">6.1</span> ס״מ. הדמיה <span class="num">2</span> היא מודל חד־ממדי פשוט; בתנור אמיתי יש מצבים בשלושה ממדים, ולכן ההמלצה למדוד כמה מרווחים.</p>
+    <p>איך מיקרוגל מחמם: C. Baird, West Texas A&amp;M, "Why are the microwaves in a microwave oven tuned to water?" (<span class="num">2014</span>) — "not tuned to a resonant frequency of water", חימום דיאלקטרי (סיבוב מולקולות קוטביות), גם מולקולות אחרות בולעות; ציטוט של R. Schmitt: התדר נבחר כי הוקצה לתנורים. התדר <span class="num">915</span> MHz לתנורים תעשייתיים — הקצאת ISM מוכרת; אורך הגל בו כ־<span class="num">33</span> ס״מ. רשת הדלת: החורים קטנים בהרבה מאורך הגל. קרח בולע גלי מיקרו פחות טוב ממים נוזליים — הסיבה להפשרה לא אחידה.</p>
+    <p>רומר: Wikipedia, "Rømer's determination of the speed of light" — <span class="num">1676</span>, תזמון ליקויי איו, הערכה של כ־<span class="num">22</span> דקות לקוטר מסלול כדור הארץ; AMNH, "Ole Roemer and the Speed of Light" — "the correct value is 16.7, not 22 minutes", הויגנס עשה את החשבון הראשון (כ־<span class="num">131,000</span> מייל בשנייה). המקורות חלוקים מעט על השנה (RSC: <span class="num">1675</span>) ועל מי המיר לערך במהירות. הדמיה <span class="num">4</span> לא בקנה מידה; האיחור מחושב: יחידה אסטרונומית <span class="num">149.6</span> מיליון ק״מ, צדק ב־<span class="num">5.2</span> יח״א, <span class="math">2 × 149.6 ÷ 299,792 ≈ 998</span> שניות ≈ <span class="num">16.6</span> דקות.</p>
+    <p>חיבורים: אור מהשמש כ־<span class="num">8</span> דקות ו־<span class="num">19</span> שניות, מהירח כ־<span class="num">1.3</span> שניות. מטולה–אילת בקו אווירי כ־<span class="num">418</span> ק״מ (מחושב מקואורדינטות), <span class="math">418 ÷ 299,792 ≈ 0.0014</span> שניות. ויי־פיי ב־<span class="num">2.4</span> GHz ליד מיקרוגל — הפרעה מוכרת. מייקלסון: מדידות <span class="num">1926</span> בין Mount Wilson ל־Mount San Antonio (כ־<span class="num">35</span> ק״מ), נובל בפיזיקה <span class="num">1907</span> — האמריקאי הראשון בפרס נובל במדעים. הגדרת המטר מ־<span class="num">1983</span>: מהירות האור <span class="num">299,792,458</span> מ׳ לשנייה בדיוק. חנוכה <span class="num">2026</span>: <span class="num">7</span> בדצמבר הוא כ״ז בכסלו, היום השלישי של החג.</p>
+  </details>
+</section>
+</main>
+<button class="fab" id="fab" onclick="openChat()" aria-label="שאלו את ארטו"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span><span class="lbl">לא הבנתי? שאלו את ארטו</span></button>
+<section class="chat" id="chat" dir="rtl" lang="he" aria-label="שיחה עם ארטו">
+  <header>
+    <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span>
+    <div><b>ארטו</b><small>הספרן של אלכסנדריה · כאן בשבילכם</small><small class="left" id="artoLeft" hidden></small></div>
+    <button class="x" onclick="closeChat()" aria-label="סגירה">×</button>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="composer">
+    <button class="mic" id="chatMic" onclick="chatDictate()" title="לדבר במקום להקליד" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="chatIn" rows="1" placeholder="מה לא הבנתם? או — מה עוד מסקרן אתכם?"></textarea>
+    <button class="send" id="chatSend" onclick="sendChat()" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+  </div>
+</section>
+</div>
+<div class="gate" id="gate" dir="rtl" lang="he" aria-label="כניסה">
+  <div class="card">
+    <div class="disc" aria-hidden="true"></div>
+    <h2>שורשים וכנפיים</h2>
+    <p>הדף הזה הוא רק <span id="gateNames"></span>. מה סיסמת הכניסה? היא כתובה במייל של שורשים וכנפיים (זו לא הסיסמה הסודית של היום).</p>
+    <form onsubmit="return gateSubmit(event)">
+      <input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="סיסמת כניסה" aria-label="סיסמת כניסה">
+      <button class="btn" type="submit">כניסה</button>
+    </form>
+    <p class="err" id="gateErr"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- edition data (the nightly bot fills these from the parents' ledger) ---------- */
+const EDITION = { n:84, code:'WOW-084', date:'2026-12-07', title:'חפיסת השוקולד שמודדת את מהירות האור — במיקרוגל שבמטבח', parent:'parent@example.com' };
+/* kids: id → name, gender (f), age, grade, which CONTENT TRACK they use ('younger' and 'older' — several kids can share a track), an optional cc for their parent on the completion mail, and an optional level:'advanced' (elements with data-level="advanced" replace their data-level="standard" twins; the assistant and the grader push harder). Track ids are fixed; kids are not. */
+const KIDS = {
+  younger: { name:'יובל', f:false, age:'8–9',   grade:'ג–ד', track:'younger' },
+  older:   { name:'נועה', f:true,  age:'10–11', grade:'ה–ו', track:'older' },
+  // more kids can share a track — e.g. a cousin on the older track whose parent gets a cc of the completion mail,
+  // and an especially strong kid on the ADVANCED level (harder twin of the numeric task, the challenge addressed to them, a pushier assistant/grader):
+  // dani: { name:'דני', f:false, age:'11', grade:'ו', track:'older', cc:'their.parent@example.com', level:'advanced' },
+};
+const STATS = { younger:{ streak:0, best:0, xp:0, badges:[] }, older:{ streak:0, best:0, xp:0, badges:[] } };
+const PW_ENC = '16jXldeQ15sg16jXmdeU154g15PXnNeV16fXldep'; // base64 of the reversed password
+const LEVELS = [ [0,'סקרן','סקרנית'], [150,'חוקר צעיר','חוקרת צעירה'], [400,'מגלה','מגלה'], [800,'מדען','מדענית'], [1500,'פרופסור','פרופסורית'], [2500,'גאון','גאונית'], [4000,'אגדה','אגדה'] ];
+/* public-site access: PROXY.url = the assistant proxy (Vercel Functions; config.proxy_url, ends with /api); PROXY.pwHash = SHA-256 hex of the kids' entrance password (config.gate_pw_hash).
+   Both empty → no gate, ארטו only inside Claude. The gate never shows inside the Claude viewer. */
+/* THE APP (runtime mode): the server prepends `window.RUNTIME = { api, kidToken, edition, profile?, library }` before this fragment.
+   With a kid token the profile is loaded (server-injected or fetched), the kid is picked automatically, there is no picker and no gate,
+   completions are POSTed to the app, and the assistant is the app's own /api/arto (system prompt server-side). Without a token → demo profile. */
+const RT = (typeof window!=='undefined' && window.RUNTIME && typeof window.RUNTIME==='object') ? window.RUNTIME : null;
+const PROXY = RT ? { url: String(RT.api||'/api').replace(/\/+$/,'')+'/arto', pwHash:'', app:true } : { url:'', pwHash:'' };
+/* app level → engine mapping: support→younger track; advanced→data-level=advanced; on_track|advanced→push */
+const GRADES_HE = ['ב','ג','ד','ה','ו','ז','ח'];
+const APP_LEVELS = { support:{level:'standard',push:'none'}, standard:{level:'standard',push:'ontrack'}, advanced:{level:'advanced',push:'advanced'} };   // 'on_track' (legacy) = standard
+const LEVEL_HE = { support:'צריך/ה עזרה', standard:'רגיל', advanced:'מתקדם/ת' };
+function normLevel(l){ return l==='on_track' ? 'standard' : (APP_LEVELS[l] ? l : 'standard'); }
+/* the content track follows the grade (ב–ד → younger, ה–ח → older); 'support' always takes the younger track, 'advanced' always the older one */
+function trackFor(grade, level){ let t = level==='support' ? 'younger' : level==='advanced' ? 'older' : ((()=>{ const gi=GRADES_HE.indexOf(String(grade||'').trim()); return (gi>=0 && gi<=2) ? 'younger' : 'older'; })());
+  /* an edition may ship a single track (or legacy track ids): fall back to what exists in the markup */
+  const avail=[...new Set([...document.querySelectorAll('[data-track]')].map(e=>e.dataset.track))]; if(avail.length && !avail.includes(t)) t = avail.includes('older') ? 'older' : avail[0]; return t; }
+function kidFromProfile(p){ const lv=normLevel(p.level), m=APP_LEVELS[lv]; return { name:p.name, f:!!p.feminine, age:String(p.age||''), grade:String(p.grade||''), track:trackFor(p.grade, lv), level:m.level, push:m.push, appLevel:lv }; }
+function setKids(obj){ Object.keys(KIDS).forEach(k=>delete KIDS[k]); Object.assign(KIDS, obj); }
+if(RT && !RT.kidToken){ /* demo: a guest of either gender, level chosen under the picker */
+  setKids({ guest_m: kidFromProfile({name:'אורח', feminine:false, age:'10', grade:'ה', level:'standard'}), guest_f: kidFromProfile({name:'אורחת', feminine:true, age:'10', grade:'ה', level:'standard'}) });
+  STATS.guest_m = { streak:0, best:0, xp:0, badges:[] }; STATS.guest_f = { streak:0, best:0, xp:0, badges:[] };
+}
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use==='function');   // opened inside Claude (review copy) vs. the public site
+
+/* ---------- state ---------- */
+const S = { kid:null, track:null, started:false, challenge:false, step:0, guess:0, qc:{}, mcq:{}, order:[], orderScore:null, num:null, explain:0, explainText:'', explainGraded:false };
+/* ---------- the app: gamification hooks (keep byte-for-byte; the app serves window.WOW, elsewhere these are no-ops) ---------- */
+const ENGINE_VERSION = '2';
+/* WOW_META — what this edition grows (roots, weights), the collectible card, and a skill tag + difficulty (1–5) per test item. Rewrite it for every new topic; keep the structural item ids. */
+const WOW_META = {
+  v: 1,
+  roots: [ { id:'physics', w:3 }, { id:'math', w:2 }, { id:'history', w:2 }, { id:'space', w:1 }, { id:'engineering', w:1 } ],
+  hero: { name:'השוקולד שמדד את האור', fact:'שוקולד במיקרוגל בלי צלחת מסתובבת נמס בכתמים במרחק חצי גל; מכפילים בשתיים וכופלים בתדירות — ויוצאת מהירות האור.' },
+  items: {
+    'predict':        { skill:'estimation',                 d:2 },
+    'qc:scale':       { skill:'prior-knowledge',            d:1 },
+    'qc:goalQ':       { skill:'history-cause-effect',       d:1 },
+    'qc:beatQ':       { skill:'wave-frequency-wavelength',  d:2 },
+    'qc:frameQ':      { skill:'standing-waves',             d:2 },
+    'qc:lineQ':       { skill:'half-wavelength',            d:2 },
+    'qc:deepQ':       { skill:'microwave-heating',          d:2 },
+    'mcq:shared:0':   { skill:'half-wavelength',            d:1 },
+    'mcq:shared:1':   { skill:'experimental-design',        d:2 },
+    'mcq:shared:2':   { skill:'finite-speed-of-light',      d:2 },
+    'mcq:younger:0':  { skill:'history-cause-effect',       d:1 },
+    'mcq:older:0':    { skill:'inverse-proportion',         d:3 },
+    'order':          { skill:'process-sequencing',         d:2 },
+    'num:younger':    { skill:'double-then-divide',         d:1 },
+    'num:older':      { skill:'units-big-numbers',          d:3 },
+    'num:adv':        { skill:'speed-distance-time',        d:4 },
+    'challenge':      { skill:'percent-error',              d:4 },
+    'explain':        { skill:'mechanism-explanation',      d:4 }
+  }
+};
+const WOW = (typeof window!=='undefined' && window.WOW && window.WOW.emit) ? window.WOW : { emit(){}, mount(){} };
+S.tries = {};
+function wowTry(id){ S.tries[id]=(S.tries[id]||0)+1; return S.tries[id]; }
+const KEY='wow-'+EDITION.code+(RT&&RT.kidToken?'-'+String(RT.kidToken).slice(0,8):'');
+const fmt = n => Math.round(n).toLocaleString('he-IL');
+const FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 3 2 3c2 0 1-4 2-10z"/></svg>';
+const KID = () => KIDS[S.kid] || KIDS.younger;
+const F = () => !!KID().f;                          // feminine?
+const G = (m,f) => F()? f : m;                     // gendered string
+const NAME = () => KID().name;
+/* names in the static markup come from KIDS */
+function buildPicker(){ document.querySelector('.tracks').innerHTML = Object.entries(KIDS).map(([id,k])=>'<button class="track" data-pick="'+id+'" data-trk="'+k.track+'" onclick="pickKid(\''+id+'\')"><span class="av">'+esc(k.name)+'</span><span><b>'+esc(k.name)+'</b><small>'+(RT?(k.f?'בת':'בן'):(k.track==='younger'?'המסלול הצעיר':'המסלול הבוגר'))+'</small></span></button>').join(''); }
+buildPicker();
+function fillKidStrings(){ const k=KID(); document.querySelectorAll('[data-kidpill]').forEach(el=>{ el.textContent='המסלול של '+k.name; }); document.querySelectorAll('[data-kidname]').forEach(el=>{ el.textContent=k.name; }); document.querySelectorAll('[data-g]').forEach(el=>{ const [m,f]=el.dataset.g.split('|'); el.textContent = k.f ? f : m; }); }
+document.getElementById('gateNames').textContent = (()=>{ const n=Object.values(KIDS).map(k=>'ל'+k.name); return n.length>1 ? n.slice(0,-1).join(', ')+' ו'+n[n.length-1] : (n[0]||''); })();
+/* the library of past editions lives at <site>/e/ — from an archived copy (…/e/NNN/) that is ../, from the root it is e/ */
+const LIB_URL = RT ? String(RT.library||'/library') : (/\/e\/\d{3}\/?(index\.html)?$/.test(location.pathname) ? '../' : 'e/');
+document.querySelectorAll('.libLink').forEach(a=>{ a.href=LIB_URL; a.hidden=IN_CLAUDE; });
+const TODAY = new Date().toLocaleDateString('en-CA');                                     // YYYY-MM-DD, device local time
+const LATE = TODAY > ((RT&&RT.edition&&RT.edition.date)||EDITION.date);                   // an old edition completed on a later day: XP yes, streak no (the app's date wins)
+function decodePw(){ try{ return decodeURIComponent(escape(atob(PW_ENC))).split('').reverse().join(''); }catch(e){ return '—'; } }
+function levelFor(xp, f){ let L=LEVELS[0], i=0; LEVELS.forEach((l,k)=>{ if(xp>=l[0]){ L=l; i=k; } }); return { i, name: f?L[2]:L[1], next: LEVELS[i+1]?LEVELS[i+1][0]:null }; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+/* ---------- progress / navigation ---------- */
+const prog = document.getElementById('progress');
+for(let i=0;i<10;i++){ prog.appendChild(document.createElement('span')); }
+function paintProgress(){ [...prog.children].forEach((s,i)=>{ const k=i+1; s.className = k<S.step?'done':(k===S.step?'cur':''); }); }
+function next(){ goTo(S.step+1); }
+function goTo(n){
+  const sec = document.querySelector(`.step[data-step="${n}"]`);
+  if(!sec) return;
+  S.step = n; sec.classList.add('shown'); paintProgress();
+  requestAnimationFrame(()=>{ sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); });
+  if(n===1){ showArtoTip(); } if(n===2) wvUpdate(); if(n===3) ovUpdate(); if(n===4) rlUpdate(); if(n===7) rmUpdate(); if(n===9) buildTest();
+  save();
+}
+function pickKid(id){
+  if(S.started || !KIDS[id]) return;
+  S.kid = id; S.track = KIDS[id].track; document.body.dataset.track = S.track; document.body.dataset.kid = id; document.body.dataset.level = KIDS[id].level||'standard'; document.body.dataset.push = KIDS[id].push||'none';
+  document.querySelectorAll('.track').forEach(b=>b.classList.toggle('on', b.dataset.pick===id));
+  fillKidStrings();
+  const st=STATS[id]||{streak:0,xp:0}, lv=levelFor(st.xp, F());
+  document.getElementById('who').innerHTML = '<b>'+NAME()+'</b><span class="statpill" title="רצף ימים"><span class="flame">'+FLAME+'</span><span class="num">'+st.streak+'</span></span><span class="statpill lvl" title="רמה">'+lv.name+'</span>';
+  document.getElementById('startBtn').disabled = false;
+  save();
+}
+function startLesson(){ if(!S.kid) return; S.started=true; document.querySelectorAll('.track').forEach(b=>b.disabled=true); document.getElementById('startBtn').disabled=true; next(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({kid:S.kid, guess:S.guess})); }catch(e){} }
+function restore(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    if(d.guess){ const b=scaleQ.querySelector('.scaleopt[data-scale="'+d.guess+'"]'); if(b) pickScale(b); }
+    if(d.kid && KIDS[d.kid] && !(RT&&RT.kidToken)){ pickKid(d.kid); } }catch(e){}
+}
+function restart(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- entrance gate (public site) ---------- */
+const GATE_KEY='wow-gate';
+async function sha256(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function gatePw(){ try{ return localStorage.getItem(GATE_KEY)||''; }catch(e){ return ''; } }
+async function gateCheck(){
+  if(IN_CLAUDE || RT || !PROXY.pwHash) return;                 // gate only on the legacy public site (the app uses personal links)
+  gate.classList.add('on');                                    // cover the page at once, then check the remembered password
+  const saved=gatePw();
+  if(saved && (await sha256(saved))===PROXY.pwHash){ gate.classList.remove('on'); return; }   // remembered on this device
+  setTimeout(()=>gateIn.focus(),50);
+}
+async function gateSubmit(ev){
+  ev.preventDefault();
+  const v=gateIn.value.trim(); if(!v) return false;
+  if((await sha256(v))===PROXY.pwHash){ try{ localStorage.setItem(GATE_KEY, v); }catch(e){} gate.classList.remove('on'); toast('ברוכים הבאים!'); }
+  else { gateErr.textContent='לא נכון — נסו שוב, או בקשו מאבא ואמא.'; gateIn.select(); }
+  return false;
+}
+
+
+/* ---------- hero guess: if light could curve round the Earth (40,000 km), how many laps in one second? ----------
+   Four choices. The right answer: 2 — about seven and a half (299,792 ÷ 40,075 ≈ 7.5). */
+const SCALE_ANS = 2;
+const fmtSigns = n => ({1:'פעם אחת',2:'בערך שבע וחצי פעמים',3:'בערך מאה פעמים',4:'אין לאור מהירות'})[n] || String(n);
+const SCALE_FB_RIGHT = '<span class="pill-ok">קלעתם!</span> אור עובר כמעט <span class="num">300,000</span> קילומטר בשנייה — מספיק לשבע וחצי הקפות של כדור הארץ. ואת המספר הזה נמדוד היום בעצמנו, עם שוקולד.';
+const SCALE_FB = {
+  1: '<span class="pill-bad">הרבה יותר!</span> אור עובר כמעט <span class="num">300,000</span> קילומטר בשנייה — בערך שבע וחצי הקפות של כדור הארץ. ואת המספר הזה נמדוד היום בעצמנו, עם שוקולד.',
+  2: SCALE_FB_RIGHT,
+  3: '<span class="pill-bad">קצת פחות.</span> אור מהיר מאוד, אבל לא עד כדי כך: כמעט <span class="num">300,000</span> קילומטר בשנייה, כלומר בערך שבע וחצי הקפות. ואת המספר הזה נמדוד היום בעצמנו, עם שוקולד.',
+  4: '<span class="pill-bad">יש לו!</span> במשך אלפי שנים חשבו שהאור מגיע מיד — אבל יש לו מהירות: כמעט <span class="num">300,000</span> קילומטר בשנייה, בערך שבע וחצי הקפות. ואת המספר הזה נמדוד היום בעצמנו, עם שוקולד.'
+};
+const scaleQ = document.getElementById('scaleQ'), scaleFb = document.getElementById('scaleFb');
+function pickScale(btn){
+  if(scaleQ.classList.contains('done')) return;
+  const v = +btn.dataset.scale, ok = v===SCALE_ANS;
+  S.guess = v;
+  scaleQ.classList.add('done');
+  for(const b of scaleQ.querySelectorAll('.scaleopt')){
+    const bv = +b.dataset.scale;
+    b.dataset.state = bv===SCALE_ANS ? 'right' : (bv===v ? 'wrong' : '');
+    b.setAttribute('aria-disabled','true');
+  }
+  scaleFb.innerHTML = SCALE_FB[v] + (ok ? '' : ' התשובה מסומנת בירוק.');
+  scaleFb.classList.add('show');
+  WOW.emit('item', { id:'qc:scale', kind:'quick', correct: ok, attempt: wowTry('qc:scale') });
+  save();
+}
+</script>
+<script>
+/* ---------- shared canvas helpers for this edition ---------- */
+const XREDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function xArrow(c,x,y,dx,dy,s){ const a=Math.atan2(dy,dx); c.beginPath(); c.moveTo(x,y);
+  c.lineTo(x-s*Math.cos(a-0.42), y-s*Math.sin(a-0.42)); c.lineTo(x-s*Math.cos(a+0.42), y-s*Math.sin(a+0.42)); c.closePath(); c.fill(); }
+function xPlate(c,x,y,w,h,alpha){ c.fillStyle=css('--card'); c.globalAlpha=alpha||.86; c.beginPath(); c.roundRect(x,y,w,h,9); c.fill(); c.globalAlpha=1; }
+function xText(c,txt,x,y,size,col,align,weight){ size=Math.max(24,size)*LS(); c.font=(weight||'700')+' '+size+'px Rubik, Arial'; c.direction='rtl'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); c.direction='ltr'; }
+/* a text label on its own plate (Hebrew), centred at x */
+function xLabel(c,txt,x,y,size,col,alpha){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='rtl'; const w=c.measureText(txt).width; x=clamp(x, w/2+12, c.canvas.width-w/2-12); xPlate(c,x-w/2-10,y-size*0.9,w+20,size*1.8,alpha); xText(c,txt,x,y,size/LS(),col,'center'); return w; }
+/* ---------- small helpers for this edition ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function isDark(){ const t=document.documentElement.dataset.theme; return t==='dark' || (t!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+/* phones: the 640px canvas is shown at ~346 CSS px, so every label is drawn ~1.55× bigger there (22px → ≈18 CSS px) (and the panel lets the canvas bleed to the screen edges) */
+const LS = () => (window.innerWidth<=640 ? 1.55 : 1);
+const PI = Math.PI, DEG = PI/180;
+/* ---------- this edition's colours ---------- */
+const GOOD = () => isDark() ? '#4FD08F' : '#1F8A5B';
+const DANG = () => isDark() ? '#F2806F' : '#C8452D';
+const GOLD = () => isDark() ? '#F6C454' : '#E2A21F';
+const BLUE = () => isDark() ? '#6FB2E8' : '#2F6F9F';
+const INK = () => css('--ink');
+const GREY = () => isDark() ? '#8C90AE' : '#9AA0B4';
+const SEAD = () => isDark() ? '#0B1F3A' : '#123A63';      // the dark deep sea
+const SEAL = () => isDark() ? '#1B4F7E' : '#9CCBEA';      // a lighter, map-style sea
+const LANDC = () => isDark() ? '#5E4E33' : '#E3CC9E';
+const ROCK = () => isDark() ? '#8A7047' : '#B08A55';
+const SKY = () => isDark() ? '#1D3266' : '#C9E1F2';
+function predictFirst(msgEl, verb){ msgEl.innerHTML='<b>נחשו קודם</b> (למעלה), ואז '+(verb||'נסו')+'.'; }
+function segOn(prefix, n, k){ for(let i=0;i<n;i++){ const b=document.getElementById(prefix+i); if(b) b.classList.toggle('on', i===k); } }
+function xMath(c,txt,x,y,size,col,align){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='ltr'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); }
+const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = id => document.getElementById(id);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt1 = v => (Math.round(v*10)/10).toString();
+const fmtK = v => Math.round(v).toLocaleString('en-US');
+const NOW = () => (window.performance && performance.now) ? performance.now() : Date.now();
+function poly(c, pts){ c.beginPath(); pts.forEach((p,i)=> i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.closePath(); }
+/* a thick arrow from (x0,y0) to (x1,y1), with a dark outline so it reads on any background */
+function fatArrow(c,x0,y0,x1,y1,col,outline,w){ w=w||8; const a=Math.atan2(y1-y0,x1-x0), hl=w*2.4, bx=x1-hl*0.8*Math.cos(a), by=y1-hl*0.8*Math.sin(a);
+  c.save(); c.lineCap='round';
+  if(outline){ c.strokeStyle=outline; c.lineWidth=w+5; c.beginPath(); c.moveTo(x0,y0); c.lineTo(bx,by); c.stroke(); c.fillStyle=outline; c.beginPath(); c.moveTo(x1+2.5*Math.cos(a),y1+2.5*Math.sin(a)); c.lineTo(x1-(hl+3)*Math.cos(a-0.5), y1-(hl+3)*Math.sin(a-0.5)); c.lineTo(x1-(hl+3)*Math.cos(a+0.5), y1-(hl+3)*Math.sin(a+0.5)); c.closePath(); c.fill(); }
+  c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(x0,y0); c.lineTo(bx,by); c.stroke();
+  c.fillStyle=col; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x1-hl*Math.cos(a-0.45), y1-hl*Math.sin(a-0.45)); c.lineTo(x1-hl*Math.cos(a+0.45), y1-hl*Math.sin(a+0.45)); c.closePath(); c.fill(); c.restore(); }
+function sunDisc(c,x,y,r){ c.save(); c.fillStyle=SUNC(); c.strokeStyle='#E2A21F'; c.lineWidth=4; for(let i=0;i<12;i++){ const a=i*PI/6; c.beginPath(); c.moveTo(x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6)); c.lineTo(x+Math.cos(a)*(r+18),y+Math.sin(a)*(r+18)); c.stroke(); } c.beginPath(); c.arc(x,y,r,0,2*PI); c.fill(); c.stroke(); c.restore(); }
+function mixHex(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a), B=p(b); return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join(''); }
+
+/* ---------- colours for this edition ---------- */
+const SUNC = () => '#F6C454';
+const CHOC = () => isDark() ? '#7A4E36' : '#5B3A29';      // solid chocolate
+const CHOCE = () => isDark() ? '#A8724F' : '#3E2619';     // chocolate edge
+const MELT = () => isDark() ? '#E0B07A' : '#C98B55';      // glossy melted spot
+const METAL = () => isDark() ? '#6A6E8A' : '#9AA0B4';     // oven walls
+const CAVITY = () => isDark() ? '#0B1226' : '#1A2238';    // inside the oven
+const HOT = () => isDark() ? '#F5A04A' : '#E07B1F';       // where the waves are strong
+const ROPE = () => isDark() ? '#F2806F' : '#C8452D';
+const RULER = () => isDark() ? '#E8D9A8' : '#F6E3A1';
+const EARTHC = () => isDark() ? '#6FB2E8' : '#2F6F9F';
+const JUPC = () => isDark() ? '#E8B07A' : '#D08A4A';
+function dblArrow(c,x0,x1,y,col,w){ c.strokeStyle=col; c.fillStyle=col; c.lineWidth=w||4; c.beginPath(); c.moveTo(x0+10,y); c.lineTo(x1-10,y); c.stroke(); xArrow(c,x1,y,1,0,16); xArrow(c,x0,y,-1,0,16); }
+
+/* ---------- step 2 (interactive 1): the rope ---------- */
+const wvCv=$('wvCv'), wvctx=wvCv.getContext('2d');
+const WV={ opened:0, pred:-1, f:1, seen:new Set(), revealed:0 };
+const wvF_=$('wvF');
+const WV_V=6;                                                      // the rope wave always runs 6 m every second (model)
+function wvPredict(k){ WV.pred=k; segOn('wvP',3,k); WOW.emit('item', { id:'wave:predict', kind:'quick', correct:k===1, attempt: wowTry('wave:predict') });
+  WV.seen.add(WV.f); wvMsgSet(); wvUpdate(); }
+function wvOpen(){ if(!WV.opened){ WV.opened=1; WOW.emit('open', { id:'rope-wave' }); } }
+function wvSet(){ if(WV.pred<0){ wvF_.value=WV.f; predictFirst(wvMsg,'הזיזו'); return; } wvOpen(); WV.f=+wvF_.value; WV.seen.add(WV.f); wvMsgSet(); wvUpdate(); }
+function wvMsgSet(){ const f=WV.f, L=WV_V/f;
+  const head = '<b>'+(f===1?'נענוע אחד בשנייה':'<span class="num">'+f+'</span> נענועים בשנייה')+':</b> ';
+  const body = (f===1 ? 'בששת המטרים נכנס גל אחד, ארוך <span class="num">6</span> מטר.' : 'בששת המטרים נכנסים <span class="num">'+f+'</span> גלים, וכל אחד ארוך <span class="num">'+fmt1(L)+'</span> מטר.')+' <span class="math">'+f+' × '+fmt1(L)+' = 6</span> — המהירות לא השתנתה.';
+  const more = WV.seen.size<3 ? ' נסו עוד מהירות נענוע.' : '';
+  wvMsg.innerHTML = head+body+more; }
+function wvUpdate(){ const known=WV.pred>=0, L=WV_V/WV.f;
+  wvOutF.innerHTML = known ? '<span class="num">'+WV.f+'</span>' : '?';
+  wvOutL.innerHTML = known ? '<span class="num">'+fmt1(L)+'</span> מטר' : '?';
+  wvOutV.innerHTML = known ? '<span class="num">6</span> מטר בשנייה' : '?';
+  wvDraw(); wvCheck(); }
+function wvCheck(){ if(WV.pred>=0 && !WV.revealed && WV.seen.size>=3){ WV.revealed=1; wvReveal.hidden=false; wvAfter.hidden=false; hint2.textContent='ענו על השאלה כדי להמשיך.'; } }
+function wvDraw(){ const c=wvctx, W=640, H=560, known=WV.pred>=0, f=known?WV.f:1, L=WV_V/f;
+  const x0=80, x1=590, cy=272, A=58, ph=LS()>1?20:0, px=(x1-x0)/WV_V;              // px per metre
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the wall on the right */
+  c.fillStyle=METAL(); c.fillRect(x1, 150, 40, 230);
+  c.strokeStyle=INK(); c.lineWidth=2; for(let y=160;y<380;y+=22){ c.beginPath(); c.moveTo(x1,y+16); c.lineTo(x1+40,y); c.stroke(); }
+  /* the rope */
+  c.strokeStyle=ROPE(); c.lineWidth=8; c.lineCap='round'; c.beginPath();
+  for(let x=x0;x<=x1;x+=2){ const y=cy-A*Math.sin(2*PI*f*(x-x0)/(x1-x0)); x===x0?c.moveTo(x,y):c.lineTo(x,y); } c.stroke();
+  /* the hand (a fist with a sleeve) */
+  c.fillStyle=BLUE(); c.beginPath(); c.roundRect(0, cy-30, 46, 60, 10); c.fill();
+  c.fillStyle='#E8B98A'; c.beginPath(); c.arc(60, cy, 26, 0, 2*PI); c.fill(); c.strokeStyle='#A8724F'; c.lineWidth=3; c.stroke();
+  c.strokeStyle=INK(); c.lineWidth=4; c.beginPath(); c.moveTo(60,cy-62); c.lineTo(60,cy-40); c.moveTo(60,cy+40); c.lineTo(60,cy+62); c.stroke();
+  c.fillStyle=INK(); xArrow(c,60,cy-66,0,-1,14); xArrow(c,60,cy+66,0,1,14);
+  /* number every wave */
+  for(let i=0;i<f;i++){ const xm=x0+(i+0.5)*L*px; c.fillStyle=GOLD(); c.beginPath(); c.arc(xm, 352, 20*LS(), 0, 2*PI); c.fill(); xMath(c, String(i+1), xm, 353, 24, '#1B1F33'); }
+  /* one wavelength bracket */
+  c.strokeStyle=DANG(); c.lineWidth=3; c.setLineDash([6,6]); c.beginPath(); c.moveTo(x0,cy); c.lineTo(x0,186+ph); c.moveTo(x0+L*px,cy); c.lineTo(x0+L*px,186+ph); c.stroke(); c.setLineDash([]);
+  dblArrow(c, x0, x0+L*px, 192+ph, DANG(), 4);
+  xLabel(c, known ? 'גל אחד: '+fmt1(L)+' מטר' : 'גל אחד', x0+L*px/2, 150+ph, 24, DANG(), .95);
+  /* the 6-metre ruler: how far the wave runs in one second */
+  c.fillStyle=RULER(); c.fillRect(x0, 410, x1-x0, 34); c.strokeStyle=INK(); c.lineWidth=2; c.strokeRect(x0, 410, x1-x0, 34);
+  for(let m=0;m<=WV_V;m++){ const x=x0+m*px; c.beginPath(); c.moveTo(x,410); c.lineTo(x,430); c.stroke(); xMath(c, String(m), x, 466, 24, INK()); }
+  xLabel(c, 'בשנייה אחת: 6 מטר', 335, 520, 24, INK(), .95);
+  /* title + the equation */
+  xLabel(c, known ? 'מנענעים '+f+' פעמים בשנייה' : 'נחשו קודם', 335, 40, 26, INK(), .95);
+  if(known){ xPlate(c, 230, 74, 210, 44*LS(), .9); xMath(c, f+' × '+fmt1(L)+' = 6', 335, 74+22*LS(), 28, DANG(), 'center'); }
+}
+
+/* ---------- step 3 (interactive 2): inside the microwave ---------- */
+const ovCv=$('ovCv'), ovctx=ovCv.getContext('2d');
+const OV={ opened:0, pred:-1, turn:0, s:0, turns:new Set(), hot:0, revealed:0 };
+const ovS_=$('ovS');
+const OV_BAR=24, OV_GAP=6.1, OV_FIRST=1.5;                       // bar length (cm), antinode spacing (cm), first antinode (cm)
+const OV_SPOTS=[0,1,2,3].map(k=>OV_FIRST+k*OV_GAP);              // 1.5, 7.6, 13.7, 19.8 cm
+function ovPredict(k){ OV.pred=k; segOn('ovP',3,k); WOW.emit('item', { id:'oven:predict', kind:'quick', correct:k===1, attempt: wowTry('oven:predict') });
+  segOn('ovT',2,OV.turn); OV.turns.add(OV.turn); ovMsgSet(); ovUpdate(); }
+function ovOpen(){ if(!OV.opened){ OV.opened=1; WOW.emit('open', { id:'oven-standing-wave' }); } }
+function ovTurn(k){ if(OV.pred<0){ predictFirst(ovMsg,'בחרו'); return; } ovOpen(); OV.turn=k; OV.turns.add(k); segOn('ovT',2,k); if(k===1 && OV.s>=15) OV.hot=1; ovMsgSet(); ovUpdate(); }
+function ovSet(){ if(OV.pred<0){ ovS_.value=OV.s; predictFirst(ovMsg,'הזיזו'); return; } ovOpen(); OV.s=+ovS_.value; if(OV.turn===1 && OV.s>=15) OV.hot=1; ovMsgSet(); ovUpdate(); }
+function ovMsgSet(){ const s=OV.s;
+  let body;
+  if(s===0) body='הזיזו את הזמן כדי להפעיל את התנור.';
+  else if(OV.turn===0) body='הצלחת מסתובבת, וכל חלק של החפיסה עובר דרך המקומות החמים והקרים. לכן כל החפיסה מתרככת לאט ובאופן שווה — <b>בלי כתמים</b>.';
+  else if(s<10) body='בלי סיבוב, מתחילים להופיע כתמים קטנים של שוקולד נמס — מתחת לכל פסגה ולכל עמק של הגל הכתום.';
+  else body='בלי סיבוב, השוקולד נמס רק מתחת לפסגות ולעמקים, ובין הכתמים הוא נשאר קשה. הרווח בין שני כתמים שכנים: <span class="num">6.1</span> סנטימטר — חצי מגל שלם של <span class="num">12.2</span>.';
+  const more = OV.turns.size<2 ? ' עכשיו נסו את המצב השני של הצלחת.' : !OV.hot ? ' חממו לפחות <span class="num">15</span> שניות בלי סיבוב.' : '';
+  ovMsg.innerHTML = body+more; }
+function ovUpdate(){ const known=OV.pred>=0, spots = OV.turn===1 && OV.s>=5;
+  ovOutT.innerHTML = known ? '<span class="num">'+OV.s+'</span> שניות' : '?';
+  ovOutN.innerHTML = !known ? '?' : OV.s===0 ? '<span class="num">0</span>' : OV.turn===0 ? 'אין — הכול מתרכך' : spots ? '<span class="num">4</span>' : '<span class="num">0</span>';
+  ovOutD.innerHTML = !known ? '?' : (OV.turn===1 && OV.s>=10) ? '<span class="num">6.1</span> ס״מ' : '—';
+  ovDraw(); ovCheck(); }
+function ovCheck(){ if(OV.pred>=0 && !OV.revealed && OV.turns.size>=2 && OV.hot){ OV.revealed=1; ovReveal.hidden=false; ovAfter.hidden=false; hint3.textContent='ענו על השאלה כדי להמשיך.'; } }
+function ovDraw(){ const c=ovctx, W=640, H=560, known=OV.pred>=0, turn=known?OV.turn:0, s=known?OV.s:0;
+  const bx0=95, bx1=455, ppc=(bx1-bx0)/OV_BAR, by=300, bh=64;       // the bar: px per cm, top, height
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the oven, seen from above */
+  c.fillStyle=METAL(); c.beginPath(); c.roundRect(30, 90, 580, 400, 22); c.fill();
+  c.fillStyle=CAVITY(); c.beginPath(); c.roundRect(60, 120, 430, 340, 12); c.fill();
+  c.fillStyle=isDark()?'#23274A':'#585C72'; c.beginPath(); c.roundRect(508, 130, 84, 320, 10); c.fill();
+  c.fillStyle=GOLD(); c.beginPath(); c.roundRect(522, 150, 56, 30, 6); c.fill();
+  c.fillStyle=css('--sky2'); [230,290,350,410].forEach(y=>{ c.beginPath(); c.arc(550, y, 16, 0, 2*PI); c.fill(); });
+  /* the turntable */
+  if(turn===0){ c.strokeStyle='#F4EEDF'; c.globalAlpha=.55; c.lineWidth=5; c.beginPath(); c.ellipse(275, by+bh/2, 205, 120, 0, 0, 2*PI); c.stroke(); c.globalAlpha=1;
+    c.strokeStyle=GOLD(); c.lineWidth=6; c.beginPath(); c.arc(275, by+bh/2, 150, -PI*0.85, -PI*0.55); c.stroke(); c.fillStyle=GOLD(); const a=-PI*0.55; xArrow(c, 275+150*Math.cos(a), by+bh/2+150*Math.sin(a), -Math.sin(a), Math.cos(a), 18); }
+  /* the standing wave: crest, trough, crest, trough — the chocolate melts under every crest AND every trough */
+  const wave = cm => Math.cos(2*PI*(cm-OV_FIRST)/(2*OV_GAP)), wy=232, wa=52, wx=cm=>bx0+cm*ppc;
+  c.save(); c.globalAlpha = turn===0 ? .35 : 1;
+  c.strokeStyle=HOT(); c.lineWidth=3; c.setLineDash([6,8]); c.beginPath();
+  for(let cm=0;cm<=OV_BAR;cm+=0.1){ const x=wx(cm), y=wy+wa*wave(cm); cm===0?c.moveTo(x,y):c.lineTo(x,y); } c.stroke(); c.setLineDash([]);
+  c.lineWidth=6; c.beginPath();
+  for(let cm=0;cm<=OV_BAR;cm+=0.1){ const x=wx(cm), y=wy-wa*wave(cm); cm===0?c.moveTo(x,y):c.lineTo(x,y); } c.stroke();
+  c.strokeStyle='#9AA0B4'; c.lineWidth=2; c.beginPath(); c.moveTo(bx0,wy); c.lineTo(bx1,wy); c.stroke(); c.restore();
+  const fullWave = known && turn===1 && s>=10;
+  if(fullWave){ const xa=wx(OV_SPOTS[0]), xb=wx(OV_SPOTS[2]); c.strokeStyle=GOLD(); c.lineWidth=2; c.setLineDash([4,5]); c.beginPath(); c.moveTo(xa,wy-wa); c.lineTo(xa,174); c.moveTo(xb,wy-wa); c.lineTo(xb,174); c.stroke(); c.setLineDash([]);
+    dblArrow(c, xa, xb, 174, GOLD(), 4); xLabel(c, "גל שלם: 12.2 ס״מ", (xa+xb)/2, 132, 22, INK(), .95); }
+  else xLabel(c, 'הגל בתוך התנור', 275, 136, 22, HOT(), .95);
+  /* the chocolate bar */
+  const soft = turn===0 ? Math.min(.55, s/30*.55) : 0;
+  c.fillStyle = soft ? mixHex(CHOC(), MELT(), soft) : CHOC(); c.beginPath(); c.roundRect(bx0, by, bx1-bx0, bh, 6); c.fill();
+  c.strokeStyle=CHOCE(); c.lineWidth=3; c.stroke();
+  c.strokeStyle=CHOCE(); c.lineWidth=2; for(let cm=4;cm<OV_BAR;cm+=4){ const x=bx0+cm*ppc; c.beginPath(); c.moveTo(x,by+4); c.lineTo(x,by+bh-4); c.stroke(); }
+  /* melted spots under the peaks */
+  if(turn===1 && s>0){ const r=Math.min(30, 5+s*0.9);
+    OV_SPOTS.forEach(cm=>{ const x=bx0+cm*ppc;
+      c.save(); c.strokeStyle=HOT(); c.lineWidth=2; c.setLineDash([5,6]); c.beginPath(); c.moveTo(x,wy); c.lineTo(x,by); c.stroke(); c.restore();
+      c.fillStyle=MELT(); c.beginPath(); c.ellipse(x, by+bh/2, r, Math.min(r, bh/2-4), 0, 0, 2*PI); c.fill();
+      c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(x-r*0.3, by+bh/2-6, r*0.35, 5, 0, 0, 2*PI); c.fill(); });
+    if(s>=10){ const xa=bx0+OV_SPOTS[0]*ppc, xb=bx0+OV_SPOTS[1]*ppc; dblArrow(c, xa, xb, by+bh+30, GOLD(), 4); xLabel(c, '6.1 ס״מ', (xa+xb)/2, by+bh+70, 24, INK(), .95); } }
+  /* labels */
+  xLabel(c, known ? (turn===0 ? 'צלחת מסתובבת' : 'בלי סיבוב')+' · '+s+' שניות' : 'נחשו קודם', 300, 44, 26, INK(), .95);
+  if(turn===0 && s>0) xLabel(c, 'הכול מתרכך לאט', 275, by+bh+62, 24, INK(), .95);
+}
+
+/* ---------- step 4 (interactive 3): the ruler ---------- */
+const rlCv=$('rlCv'), rlctx=rlCv.getContext('2d');
+const RL={ opened:0, pred:-1, x:5, hit:0, revealed:0 };
+const rlX_=$('rlX');
+const RL_A=3.0, RL_B=9.1, RL_C=15.2, RL_F=2450000000, RL_C0=299792; // spot centres (cm), frequency (per s), true speed (km/s)
+function rlGap(){ return Math.round((RL.x-RL_A)*10)/10; }
+function rlSpeed(){ return Math.round(rlGap()*2/100*RL_F/1000); }   // km/s
+function rlPredict(k){ RL.pred=k; segOn('rlP',3,k); WOW.emit('item', { id:'ruler:predict', kind:'quick', correct:k===2, attempt: wowTry('ruler:predict') });
+  rlMsgSet(); rlUpdate(); }
+function rlOpen(){ if(!RL.opened){ RL.opened=1; WOW.emit('open', { id:'chocolate-ruler' }); } }
+function rlSet(){ if(RL.pred<0){ rlX_.value=RL.x; predictFirst(rlMsg,'הזיזו'); return; } rlOpen(); RL.x=+rlX_.value; if(Math.abs(RL.x-RL_B)<0.151){ RL.x=RL_B; rlX_.value=RL_B; RL.hit=1; } rlMsgSet(); rlUpdate(); }
+function rlMsgSet(){ const g=rlGap(), lam=Math.round(g*20)/10, v=rlSpeed(), on=Math.abs(RL.x-RL_B)<0.05, err=Math.abs(v-RL_C0)/RL_C0*100;
+  const calc='<span class="math">2 × '+fmt1(g)+' = '+fmt1(lam)+'</span> ס״מ, כלומר <span class="num">'+(lam/100).toFixed(3)+'</span> מטר. <span class="math">'+(lam/100).toFixed(3)+' × 2,450,000,000 ≈ '+fmtK(v*1000)+'</span> מטר בשנייה.';
+  rlMsg.innerHTML = on ? '<b>בול במרכז!</b> '+calc+' זה <span class="num">'+fmtK(v)+'</span> קילומטר בשנייה — רחוק רק כ־<span class="num">'+fmt1(err)+'%</span> מהערך האמיתי.'
+    : '<b>הסמן הכחול עוד לא במרכז הכתם השני.</b> '+calc+' כאן הטעות היא כ־<span class="num">'+Math.round(err)+'%</span>. כוונו בדיוק למרכז.'; }
+function rlUpdate(){ const known=RL.pred>=0, g=rlGap();
+  rlOutD.innerHTML = known ? '<span class="num">'+fmt1(g)+'</span> ס״מ' : '?';
+  rlOutL.innerHTML = known ? '<span class="num">'+fmt1(Math.round(g*20)/10)+'</span> ס״מ' : '?';
+  rlOutV.innerHTML = known ? '<span class="num">'+fmtK(rlSpeed())+'</span> ק״מ בשנייה' : '?';
+  rlDraw(); rlCheck(); }
+function rlCheck(){ if(RL.pred>=0 && !RL.revealed && RL.hit){ RL.revealed=1; rlReveal.hidden=false; rlAfter.hidden=false; hint4.textContent='ענו על השאלה כדי להמשיך.'; } }
+function rlDraw(){ const c=rlctx, W=640, H=560, known=RL.pred>=0, x0=50, x1=590, ppc=(x1-x0)/16, by=120, bh=150, X=cm=>x0+cm*ppc;
+  const on = known && Math.abs(RL.x-RL_B)<0.05;
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the bar */
+  c.fillStyle=CHOC(); c.beginPath(); c.roundRect(x0, by, x1-x0, bh, 10); c.fill(); c.strokeStyle=CHOCE(); c.lineWidth=4; c.stroke();
+  c.strokeStyle=CHOCE(); c.lineWidth=3; for(let cm=4;cm<16;cm+=4){ c.beginPath(); c.moveTo(X(cm),by+6); c.lineTo(X(cm),by+bh-6); c.stroke(); }
+  c.beginPath(); c.moveTo(x0+6,by+bh/2); c.lineTo(x1-6,by+bh/2); c.stroke();
+  [RL_A,RL_B,RL_C].forEach(cm=>{ const x=X(cm), r = cm===RL_C ? 30 : 44;
+    c.fillStyle=MELT(); c.beginPath(); c.ellipse(x, by+bh/2, r, r*0.95, 0, 0, 2*PI); c.fill();
+    c.fillStyle='rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(x-r*0.35, by+bh/2-r*0.4, r*0.35, r*0.15, 0, 0, 2*PI); c.fill();
+    c.fillStyle=CHOCE(); c.beginPath(); c.arc(x, by+bh/2, 4, 0, 2*PI); c.fill(); });
+  /* the ruler */
+  const ry=300; c.fillStyle=RULER(); c.fillRect(x0-10, ry, x1-x0+20, 62); c.strokeStyle=INK(); c.lineWidth=2; c.strokeRect(x0-10, ry, x1-x0+20, 62);
+  for(let mm=0;mm<=160;mm+=5){ const x=X(mm/10), big=mm%10===0; c.beginPath(); c.moveTo(x,ry); c.lineTo(x,ry+(big?24:12)); c.stroke(); if(mm%20===0) xMath(c, String(mm/10), x, ry+44, 22, INK()); }
+  /* markers: red fixed on spot 1, blue movable */
+  const mk=(cm,col)=>{ const x=X(cm); c.strokeStyle=col; c.lineWidth=4; c.beginPath(); c.moveTo(x,by-12); c.lineTo(x,ry+62); c.stroke(); c.fillStyle=col; xArrow(c,x,by-4,0,1,18); };
+  mk(RL_A, DANG()); mk(known?RL.x:5, BLUE());
+  if(known){ const xa=X(RL_A), xb=X(RL.x); if(xb-xa>40) dblArrow(c, xa, xb, 410, on?GOOD():BLUE(), 5);
+    xLabel(c, fmt1(rlGap())+' ס״מ', (xa+xb)/2, 452, 26, on?GOOD():INK(), .95); }
+  xLabel(c, !known ? 'נחשו קודם' : on ? 'בול במרכז!' : 'הזיזו עד מרכז הכתם השני', 320, 50, 26, on?GOOD():INK(), .95);
+  xLabel(c, 'סנטימטרים', 320, 520, 22, INK(), .9);
+}
+
+/* ---------- step 7 (interactive 4): Rømer and Io ---------- */
+const rmCv=$('rmCv'), rmctx=rmCv.getContext('2d');
+const RO={ opened:0, pred:-1, a:0, seen:new Set(), far:0, revealed:0 };
+const rmA_=$('rmA');
+const RO_AU=149.6e6, RO_J=5.2, RO_C=299792;                         // km per AU, Jupiter's distance (AU), km/s
+function rmExtra(){ const t=RO.a*DEG; return (Math.sqrt(1+RO_J*RO_J-2*RO_J*Math.cos(t))-(RO_J-1))*RO_AU; }   // km
+function rmMin(){ return rmExtra()/RO_C/60; }
+function rmPredict(k){ RO.pred=k; segOn('rmP',3,k); WOW.emit('item', { id:'romer:predict', kind:'quick', correct:k===1, attempt: wowTry('romer:predict') });
+  RO.seen.add(RO.a); rmMsgSet(); rmUpdate(); }
+function rmOpen(){ if(!RO.opened){ RO.opened=1; WOW.emit('open', { id:'romer-io' }); } }
+function rmSet(){ if(RO.pred<0){ rmA_.value=RO.a; predictFirst(rmMsg,'הזיזו'); return; } rmOpen(); RO.a=+rmA_.value; RO.seen.add(RO.a); if(RO.a>=180) RO.far=1; rmMsgSet(); rmUpdate(); }
+function rmMsgSet(){ const d=Math.round(rmExtra()/1e6), m=rmMin();
+  const body = RO.a===0 ? 'כדור הארץ הכי קרוב לצדק. מכאן רואים את איו נעלם "בזמן".'
+    : 'האור מאיו צריך לעבור עוד כ־<span class="num">'+d+'</span> מיליון קילומטר, ולכן רואים את ההיעלמות של איו באיחור של כ־<span class="num">'+fmt1(m)+'</span> דקות.'+(RO.a>=180?' זה הצד הרחוק ביותר — כל הרוחב של המסלול שלנו!':'');
+  const more = RO.seen.size<3 ? ' נסו עוד מקום במסלול.' : !RO.far ? ' עכשיו הזיזו עד הסוף — לצד הרחוק ביותר.' : '';
+  rmMsg.innerHTML = body+more; }
+function rmUpdate(){ const known=RO.pred>=0;
+  rmOutD.innerHTML = known ? '<span class="num">'+Math.round(rmExtra()/1e6)+'</span> מיליון ק״מ' : '?';
+  rmOutT.innerHTML = known ? '<span class="num">'+fmt1(rmMin())+'</span> דקות' : '?';
+  rmDraw(); rmCheck(); }
+function rmCheck(){ if(RO.pred>=0 && !RO.revealed && RO.seen.size>=3 && RO.far){ RO.revealed=1; rmReveal.hidden=false; rmAfter.hidden=false; next7.disabled=false; hint7.hidden=true; } }
+function rmDraw(){ const c=rmctx, W=640, H=560, known=RO.pred>=0, a=(known?RO.a:0)*DEG;
+  const sx=400, sy=290, R=140, jx=88, jy=290;
+  c.fillStyle=isDark()?'#0B1226':'#1A2238'; c.fillRect(0,0,W,H);
+  c.fillStyle='#F4EEDF'; [[30,40],[200,70],[610,60],[560,500],[250,510],[120,470],[470,140],[600,300]].forEach(p=>{ c.beginPath(); c.arc(p[0],p[1],2,0,2*PI); c.fill(); });
+  /* Earth's orbit */
+  c.strokeStyle='#9AA0B4'; c.lineWidth=2; c.setLineDash([6,8]); c.beginPath(); c.arc(sx, sy, R, 0, 2*PI); c.stroke(); c.setLineDash([]);
+  /* the Sun */
+  sunDisc(c, sx, sy, 34);
+  /* Jupiter and Io */
+  c.fillStyle=JUPC(); c.beginPath(); c.arc(jx, jy, 46, 0, 2*PI); c.fill();
+  c.strokeStyle='#8C5A3C'; c.lineWidth=4; [-16,0,16].forEach(dy=>{ c.beginPath(); c.moveTo(jx-40, jy+dy); c.lineTo(jx+40, jy+dy); c.stroke(); });
+  const ix=jx+20, iy=jy-78; c.fillStyle='#F6E3A1'; c.beginPath(); c.arc(ix, iy, 11, 0, 2*PI); c.fill();
+  /* Earth */
+  const ex=sx-R*Math.cos(a), ey=sy-R*Math.sin(a);
+  /* the light from Io to Earth */
+  c.save(); c.strokeStyle=GOLD(); c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(ix,iy); c.lineTo(ex,ey); c.stroke(); c.restore();
+  c.fillStyle=GOLD(); const dx=ex-ix, dy=ey-iy, dl=Math.hypot(dx,dy); xArrow(c, ex-dx/dl*24, ey-dy/dl*24, dx, dy, 20);
+  c.fillStyle=EARTHC(); c.beginPath(); c.arc(ex, ey, 18, 0, 2*PI); c.fill(); c.strokeStyle='#F4EEDF'; c.lineWidth=3; c.stroke();
+  /* the delay clock */
+  const m=known?rmMin():0, cx=545, cy=455, cr=46;
+  c.fillStyle='#F4EEDF'; c.beginPath(); c.arc(cx, cy, cr, 0, 2*PI); c.fill(); c.strokeStyle=INK(); c.lineWidth=3; c.stroke();
+  if(m>0){ c.fillStyle=DANG(); c.globalAlpha=.55; c.beginPath(); c.moveTo(cx,cy); c.arc(cx, cy, cr-4, -PI/2, -PI/2+2*PI*m/60); c.closePath(); c.fill(); c.globalAlpha=1; }
+  c.strokeStyle='#1B1F33'; c.lineWidth=4; c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+(cr-10)*Math.sin(2*PI*m/60), cy-(cr-10)*Math.cos(2*PI*m/60)); c.stroke();
+  /* labels */
+  xLabel(c, 'צדק', jx, jy+80, 24, INK(), .95);
+  xLabel(c, 'איו', ix-6, iy-40, 22, INK(), .95);
+  xLabel(c, 'השמש', sx, sy+64, 22, INK(), .95);
+  xLabel(c, 'כדור הארץ', clamp(ex, 90, 560), ey<170 ? ey+44 : ey-44, 22, EARTHC(), .95);
+  xLabel(c, known ? (RO.a===0 ? 'בלי איחור' : 'איחור: '+fmt1(m)+' דקות') : 'נחשו קודם', 320, 40, 26, INK(), .95);
+}
+</script>
+<script>
+/* ---------- questions ---------- */
+const QC = {
+  goalQ:{ q:'מה המיס את השוקולד בכיס של ספנסר?', opts:['חום הגוף שלו','גלי מיקרו בלתי נראים שיצאו מהמגנטרון','השמש שנכנסה מהחלון','חשמל סטטי מהבגדים'], a:1, fb:'המגנטרון יורה גלי מיקרו — גלים בלתי נראים שעוברים דרך בד של מעיל ומחממים את מה שבפנים. חום הגוף לא ממיס שוקולד בכמה דקות, ובמעבדה לא הייתה שמש חזקה. ספנסר הבין שהגלים עצמם מחממים.', btn:'next1' },
+  beatQ:{ q:'מנענעים את החבל מהר פי שניים. מה קורה לגלים?', opts:['הם נהיים ארוכים פי שניים','הם רצים מהר פי שניים','הם נהיים קצרים פי שניים, והמהירות שלהם נשארת אותו דבר','החבל מפסיק לעשות גלים'], a:2, fb:'המהירות של הגל תלויה בחבל, לא ביד. אם נכנסים פי שניים גלים באותה דרך, כל גל קצר פי שניים. <span class="math">נענועים בשנייה × אורך גל = מהירות</span>, והמהירות לא זזה.', btn:'next2' },
+  frameQ:{ q:'בלי צלחת מסתובבת, השוקולד נמס בכתמים. מה המרחק בין שני כתמים שכנים?', opts:['גל שלם','חצי מאורך הגל','רבע מאורך הגל','אין שום קשר לגל'], a:1, fb:'השוקולד מתחמם גם בפסגה של הגל וגם בעמק שלו — בשניהם הגל חזק. מפסגה לעמק יש חצי גל, ולכן המרחק בין כתמים שכנים הוא חצי מאורך הגל.', btn:'next3' },
+  lineQ:{ q:'למה בחשבון מכפילים בשתיים את המרחק בין הכתמים?', opts:['כי יש שני כתמים','כי המרחק בין כתמים הוא רק חצי גל, ובנוסחה צריך גל שלם','כי השוקולד מתכווץ כשהוא נמס','כי כך כתוב על המדבקה של התנור'], a:1, fb:'הנוסחה היא <span class="math">מהירות = תדירות × אורך גל</span>, והיא צריכה גל <b>שלם</b>. המרחק בין שני כתמים הוא חצי גל, אז מכפילים בשתיים.', btn:'next4' },
+  deepQ:{ q:'איך גלי המיקרו מחממים את האוכל?', opts:['הם מדליקים אש קטנה בתוך התנור','הם מחממים את האוויר, והאוויר מחמם את האוכל','הם מסובבים מולקולות, בעיקר של מים, הלוך ושוב מיליארדי פעמים בשנייה — והחיכוך יוצר חום','הם משאירים באוכל קרינה שנשארת גם אחרי שמכבים'], a:2, fb:'המולקולות מנסות להסתובב אחרי השדה החשמלי שמתהפך כל הזמן, ומתחככות בשכנות. אין אש, האוויר בתנור כמעט לא מתחמם, וכשהתנור כבה — הגלים נעלמים מיד.', btn:'next5' }
+};
+const MCQ = {
+  shared:[
+    { q:'במיקרוגל אחר, הכתמים הנמסים יצאו במרחק <span class="num">5</span> סנטימטר זה מזה. מה אורך הגל בתנור הזה?', opts:['<span class="num">5</span> סנטימטר','<span class="num">10</span> סנטימטר','<span class="num">2.5</span> סנטימטר','<span class="num">20</span> סנטימטר'], a:1, fb:'המרחק בין כתמים הוא חצי גל, אז גל שלם הוא <span class="math">2 × 5 = 10</span> סנטימטר. <span class="num">2.5</span> זה לחלק במקום להכפיל, ו־<span class="num">20</span> זה להכפיל פעמיים.' },
+    { q:'למה בשביל הניסוי מוציאים את הצלחת המסתובבת?', opts:['כדי שהמקומות החמים יישארו באותן נקודות על השוקולד, וייווצרו כתמים','כדי שהשוקולד יימס מהר יותר ובאופן שווה','כי הצלחת עשויה ממתכת','כי בלי הצלחת יש בתנור יותר גלים'], a:0, fb:'הצלחת המסתובבת מעבירה את האוכל בין מקומות חמים לקרים, וכך הכול מתחמם שווה. בניסוי רוצים בדיוק את ההפך: שהשוקולד יעמוד במקום, ויימס רק בבטנים של הגל — ואז אפשר למדוד את המרחק.' },
+    { q:'מה הבין אולה רומר כשראה שההיעלמויות של איו מאחרות?', opts:['שלאור יש מהירות, והוא צריך זמן כדי לעבור את הדרך הנוספת','שאיו מאט כשכדור הארץ רחוק','שהשעונים שלו התקלקלו','שצדק מסתיר את השמש מכדור הארץ'], a:0, fb:'כשכדור הארץ רחוק מצדק, האור מאיו עובר עוד מאות מיליוני קילומטרים — וזה לוקח קצת פחות מ־<span class="num">17</span> דקות. רומר העריך <span class="num">22</span> דקות, אבל הרעיון היה נכון: האור לא מגיע מיד.' }
+  ],
+  younger:[
+    { q:'מה פרסי ספנסר גילה אחרי שהשוקולד נמס?', opts:['שגלי מיקרו יכולים לחמם אוכל — וכך נולד תנור המיקרוגל','שאסור לשים שוקולד בכיס','שהמגנטרון מקולקל','ששוקולד נמס תמיד בחורף'], a:0, fb:'ספנסר לא סתם ניקה את הכיס: הוא ניסה פופקורן וביצה, הבין שהגלים מחממים אוכל, ובעקבות זה רשמו פטנט ובנו את המיקרוגל הראשון.' }
+  ],
+  older:[
+    { q:'אילו התדירות של התנור הייתה גבוהה פי שניים, מה היה קורה לרווח בין הכתמים?', opts:['הוא היה גדל פי שניים','הוא היה קטן פי שניים','הוא היה נשאר אותו דבר','הכתמים היו נעלמים'], a:1, fb:'המהירות של הגל קבועה: <span class="math">מהירות = תדירות × אורך גל</span>. אם התדירות גדלה פי שניים, אורך הגל קטן פי שניים — וגם הרווח בין הכתמים, שהוא חצי גל, קטן פי שניים.' }
+  ]
+};
+function renderQ(el, d, onDone, isQuick){
+  el.innerHTML = (isQuick?'<div class="qc-label">בדיקה מהירה</div>':'')+'<div class="qt">'+d.q+'</div><div class="opts">'+d.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+['א','ב','ג','ד'][i]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="fb"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(el.classList.contains('locked')) return; el.classList.add('locked');
+    const i=+b.dataset.i, ok=i===d.a;
+    b.classList.add(ok?'right':'wrong'); if(!ok) el.querySelector('.opt[data-i="'+d.a+'"]').classList.add('right');
+    const fb=el.querySelector('.fb'); fb.innerHTML=(ok?'<span class="pill-ok">נכון! </span>':'<span class="pill-bad">לא בדיוק. </span>')+d.fb; fb.classList.add('show');
+    WOW.emit('item', { id: isQuick ? 'qc:'+el.id : 'mcq:'+(el.dataset.wow||'?'), kind: isQuick ? 'quick' : 'mcq', correct: ok, attempt: 1 });
+    onDone(ok);
+  });
+}
+Object.entries(QC).forEach(([id,d])=>{ renderQ(document.getElementById(id), d, ok=>{ S.qc[id]=ok; if(d.btn) document.getElementById(d.btn).disabled=false; }, true); });
+
+/* ---------- test ---------- */
+let testBuilt=false;
+const MCQ_N = 4;
+function buildTest(){
+  if(testBuilt) return; testBuilt=true;
+  const list=[...MCQ.shared, ...(MCQ[S.track]||MCQ.younger)]; const box=document.getElementById('mcqs'); box.innerHTML='';
+  list.forEach((d,i)=>{ const el=document.createElement('div'); el.className='q'; el.dataset.wow = i<MCQ.shared.length ? 'shared:'+i : S.track+':'+(i-MCQ.shared.length); box.appendChild(el); renderQ(el, {...d, q:(i+1)+'. '+d.q}, ok=>{ S.mcq[i]=ok; }); });
+  buildOrder();
+}
+const ORDER=[
+  {id:'a', t:'מוציאים מהתנור את הצלחת המסתובבת.'},
+  {id:'b', t:'מחממים את השוקולד כמה שניות, עד שמופיעים כתמים נמסים.'},
+  {id:'c', t:'מודדים בסרגל את המרחק בין שני כתמים שכנים.'},
+  {id:'d', t:'מכפילים את המרחק בשתיים — זה אורך הגל.'},
+  {id:'e', t:'כופלים את אורך הגל, במטרים, בתדירות שעל המדבקה.'},
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildOrder(){ const cards=shuffle([...ORDER]); const box=document.getElementById('order'); box.innerHTML='';
+  cards.forEach(c=>{ const el=document.createElement('button'); el.className='card'; el.dataset.id=c.id; el.innerHTML='<span class="n"></span><span>'+c.t+'</span>'; el.onclick=()=>pickOrder(c.id); box.appendChild(el); }); }
+function pickOrder(id){ if(S.orderScore!==null) return; const i=S.order.indexOf(id);
+  if(i>=0){ S.order.splice(i,1); } else S.order.push(id);
+  document.querySelectorAll('#order .card').forEach(c=>{ const k=S.order.indexOf(c.dataset.id); c.classList.toggle('picked',k>=0); c.querySelector('.n').textContent=k>=0?k+1:''; });
+  orderCheck.disabled = S.order.length!==ORDER.length; }
+function resetOrder(){ S.order=[]; S.orderScore=null; orderFb.classList.remove('show'); buildOrder(); orderCheck.disabled=true; }
+function checkOrder(){
+  const o=S.order, correct=ORDER.map(c=>c.id);
+  const ok = o.length===correct.length && o.every((id,i)=>id===correct[i]);
+  if(S.orderFirst==null) S.orderFirst = ok?1:0;   /* a retry after the per-card marks keeps the first score */
+  S.orderScore = S.orderFirst;
+  WOW.emit('item', { id:'order', kind:'order', correct: ok, attempt: wowTry('order') });
+  document.querySelectorAll('#order .card').forEach(c=>{ const id=c.dataset.id, good = o.indexOf(id)===correct.indexOf(id); c.classList.add(good?'ok':'ko'); });
+  orderFb.innerHTML = ok ? (S.orderFirst===0 ? '<span class="pill-ok">עכשיו הסדר נכון!</span> הנקודה נקבעת בניסיון הראשון, אבל עכשיו זה אצלכם: ' : '<span class="pill-ok">בדיוק ככה!</span>')+' בלי צלחת מסתובבת ← מחממים עד שיש כתמים ← מודדים רווח בין כתמים ← מכפילים בשתיים לגל שלם ← כופלים בתדירות. כל צעד צריך את התוצאה של הצעד שלפניו.' : '<span class="pill-bad">לא בדיוק.</span> שני רמזים: (1) את הצלחת מוציאים לפני שמחממים — אחרת לא יהיו כתמים. (2) קודם צריך גל שלם, ורק אז כופלים בתדירות.';
+  orderFb.classList.add('show');
+}
+function checkChallenge(){
+  const a=+chalA.value, b=+chalB.value, fb=document.getElementById('chalFb'); fb.classList.add('show');
+  const hasA=chalA.value!=='', hasB=chalB.value!=='';
+  const aOk = hasA && Math.abs(a-296460)<=300, bOk = hasB && Math.abs(b-1.18)<0.6;   /* 2 × 16.2 = 32.4 cm = 0.324 m; 0.324 × 915,000,000 = 296,460,000 m/s = 296,460 km/s; (300,000 − 296,460) ÷ 300,000 ≈ 1.2% → 1% */
+  const allOk = aOk && bOk; S.challenge = S.challenge || allOk;
+  const hintA = (hasA && Math.abs(a-148230)<=300) ? '(א): שכחתם להכפיל בשתיים. <span class="num">16.2</span> סנטימטר הם רק חצי גל: <span class="math">2 × 16.2 = ?</span>'
+    : (hasA && Math.abs(a-296460000)<=300000) ? '(א): זה במטרים לשנייה. כדי לקבל קילומטרים בשנייה מחלקים ב־<span class="num">1,000</span>.'
+    : (hasA && (Math.abs(a-29646000)<=30000 || Math.abs(a-29646000000)<=30000000)) ? '(א): בדקו את היחידות: את אורך הגל צריך להפוך למטרים לפני הכפל — <span class="math">32.4 ס״מ = 0.324 מ׳</span>.'
+    : (hasA && Math.abs(a-793800)<=1000) ? '(א): השתמשתם בתדר של המיקרוגל הביתי. בתנור הזה התדירות היא <span class="num">915,000,000</span> בשנייה.'
+    : '(א): רמז — קודם אורך הגל: <span class="math">2 × 16.2 = ?</span> סנטימטר, אחר כך במטרים, ואז כפול <span class="num">915,000,000</span>, ובסוף חלקי <span class="num">1,000</span>.';
+  const hintB = (hasB && Math.abs(b-0.0118)<0.002) ? '(ב): זה החלק מתוך <span class="num">1</span>. כדי לקבל אחוזים, כופלים ב־<span class="num">100</span>.'
+    : (hasB && Math.abs(b-98.8)<1.01) ? '(ב): זה כמה אחוזים מ־<span class="num">300,000</span> המדידה <b>היא</b>. השאלה כמה היא <b>רחוקה</b>: <span class="math">100 − 98.8 = ?</span>'
+    : '(ב): רמז — כמה חסר עד <span class="num">300,000</span>? <span class="math">300,000 − 296,460 = ?</span> ואז חלקו ב־<span class="num">300,000</span> וכפלו ב־<span class="num">100</span>.';
+  fb.innerHTML = allOk ? '<span class="pill-ok">מרשים.</span> (א) <span class="math">2 × 16.2 = 32.4</span> ס״מ <span class="math">= 0.324</span> מ׳, ו־<span class="math">0.324 × 915,000,000 = 296,460,000</span> מטר בשנייה, כלומר <span class="num">296,460</span> קילומטר בשנייה. (ב) <span class="math">300,000 − 296,460 = 3,540</span>, ו־<span class="math">3,540 ÷ 300,000 ≈ 0.012</span>, כלומר כ־<span class="num">1%</span>. תדר אחר, גל אחר, כתמים אחרים — ואותה מהירות של אור! עכשיו פתחו את השאלה למחשבה שלמטה.'
+    : aOk ? '<span class="pill-ok">(א) נכון — <span class="num">296,460</span> קילומטר בשנייה.</span> '+hintB
+    : bOk ? '<span class="pill-ok">(ב) נכון — כ־<span class="num">1%</span>.</span> '+hintA
+    : '<span class="pill-bad">עוד לא.</span> '+hintA+(hasB?' '+hintB:'');
+  WOW.emit('item', { id:'challenge', kind:'challenge', correct: allOk, attempt: wowTry('challenge') });
+}
+function checkNum(t){
+  if(t==='adv'){ const mr=+numAdvR.value, mn=+numAdv.value, fb=document.getElementById('numFbAdv');
+    if(numAdv.value==='' && numAdvR.value===''){ fb.innerHTML='<span class="pill-bad">השדות ריקים.</span> כתבו מספרים.'; fb.classList.add('show'); return; }
+    const hasD=numAdvR.value!=='', hasY=numAdv.value!=='';
+    const dOk=(hasD && Math.abs(mr-308700)<=300), yOk=(hasY && Math.abs(mn-486)<=3), sc = dOk&&yOk?2:((dOk||yOk)?1:0);   /* 2 × 6.3 = 12.6 cm; 0.126 × 2,450,000,000 = 308,700,000 m/s = 308,700 km/s; 150,000,000 ÷ 308,700 ≈ 485.9 s */
+    S.num=Math.max(S.num||0, sc);
+    WOW.emit('item', { id:'num:adv', kind:'num', correct: dOk&&yOk, partial: sc, attempt: wowTry('num:adv') });
+    const hintD = (hasD && Math.abs(mr-154350)<=300) ? 'ב־(א): שכחתם להכפיל בשתיים — <span class="num">6.3</span> סנטימטר הם חצי גל: <span class="math">2 × 6.3 = ?</span>'
+      : (hasD && Math.abs(mr-308700000)<=300000) ? 'ב־(א): זה במטרים לשנייה. חלקו ב־<span class="num">1,000</span> כדי לקבל קילומטרים בשנייה.'
+      : (hasD && (Math.abs(mr-30870000)<=30000 || Math.abs(mr-30870000000)<=30000000)) ? 'ב־(א): בדקו יחידות — <span class="math">12.6 ס״מ = 0.126 מ׳</span>.'
+      : 'רמז ל־(א): <span class="math">2 × 6.3 = ?</span> סנטימטר, הפכו למטרים, כפלו ב־<span class="num">2,450,000,000</span>, וחלקו ב־<span class="num">1,000</span>.';
+    const hintY = (hasY && Math.abs(mn-500)<=1) ? 'ב־(ב): השתמשתם ב־<span class="num">300,000</span>. השאלה מבקשת את המהירות שמצאתם ב־(א): <span class="math">150,000,000 ÷ 308,700 ≈ ?</span>'
+      : (hasY && Math.abs(mn-8.1)<0.15) ? 'ב־(ב): זה בדקות! השאלה מבקשת שניות.'
+      : (hasY && Math.abs(mn-972)<=6) ? 'ב־(ב): השתמשתם במהירות של חצי גל. בדקו שוב את (א).'
+      : 'רמז ל־(ב): זמן = דרך ÷ מהירות. חלקו את <span class="num">150,000,000</span> במהירות מ־(א).';
+    fb.innerHTML = (dOk&&yOk) ? '<span class="pill-ok">מדויק!</span> (א) <span class="math">2 × 6.3 = 12.6</span> ס״מ <span class="math">= 0.126</span> מ׳, ו־<span class="math">0.126 × 2,450,000,000 = 308,700,000</span> מטר בשנייה — <span class="num">308,700</span> קילומטר בשנייה. (ב) <span class="math">150,000,000 ÷ 308,700 ≈ 486</span> שניות, כמעט <span class="num">8</span> דקות. עם הערך האמיתי יוצא כ־<span class="num">500</span> שניות: מדידה שגדולה בכ־<span class="num">3%</span> משנה את התשובה ב־<span class="num">14</span> שניות.'
+      : dOk ? '<span class="pill-ok">(א) נכון — <span class="num">308,700</span> קילומטר בשנייה.</span> '+hintY
+      : yOk ? '<span class="pill-ok">(ב) נכון — כ־<span class="num">486</span> שניות.</span> '+hintD
+      : '<span class="pill-bad">עוד לא.</span> '+hintD+(hasY?' '+hintY:'');
+    fb.classList.add('show'); return; }
+  const v=+document.getElementById(t==='younger'?'numYounger':'numOlder').value, fb=document.getElementById(t==='younger'?'numFbYounger':'numFbOlder');
+  if(t==='younger'){ const raw=document.getElementById('numYounger').value; const ok=Math.abs(v-3)<0.01; if(raw!=='') S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:younger', kind:'num', correct: ok, attempt: wowTry('num:younger') }); fb.innerHTML= (raw==='')?'<span class="pill-bad">השדה ריק.</span> כתבו מספר.':ok?'<span class="pill-ok">נכון!</span> גל שלם הוא <span class="math">2 × 6 = 12</span> סנטימטר, ולרוחב התנור נכנסים <span class="math">36 ÷ 12 = 3</span> גלים שלמים.':(Math.abs(v-6)<0.01?'<span class="pill-bad">כמעט!</span> חילקתם ב־<span class="num">6</span>, אבל <span class="num">6</span> סנטימטר הם רק חצי גל. גל שלם: <span class="math">2 × 6 = ?</span>, ואז <span class="math">36 ÷ ? </span>':(Math.abs(v-12)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">12</span> סנטימטר זה האורך של גל אחד. כמה גלים כאלה נכנסים ב־<span class="num">36</span> סנטימטר? <span class="math">36 ÷ 12 = ?</span>':(Math.abs(v-1.5)<0.01?'<span class="pill-bad">עוד לא.</span> נראה שחילקתם ב־<span class="num">24</span>. גל שלם הוא פי שניים מ־<span class="num">6</span>: <span class="math">2 × 6 = ?</span>':'<span class="pill-bad">עוד לא.</span> רמז: קודם מצאו כמה ארוך גל שלם — פי שניים מ־<span class="num">6</span> סנטימטר. אחר כך: כמה גלים כאלה נכנסים ב־<span class="num">36</span> סנטימטר?'))); }
+  else { const rawO=document.getElementById('numOlder').value; if(rawO===''){ fb.innerHTML='<span class="pill-bad">השדה ריק.</span> כתבו מספר.'; fb.classList.add('show'); return; } const ok=Math.abs(v-294000)<=500; S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:older', kind:'num', correct: ok, attempt: wowTry('num:older') }); fb.innerHTML= ok?'<span class="pill-ok">מדויק!</span> גל שלם: <span class="math">2 × 6 = 12</span> ס״מ <span class="math">= 0.12</span> מ׳. <span class="math">0.12 × 2,450,000,000 = 294,000,000</span> מטר בשנייה — <span class="num">294,000</span> קילומטר בשנייה — רחוק רק כ־<span class="num">2%</span> מהערך האמיתי!':(Math.abs(v-147000)<=500?'<span class="pill-bad">כמעט!</span> שכחתם להכפיל בשתיים: <span class="num">6</span> סנטימטר הם חצי גל. <span class="math">2 × 6 = ?</span>':(Math.abs(v-294000000)<=500000?'<span class="pill-bad">כמעט!</span> זה במטרים לשנייה. השאלה בקילומטרים בשנייה: חלקו ב־<span class="num">1,000</span>.':((Math.abs(v-29400000)<=50000 || Math.abs(v-29400000000)<=50000000)?'<span class="pill-bad">עוד לא.</span> בדקו יחידות: <span class="math">12 ס״מ = 0.12 מ׳</span>, ורק אז כופלים.':'<span class="pill-bad">עוד לא.</span> רמז: גל שלם הוא פי שניים מ־<span class="num">6</span> סנטימטר. הפכו אותו למטרים, כפלו ב־<span class="num">2,450,000,000</span>, ובסוף חלקו ב־<span class="num">1,000</span>.'))); }
+  fb.classList.add('show'); }
+/* ---------- dictation ---------- */
+let rec=null, recOn=false;
+function toggleDictation(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg.textContent='ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד. (עובד בכרום ובאדג׳.)'; return; }
+  if(recOn){ rec.stop(); return; }
+  rec = new SR(); rec.lang='he-IL'; rec.interimResults=true; rec.continuous=true; const base=explain.value? explain.value.trim()+' ' : '';
+  rec.onresult=e=>{ let fin='', tmp=''; for(const r of e.results){ (r.isFinal?fin+=r[0].transcript+' ':tmp+=r[0].transcript); } explain.value=base+fin+tmp; };
+  rec.onerror=e=>{ micMsg.textContent = e.error==='not-allowed'||e.error==='service-not-allowed' ? 'אין הרשאה למיקרופון כאן — אפשר להקליד את ההסבר.' : 'ההקלטה נעצרה ('+e.error+'). אפשר לנסות שוב או להקליד.'; stopRec(); };
+  rec.onend=stopRec;
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micMsg.textContent='מקליט... דברו ברור, ולחצו שוב כדי לעצור.'; }catch(err){ micMsg.textContent='לא הצלחנו להתחיל הקלטה — אפשר להקליד.'; }
+}
+function stopRec(){ recOn=false; micBtn.classList.remove('rec'); if(micMsg.textContent.startsWith('מקליט')) micMsg.textContent='ההקלטה נעצרה. אפשר לערוך את הטקסט.'; }
+
+
+/* ---------- explain-back grading ---------- */
+const RUBRIC=[
+  'כתבתי שמוציאים את הצלחת המסתובבת, כדי שהשוקולד יימס בכתמים ולא בכל מקום.',
+  'הסברתי שהכתמים הם המקומות שבהם הגלים בתנור הכי חזקים, ושהמרחק בין שני כתמים הוא חצי גל.',
+  'כתבתי שמודדים את המרחק בין הכתמים ומכפילים בשתיים כדי לקבל את אורך הגל.',
+  'הסברתי שכופלים את אורך הגל בתדירות שעל המדבקה (<span class="num">2,450,000,000</span> בשנייה), כי <span class="math">מהירות = תדירות × אורך גל</span>.',
+  'הוספתי פרט מדויק: שיוצא כמעט <span class="num">300,000</span> קילומטר בשנייה, שהגלים קופצים מהדפנות ויוצרים גל עומד, או שצריך להפוך סנטימטרים למטרים.',
+];
+const MODEL='קודם מוציאים מהמיקרוגל את הצלחת המסתובבת, כדי שהשוקולד יעמוד במקום. בתוך התנור הגלים קופצים מהדפנות ויוצרים גל עומד: יש מקומות שבהם הגל חזק מאוד ומקומות שבהם הוא כמעט אפס. לכן השוקולד נמס בכתמים, והמרחק בין שני כתמים שכנים הוא חצי גל — בערך <span class="num">6</span> סנטימטר. מכפילים בשתיים ומקבלים את אורך הגל, בערך <span class="num">12</span> סנטימטר, כלומר <span class="num">0.12</span> מטר. על המדבקה של התנור כתוב שהגל מתנדנד <span class="num">2,450,000,000</span> פעמים בשנייה. <span class="math">מהירות = תדירות × אורך גל</span>, ויוצא כמעט <span class="num">300,000</span> קילומטר בשנייה — מהירות האור.';
+/* ---------- AI backend: the Claude viewer's `sample` capability (the parent's review copy) or the ארטו proxy (public site) ---------- */
+let samplePromise = IN_CLAUDE ? window.claude.use('sample').catch(()=>null) : Promise.resolve(null);
+const PX = {
+  key:'wow-arto',
+  load(){ try{ const d=JSON.parse(localStorage.getItem(this.key)||'null'); return d&&d.token&&(Date.now()-d.at<5*3600e3)?d:null; }catch(e){ return null; } },
+  save(d){ try{ localStorage.setItem(this.key, JSON.stringify(d)); }catch(e){} },
+  async post(path, body, timeoutMs){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), timeoutMs||30000);
+    let r; try{ r=await fetch(PROXY.url.replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal}); }
+    catch(e){ const err=new Error('network'); err.code='network'; throw err; }
+    finally{ clearTimeout(timer); }
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(!r.ok){ const err=new Error(j.error||('http_'+r.status)); err.code=j.error||('http_'+r.status); err.data=j; throw err; }
+    return j;
+  },
+  async token(fresh){
+    const d=this.load(); if(d && !fresh) return d.token;
+    const j = PROXY.app ? await this.post('/session',{kidToken:RT.kidToken||'', edition_n:EDITION.n}, 12000) : await this.post('/session',{password:gatePw()}, 12000);
+    this.save({token:j.token, at:Date.now()}); this.meter(j); return j.token;
+  },
+  meter(j){ if(!j || typeof j.remaining!=='number') return; const el=document.getElementById('artoLeft'); if(!el) return;
+    const n=j.remaining; el.hidden = !(n<=5); el.textContent = n<=0 ? 'ארטו סיים להיום' : n===1 ? 'עוד שאלה אחת להיום' : 'עוד '+n+' שאלות להיום'; },
+  async chat(system, messages, max_tokens){
+    const call = async tok => { const j = PROXY.app ? await this.post('/chat',{token:tok, messages}, 40000) : await this.post('/chat',{token:tok, system, messages, max_tokens}, 40000); this.meter(j); return j.text; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  },
+  async grade(explanation){                       // app mode only: the server owns the grading prompt (lesson context + rubric)
+    const call = async tok => { const j=await this.post('/grade',{token:tok, explanation}, 40000); this.meter(j); return j; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  }
+};
+const AI = {
+  mode:null,
+  async init(){ if(this.mode) return this.mode; const s=await samplePromise; this.mode = s?'sample':(PROXY.url?'proxy':'none'); return this.mode; },
+  async chat(system, history, onText){            // history: [{role,content}…], last one is the user's
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; const turns=[{role:'user', content: system+'\n\n(ענה ישירות לשאלת הילד/ה שלהלן.)\n\n'+history[0].content}, ...history.slice(1)]; const r=await s(turns,{modelTier:'default', cache:false, onText:({text})=>onText&&onText(text)}); return r.text; }
+    if(m==='proxy') return await PX.chat(system, history, 600);
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  },
+  async grade(explanation, prompt){              // explain-it-back: the app grades server-side; the kit modes build the prompt here
+    const m=await this.init();
+    if(m==='proxy' && PROXY.app) return await PX.grade(explanation);
+    return await this.json(prompt);
+  },
+  async json(prompt){
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; return await s.json(prompt,{modelTier:'quick', cache:false}); }
+    if(m==='proxy'){ const t=await PX.chat('אתה מחזיר JSON תקין בלבד — בלי טקסט לפני או אחרי, בלי סימוני קוד.', [{role:'user', content:prompt}], 400); const mm=t.match(/\{[\s\S]*\}/); return JSON.parse(mm?mm[0]:t); }
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  }
+};
+function artoError(e){
+  const c=e&&e.code;
+  if(c==='daily_limit') return 'ארטו כבר ענה על הרבה שאלות היום, ועכשיו הוא נח. מחר הוא חוזר! בינתיים אפשר לשאול את אבא או אמא.';
+  if(c==='cap' && e.data && e.data.demo) return 'ההדגמה נותנת '+(e.data.cap||3)+' שאלות. עם הרשמה, ארטו עונה לילדים עד 30 שאלות ביום — והשיעור תמיד חינם.';
+  if(c==='cap') return (e.data&&e.data.subscribed) ? 'ארטו סיים להיום — נמשיך מחר.' : 'ארטו ענה על '+((e.data&&e.data.cap)||3)+' שאלות היום. רוצה עוד? ההורים יכולים להפעיל אותו.';
+  if(c==='off_closed') return 'ארטו חוזר מחר עם השיעור הבא.';
+  if(c==='bad_kid'||c==='no_kid') return 'הקישור הזה לא מזוהה — בקשו מההורים קישור חדש.';
+  if(c==='session_limit') return 'ארטו צריך הפסקה — נסו שוב עוד כמה דקות.';
+  if(c==='wrong_password'||c==='password_not_configured') return 'משהו לא מסתדר עם סיסמת הכניסה — אמרו לאבא.';
+  if(c==='too_many_attempts') return 'יותר מדי ניסיונות — נסו שוב בעוד שעה.';
+  if(c==='network') return 'אין חיבור לארטו — בדקו את האינטרנט ונסו שוב.';
+  if(c==='rate_limited'||c==='upstream_error') return 'ארטו צריך לנוח דקה — נסו שוב עוד רגע.';
+  if(c==='cancelled') return 'בוטל.';
+  if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='no_ai') return 'ארטו לא זמין בדפדפן הזה.';
+  return 'משהו השתבש ('+(c||'שגיאה')+'). נסו שוב.';
+}
+const ARTO_OFF = c => ['daily_limit','cap','off_closed','bad_kid','no_kid','wrong_password','password_not_configured','too_many_attempts','not_granted','sampling_disabled','capability_disabled','no_ai'].includes(c);
+async function gradeExplain(){
+  const txt=explain.value.trim(); S.explainText=txt; const fb=document.getElementById('explainFb'); fb.classList.add('show');
+  if(txt.length<15){ fb.innerHTML=G('כתוב או הקלט עוד קצת — לפחות שני משפטים. אתה יודע את זה!','כתבי או הקליטי עוד קצת — לפחות שני משפטים. את יודעת את זה!'); return; }
+  explainBtn.disabled=true; fb.innerHTML='בודקים את ההסבר...'; S.explainGraded=true;
+  const mode = await AI.init();
+  if(mode!=='none'){
+    try{
+      /* lint-ignore: math */
+      const who = (F()?'ילדה בכיתה '+KID().grade+' (בת '+KID().age+')':'ילד בכיתה '+KID().grade+' (בן '+KID().age+')') + (KID().level==='advanced'?' — ברמה מתקדמת: דרוש/י הסבר מלא של המנגנון: הגלים במיקרוגל מוחזרים מדפנות המתכת ונפגשים עם עצמם ויוצרים גל עומד, עם בטנים (חם) וצמתים (כמעט אפס); בלי צלחת מסתובבת השוקולד נמס רק בבטנים, והמרחק בין בטנים שכנות הוא חצי אורך גל; לכן אורך גל = 2 × רווח (כ־12.2 ס״מ), הופכים למטרים, ומהירות = תדירות × אורך גל = 2,450,000,000 × 0.122 ≈ 300,000,000 מטר בשנייה; ולא רק "מודדים ומכפילים" בלי להסביר למה הרווח הוא חצי גל ולמה כופלים בתדירות':'');
+      /* lint-ignore: math */
+      const prompt = 'את/ה מורה חם/ה ומעודד/ת ל'+who+'. הילד/ה למד/ה היום על "'+EDITION.title+'". הרעיונות המרכזיים: (1) פרסי ספנסר, מהנדס ברייתיאון שלא סיים בית ספר יסודי, שם לב (לפי הסיפור, בסביבות 1945) ששוקולד בכיס נמס ליד מגנטרון של מכ״ם; ניסה פופקורן וביצה; פטנט הוגש ב־8 באוקטובר 1945, והמיקרוגל הראשון יצא ב־1947; (2) גל: תדירות (כמה גלים בשנייה) × אורך גל = מהירות; אם התדירות גדלה, אורך הגל קטן והמהירות לא משתנה; גלי מיקרו ואור הם אותו סוג גל, וכולם במהירות האור; (3) בתוך המיקרוגל הגלים מוחזרים מהדפנות ויוצרים גל עומד — מקומות חמים (בטנים) ומקומות כמעט קרים (צמתים); הצלחת המסתובבת מערבבת אותם; בלי סיבוב השוקולד נמס בכתמים, במרחק חצי גל זה מזה (כ־6.1 ס״מ); (4) החשבון: אורך גל = 2 × רווח ≈ 12.2 ס״מ = 0.122 מ׳; 0.122 × 2,450,000,000 ≈ 299,000,000 מטר בשנייה ≈ 300,000 קילומטר בשנייה; (5) המיקרוגל מחמם כי מולקולות קוטביות (בעיקר מים) מסתובבות אחרי השדה ומתחככות; 2.45 גיגה־הרץ אינו "התדר המיוחד של המים"; (6) רומר ב־1676 גילה שלאור יש מהירות כי ההיעלמויות של איו, ירח של צדק, איחרו כשכדור הארץ רחוק מצדק — הוא העריך 22 דקות, היום ידוע כ־16.7. חישובי המבחן: צעיר — 2 × 6 = 12 ס״מ, 36 ÷ 12 = 3 גלים; בוגר — 0.12 × 2,450,000,000 = 294,000,000 מ׳ לשנייה = 294,000 ק״מ בשנייה; מתקדם — 0.126 × 2,450,000,000 = 308,700 ק״מ בשנייה, 150,000,000 ÷ 308,700 ≈ 486 שניות; אתגר — 0.324 × 915,000,000 = 296,460 ק״מ בשנייה, כ־1% פחות מ־300,000.\n\nההסבר של הילד/ה:\n"""'+txt+'"""\n\nהחזר/י JSON בלבד, בלי טקסט נוסף: {"stars": 1|2, "praise": "משפט אחד ספציפי על מה שהיה טוב בהסבר", "missing": ["רעיון חסר או לא מדויק, בקצרה"], "tip": "משפט אחד מעודד שמכוון להשלמה"}. missing: עד 2 פריטים, יכול להיות ריק. stars: 2 אם ההסבר כולל גם את הכתמים (בלי סיבוב השוקולד נמס בכתמים, והמרחק ביניהם קשור לאורך הגל — חצי גל) וגם את החשבון (מכפילים בשתיים לאורך גל וכופלים בתדירות שעל התנור); 1 אם יש רק חלק. הסבר שאומר שהמרחק בין הכתמים הוא גל שלם, ששוקולד נמס בגלל האור של המנורה בתנור, או שהמיקרוגל עובד באש — לתקן בעדינות. כתוב/כתבי בעברית פשוטה ובגובה העיניים, '+(F()?'בלשון נקבה':'בלשון זכר')+', בלי להעליב. חישובים כותבים משמאל לימין.';
+      const r = await AI.grade(txt, prompt);
+      WOW.emit('item', { id:'explain', kind:'explain', stars: Math.max(1,Math.min(2,Number(r&&r.stars)||1)), graded:'ai', attempt: wowTry('explain') });
+      const stars=Math.max(1,Math.min(2,+r.stars||1)); S.explain=stars;
+      fb.innerHTML='<div class="stars">'+'★'.repeat(stars)+'<span class="off">'+'★'.repeat(2-stars)+'</span></div><p style="margin:8px 0"><b>'+fmtBot(r.praise||'')+'</b></p>'+(r.missing&&r.missing.length?'<p style="margin:0 0 8px">מה עוד אפשר להוסיף: '+r.missing.map(fmtBot).join(' · ')+'</p>':'')+'<p class="small" style="margin:0">'+fmtBot(r.tip||'')+'</p><details style="margin-top:10px"><summary>ההסבר של המורה</summary><p>'+MODEL+'</p></details>';
+      explainBtn.textContent='נבדק'; return;
+    }catch(e){ /* fall through to the self-check rubric */ }
+  }
+  fb.innerHTML='<p style="margin:0 0 8px">'+G('קרא את ההסבר שלך, וסמן מה כתבת:','קראי את ההסבר שלך, וסמני מה כתבת:')+'</p>'+RUBRIC.map((r,i)=>'<label class="chk"><input type="checkbox" data-r="'+i+'" onchange="rubricChange()"><span>'+r+'</span></label>').join('')+'<div class="stars" id="rubStars"><span class="off">★★</span></div><details style="margin-top:10px"><summary>ההסבר של המורה — להשוואה</summary><p>'+MODEL+'</p></details>';
+  explainBtn.textContent='נבדק';
+}
+function rubricChange(){
+  const n=[...document.querySelectorAll('#explainFb input:checked')].length, need = S.track==='younger' ? 3 : 4;
+  S.explain = n>=need ? 2 : n>=2 ? 1 : 0;
+  WOW.emit('item', { id:'explain', kind:'explain', stars: S.explain, graded:'rubric', attempt: wowTry('explain') });
+  rubStars.innerHTML='★'.repeat(S.explain)+'<span class="off">'+'★'.repeat(2-S.explain)+'</span>';
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const mcq=Object.values(S.mcq).filter(Boolean).length, order=S.orderScore||0, num=S.num||0, ex=S.explain||0, chal = (S.track==='older' && S.challenge) ? 2 : 0;
+  const total=mcq+order+num+ex+chal, max=MCQ_N+1+2+2+(S.track==='older'?2:0), pct=Math.round(total/max*100);
+  goTo(10);
+  const ring=document.getElementById('ring'); setTimeout(()=>{ ring.style.setProperty('--p',pct); },50); ringTxt.textContent=pct+'%';
+  wowMeter.style.width='0'; setTimeout(()=>{ wowMeter.style.width=Math.max(30,pct)+'%'; },300);
+  const name=NAME();
+  resTitle.textContent = pct>=80?name+', '+G('חוקר אור אמיתי','חוקרת אור אמיתית')+' — כל הכבוד!':pct>=60?name+', השוקולד כבר נמס בכתמים!':name+', גם ספנסר התחיל מכתם אחד בכיס — כל צעד נחשב!';
+  resLine.innerHTML='<b class="num">'+total+'</b> מתוך '+max+' נקודות.';
+  resDetail.innerHTML='שאלות: <span class="math">'+mcq+'/'+MCQ_N+'</span> · סידור: <span class="math">'+order+'/1</span> · חישוב: <span class="math">'+num+'/2</span> · ההסבר שלי: <span class="math">'+ex+'/2</span>'+(S.track==='older'?' · האתגר: <span class="math">'+chal+'/2</span>'+(S.challenge?'':' · <button class="btn small ghost" onclick="goTo(5)">האתגר בפרק 5 עוד פתוח</button>'):'');
+  const target=2;                                                       // about seven and a half laps
+  const diff = S.guess ? (S.guess===target ? 0 : 9) : 9;               // 0 = the right answer
+  if(!S.guess){ resGuess.innerHTML='לא ניחשתם בהתחלה. התשובה: אילו אור היה מקיף את כדור הארץ, הוא היה עושה <b>בערך שבע וחצי הקפות בשנייה</b> — כמעט <span class="num">300,000</span> קילומטר בשנייה.'; }
+  else if(S.guess===target){ resGuess.innerHTML='בהתחלה ניחשתם <b>בערך שבע וחצי הקפות</b> — וקלעתם. ועכשיו גם מדדתם את זה בעצמכם: <span class="math">0.122 × 2,450,000,000 ≈ 300,000,000</span> מטר בשנייה.'; }
+  else { resGuess.innerHTML='בהתחלה ניחשתם: <b>'+fmtSigns(S.guess)+'</b>. התשובה: בערך שבע וחצי הקפות בשנייה — כמעט <span class="num">300,000</span> קילומטר בשנייה, וזה בדיוק מה שהשוקולד מדד.'; }
+  S.result={total,max,pct};
+
+  /* completion gate & password vault */
+  const todo = [
+    [Object.keys(S.mcq).length>=MCQ_N, 'לענות על כל '+MCQ_N+' השאלות'],
+    [S.orderScore!==null, 'לבדוק את סידור השלבים'],
+    [S.num!==null, 'לפתור את שאלת החישוב'],
+    [S.explainGraded, 'לכתוב או להקליט הסבר ולבדוק אותו'],
+  ];
+  const complete = todo.every(t=>t[0]);
+  const vault=document.getElementById('vault');
+  if(complete){
+    vault.classList.add('open'); vaultLock.textContent='🔓';
+    vaultTitle.textContent='הסיסמה הסודית של היום היא:';
+    /* in the app the secret never travels in the page: it arrives with the server's answer to the completion */
+    vaultBody.innerHTML='<div class="pw">'+((RT&&RT.kidToken)?'…':esc(decodePw()))+'</div><p class="small" style="margin:0">'+G('ספר','ספרי')+' אותה לאבא או לאמא — הם יודעים מה היא פותחת. הסיסמה מתחלפת כל יום.</p>';
+  } else {
+    vault.classList.remove('open'); vaultLock.textContent='🔒';
+    vaultTitle.textContent='הסיסמה הסודית של היום עדיין נעולה';
+    vaultBody.innerHTML='<p style="margin:0 0 6px">כדי לפתוח אותה צריך לסיים את כל המבחן:</p><div class="todo">'+todo.map(t=>'<span class="'+(t[0]?'ok':'no')+'">'+(t[0]?'✓ ':'○ ')+t[1]+'</span>').join('')+'</div><div style="margin-top:12px"><button class="btn small" onclick="goTo(9)">חזרה למבחן</button></div>';
+  }
+
+  /* XP & level (same formula the nightly bot uses) */
+  const st = STATS[S.kid]||{streak:0,best:0,xp:0,badges:[]};
+  const streakAfter = (complete && !LATE) ? st.streak+1 : st.streak;
+  const xpBase = total*10, xpDone = complete?20:0, xpStreak = (complete && !LATE)?Math.min(50, streakAfter*5):0, xpToday = xpBase+xpDone+xpStreak;
+  document.getElementById('xpToday').textContent='+'+xpToday;
+  xpDetail.innerHTML='<span class="math">'+total+' × 10 = '+xpBase+'</span> על הנקודות'+(complete?' · <span class="math">+20</span> על סיום המבחן'+(LATE?' · השלמה מאוחרת — בלי בונוס רצף':' · <span class="math">+'+xpStreak+'</span> בונוס רצף'):' · (בונוס מחכה '+G('למי שמסיים','למי שמסיימת')+' את המבחן)');
+  const xpTotal = st.xp+xpToday, lv=levelFor(xpTotal,F()), prevLv=levelFor(st.xp,F());
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (xpTotal-LEVELS[lv.i][0]) : 1;
+  setTimeout(()=>{ xpBar.style.width=Math.round(into/span*100)+'%'; },200);
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+xpTotal+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-xpTotal)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!')+(lv.i>prevLv.i?' — <b>עלית רמה היום!</b>':'');
+
+  /* streak: last 7 days, labelled by day of month */
+  streakLine.innerHTML = LATE ? 'זה גיליון מ־<b class="num">'+EDITION.date.split('-').reverse().join('.')+'</b>. השלמה מאוחרת נותנת XP, אבל לא נספרת ברצף — הרצף נבנה מהגיליון של היום.' : complete ? '<b class="num">'+streakAfter+'</b> '+(streakAfter===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">'+st.streak+'</b> · היום עוד לא נספר — '+G('סיים','סיימי')+' את המבחן.';
+  const row=document.getElementById('streakRow'); row.innerHTML=''; row.hidden=LATE;
+  const base=new Date(EDITION.date+'T12:00:00');
+  for(let i=6;i>=0;i--){ const d=new Date(base); d.setDate(base.getDate()-i); const s=document.createElement('span'); const hit = i===0 ? complete : (i<=st.streak); s.innerHTML='<span>'+(i===0?'היום':d.getDate()+'.'+(d.getMonth()+1))+'</span>'; if(hit) s.classList.add('hit'); if(i===0) s.classList.add('today'); row.appendChild(s); }
+  const nextMilestone=[3,7,14,30,100].find(m=>m>streakAfter);
+  streakNext.textContent = LATE ? '' : complete ? (nextMilestone?'עוד '+(nextMilestone-streakAfter)+' ימים לתג "רצף '+nextMilestone+'". מחר יש גיליון חדש!':'רצף אגדי.') : '';
+
+  /* badges */
+  const earned=[];
+  if(complete && !LATE && st.streak===0) earned.push(['1','היום הראשון']);
+  if(mcq===MCQ_N) earned.push(['✓','בלי טעויות']);
+  if(ex===2) earned.push(['★','המורה']);
+  if(diff<0.15) earned.push(['≈','ניחוש חד']);
+  if(S.track==='older' && S.challenge) earned.push(['Σ','האתגר']);
+  if(complete && !LATE && [3,7,14,30,100].includes(streakAfter)) earned.push(['🔥','רצף '+streakAfter]);
+  badgesTitle.textContent='תגים שזכית בהם היום';
+  const bb=document.getElementById('badges'); bb.innerHTML = earned.map(b=>'<span class="badge new"><span class="dot">'+b[0]+'</span>'+b[1]+'</span>').join('');
+  badgeNone.textContent = earned.length? '' : 'עוד לא — תגים מחכים '+G('למי שמסיים בלי טעויות, מסביר כמו מורה, או שומר','למי שמסיימת בלי טעויות, מסבירה כמו מורה, או שומרת')+' על רצף.';
+  S.game={complete, xpToday, streakAfter, badges:earned.map(b=>b[1])};
+  WOW.emit('finish', { score: total, max, complete });
+  reportCompletion();
+
+  /* one-tap report to the parent */
+  mailBtn.href = 'mailto:'+EDITION.parent+'?'+(KID().cc?'cc='+encodeURIComponent(KID().cc)+'&':'')+'subject='+encodeURIComponent('שורשים וכנפיים #'+EDITION.n+' · סיום · '+name)+'&body='+encodeURIComponent(summaryText());
+}
+function summaryText(){
+  const r=S.result||{total:0,max:9,pct:0}, g=S.game||{};
+  return 'שורשים וכנפיים #'+EDITION.n+' · '+EDITION.title+'\n'+NAME()+': '+r.total+'/'+r.max+' נקודות ('+r.pct+'%)'+(g.complete?' · המבחן הושלם ✓':' · המבחן לא הושלם')+'\nXP היום: +'+(g.xpToday||0)+(g.badges&&g.badges.length?' · תגים: '+g.badges.join(', '):'')+'\nהניחוש שלי (כמה פעמים אור מקיף את כדור הארץ בשנייה?): '+(S.guess?fmtSigns(S.guess):'—')+' (התשובה: בערך שבע וחצי)\n'+(S.explainText?'ההסבר שלי: '+S.explainText+'\n':'')+'\n'+EDITION.code+'|'+(S.kid||'')+'|'+r.total+'|'+r.max+'|'+(g.complete?'done':'partial')+(LATE?'|late':'');
+}
+async function copyResults(){
+  const txt=summaryText();
+  try{ await navigator.clipboard.writeText(txt); toast('הועתק! אפשר להדביק בוואטסאפ לאבא.'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('הועתק!');}catch(err){ toast('לא הצלחנו להעתיק — צלמו מסך!'); } ta.remove(); }
+}
+
+/* ---------- the app: completion POST (replaces the email hack), queued in localStorage when offline ---------- */
+const CQ_KEY='wow-cq';
+function cqLoad(){ try{ return JSON.parse(localStorage.getItem(CQ_KEY)||'[]'); }catch(e){ return []; } }
+function cqSave(q){ try{ localStorage.setItem(CQ_KEY, JSON.stringify(q.slice(-20))); }catch(e){} }
+async function postCompletion(body){
+  const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 10000);
+  try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/complete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status>=500 || r.status===0) throw new Error('server'); return { ok:r.ok, j }; }
+  finally{ clearTimeout(timer); }
+}
+async function flushQueue(){ if(!(RT&&RT.kidToken)) return; const q=cqLoad(); if(!q.length) return; const rest=[]; for(const b of q){ try{ await postCompletion(b); }catch(e){ rest.push(b); } } cqSave(rest); }
+function reportCompletion(){
+  if(!(RT&&RT.kidToken) || !S.result) return;
+  const g=S.game||{}, r=S.result;
+  const body={ token:RT.kidToken, edition_n:EDITION.n, score:r.total, max:r.max, complete:!!g.complete, late:LATE, challenge:!!S.challenge, client_at:new Date().toISOString() };
+  if(RT.profile && RT.profile.keep_explanations && S.explainText) body.answers={ explain:S.explainText };
+  postCompletion(body).then(({ok,j})=>{ if(ok && j && j.stats) applyServerStats(j); }).catch(()=>{ const q=cqLoad(); q.push(body); cqSave(q); const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה במכשיר ותישלח כשיהיה חיבור.'; } const pwEl=document.querySelector('.vault .pw'); if(pwEl && pwEl.textContent==='…') pwEl.textContent='הסיסמה תופיע כשיהיה חיבור'; });
+}
+function applyServerStats(j){   // the server's truth wins on the results screen (streak derived from completions, XP awarded once)
+  const st=j.stats, lv=levelFor(st.xp,F());
+  const pwEl=document.querySelector('.vault .pw'); if(pwEl && j.password) pwEl.textContent=j.password;
+  if(typeof j.xp_awarded==='number' && j.xp_awarded>=0) document.getElementById('xpToday').textContent='+'+j.xp_awarded;
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (st.xp-LEVELS[lv.i][0]) : 1;
+  xpBar.style.width=Math.round(into/span*100)+'%';
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+st.xp+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-st.xp)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!');
+  if(!LATE){ streakLine.innerHTML = st.streak>0 ? '<b class="num">'+st.streak+'</b> '+(st.streak===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">0</b> · '+G('סיים','סיימי')+' את המבחן כדי להתחיל רצף.';
+    const row=document.getElementById('streakRow'); [...row.children].forEach((s,i)=>{ const back=6-i; s.classList.toggle('hit', back===0 ? !!(S.game&&S.game.complete) : back<=st.streak-(S.game&&S.game.complete?1:0)); }); }
+  if(Array.isArray(j.new_badges) && j.new_badges.length){ const bb=document.getElementById('badges'); const have=new Set([...bb.querySelectorAll('.badge')].map(b=>b.textContent.trim())); j.new_badges.forEach(b=>{ if(!have.has(b)){ const s=document.createElement('span'); s.className='badge new'; s.innerHTML='<span class="dot">★</span>'+esc(b); bb.appendChild(s); } }); badgeNone.textContent=''; }
+  const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה. ההורים רואים אותה בלוח.'; }
+}
+
+/* ---------- the app: profile bootstrap ---------- */
+async function bootFromRuntime(){
+  if(!RT) return;
+  document.body.dataset.runtime = RT.kidToken ? 'app' : 'demo';
+  if(!RT.kidToken){ const dl=document.getElementById('demoLevel'); if(dl) dl.hidden=false; return; }
+  const status=document.getElementById('rtStatus'); if(status){ status.hidden=false; status.textContent='טוענים את הפרופיל…'; }
+  let p = RT.profile || null;
+  if(!p){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 8000);
+    try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken}),signal:ac.signal}); if(r.ok) p=await r.json(); }
+    catch(e){} finally{ clearTimeout(timer); }
+  }
+  if(p && p.kid){
+    RT.profile = p;
+    const id = p.kid.id || 'me';
+    setKids({ [id]: kidFromProfile(p.kid) }); STATS[id] = Object.assign({ streak:0, best:0, xp:0, badges:[] }, p.stats||{});
+    buildPicker(); pickKid(id); if(status) status.hidden=true;
+  } else {
+    /* offline profile: the lesson still works; standard level, no assistant, completion queued */
+    setKids({ me: kidFromProfile({ name:(RT.name||'אורח/ת'), feminine:!!RT.feminine, age:'', grade:'', level:'standard' }) }); STATS.me={ streak:0, best:0, xp:0, badges:[] };
+    buildPicker(); pickKid('me'); PROXY.url=''; if(status){ status.hidden=false; status.textContent='אין חיבור לשרת כרגע — אפשר ללמוד; התוצאה תישמר במכשיר ותישלח אחר כך.'; }
+  }
+  flushQueue();
+}
+function demoLevelChange(){ const gi=+document.getElementById('demoGrade').value, g=GRADES_HE[gi]||'ה', lv=['support','standard','advanced'][+document.getElementById('demoLevelSel').value]||'standard';
+  document.getElementById('demoGradeOut').textContent=g; document.getElementById('demoLevelOut').textContent=LEVEL_HE[lv];
+  Object.keys(KIDS).forEach(id=>{ const k=KIDS[id]; Object.assign(k, kidFromProfile({ name:k.name, feminine:k.f, age:String(7+gi), grade:g, level:lv })); }); buildPicker(); if(S.kid){ const id=S.kid; S.kid=null; S.started=false; pickKid(id); } }
+
+
+/* ---------- Arto, the assistant ---------- */
+/* lint-ignore: math */
+const LESSON_CONTEXT = 'השיעור של היום: "חפיסת השוקולד שמודדת את מהירות האור — במיקרוגל שבמטבח", מהדורה 84, כ״ז בכסלו תשפ״ז, היום השלישי של חנוכה, חג האורים (יום שני, 7 בדצמבר 2026). נושא: פיזיקה (גלים, תדירות, אורך גל, גל עומד, חימום במיקרוגל, מהירות האור), מתמטיקה (כפל במספרים ענקיים, יחידות, אחוז טעות, דרך ÷ מהירות), היסטוריה (פרסי ספנסר והמצאת המיקרוגל, אולה רומר) וחלל (ירחי צדק, אור מהשמש), עם קשר לישראל (אור ממטולה לאילת, המיקרוגל בזכרון יעקב עם אותה מדבקה של 2450 מגה־הרץ). העובדות: פרסי ספנסר (נולד ב־1894 במיין, אביו מת כשהיה בן 18 חודשים, עבד במפעל מגיל 12 בערך, למד רדיו לבד כאיש קשר בחיל הים) עבד ברייתיאון על מגנטרונים למכ״ם, והעלה את הייצור ממאה לאלפים ביום. לפי הסיפור, בסביבות סוף מלחמת העולם השנייה שוקולד בכיס שלו נמס ליד מגנטרון; המקורות חלוקים על הממתק ועל השנה (1945 או 1946), ואין מסמך מאותו יום. אחר כך ניסה פופקורן (התפוצץ) וביצה (התפוצצה על פני עמית). בקשת פטנט ב־8 באוקטובר 1945, הפטנט ניתן ב־1950. המיקרוגל המסחרי הראשון, ראדאריינג׳, 1947: כ־1.8 מטר, כ־340 ק״ג, כ־5,000 דולר. דגם ביתי קטן (אמאנה) ב־1967. ספנסר קיבל תואר דוקטור של כבוד. גלים: תדירות (בהרץ) × אורך גל = מהירות. בחבל של השיעור הגל רץ 6 מטר בשנייה: 1 נענוע — גל של 6 מ׳, 2 — 3 מ׳, 3 — 2 מ׳. גלי מיקרו, גלי רדיו ואור הם גלים חשמליים־מגנטיים שנעים כולם במהירות האור, ונבדלים באורך הגל. במיקרוגל ביתי התדירות 2,450,000,000 בשנייה (2.45 גיגה־הרץ), כתוב על המדבקה בגב התנור; אורך הגל כ־12.2 ס״מ. הדפנות ממתכת מחזירות את הגלים ונוצר גל עומד: בטנים חמות וצמתים קרים; הצלחת המסתובבת מעבירה את האוכל ביניהם כדי לחמם שווה. בלי סיבוב השוקולד נמס בכתמים, ומבטן לבטן יש חצי אורך גל, כ־6.1 ס״מ. החשבון: 2 × 6.1 = 12.2 ס״מ = 0.122 מ׳, 0.122 × 2,450,000,000 ≈ 298,900,000 מטר בשנייה; הערך המדויק 299,792,458 מ׳ לשנייה. טעות של מילימטר בסרגל משנה את התוצאה בכ־5,000 ק״מ בשנייה. בתנור אמיתי הכתמים לא תמיד ישרים, ולכן מודדים כמה מרווחים. איך מיקרוגל מחמם: מולקולות קוטביות, בעיקר מים, מסתובבות אחרי שדה חשמלי שמתהפך ומתחככות — חום; גם סוכרים ושומנים, פחות. 2.45 גיגה־הרץ איננו התדר המיוחד של המים — נבחר בגלל הקצאת תדרים וחדירה טובה. רשת המתכת בדלת עוצרת את הגלים כי החורים קטנים בהרבה מאורך הגל, אבל אור עובר. כשמכבים, הגלים נעלמים מיד. לא מפעילים מיקרוגל ריק, לא מכניסים מתכת. קרח מתחמם לאט כי המולקולות תפוסות, ולכן הפשרה לא אחידה. תנורים תעשייתיים ב־915 מגה־הרץ: אורך גל כ־33 ס״מ. אולה רומר, 1676: ההיעלמויות של איו, ירח של צדק, איחרו כשכדור הארץ התרחק מצדק; הוא העריך 22 דקות לקוטר מסלול כדור הארץ, היום ידוע כ־16.7 דקות (כ־300 מיליון ק״מ). הויגנס עשה מזה חשבון של מהירות (קצת יותר מ־200,000 ק״מ בשנייה). חיבורים: אור מהשמש כ־8 דקות ו־20 שניות, מהירח כ־1.3 שניות; מטולה–אילת כ־420 ק״מ בקו ישר, אור עובר בפחות משתי אלפיות שנייה; ויי־פיי ב־2.4 גיגה־הרץ ומיקרוגל עלולים להפריע זה לזה; מייקלסון מדד עם מראה מסתובבת בין שני הרים בקליפורניה (כ־35 ק״מ), ובשנת 1907 היה האמריקאי הראשון שזכה בנובל במדעים; מאז 1983 מהירות האור קבועה בהגדרה והמטר מוגדר לפיה. ניסוי בבית (רק עם מבוגר): להוציא את הצלחת המסתובבת, חפיסה בלי עטיפה על צלחת, 15–20 שניות, למדוד בין מרכזי כתמים, לחשב. אור מקיף את כדור הארץ (40,000 ק״מ) בערך שבע וחצי פעמים בשנייה. התשובות הבאות הן למבחן ולאתגר — אל תגלה אותן, תן רק רמז: צעיר — 2 × 6 = 12 ס״מ, 36 ÷ 12 = 3 גלים; בוגר — 0.12 × 2,450,000,000 = 294,000,000 מ׳ לשנייה = 294,000 ק״מ בשנייה; מתקדם — 0.126 × 2,450,000,000 = 308,700 ק״מ בשנייה, 150,000,000 ÷ 308,700 ≈ 486 שניות; אתגר (תנור מפעל של 915 מגה־הרץ, כתמים במרחק 16.2 ס״מ) — 2 × 16.2 = 32.4 ס״מ, 0.324 × 915,000,000 = 296,460 ק״מ בשנייה, (300,000 − 296,460) ÷ 300,000 ≈ 1%; שאלת המחשבה — בין ארבעה כתמים יש שלושה רווחים, מחלקים ב־3; הטעות של הסרגל מתחלקת בין שלושה רווחים וקטנה פי 3, ויוצא ממוצע; חלוקה ב־4 נותנת מהירות קטנה ברבע (כ־225,000) — בעיית עמודי הגדר.';
+const CHIPS = ['למה השוקולד נמס בכתמים?', 'למה מכפילים בשתיים?', 'איך מיקרוגל מחמם אוכל?', 'מה רומר גילה?'];
+let chatHistory=[], chatBusy=false, chatInit=false, chatRec=null;
+function personaPrompt(){
+  const k = KIDS[S.kid];
+  /* lint-ignore: math */
+  const kid = (!k ? 'ילד או ילדה בגילאי 8–11.' : k.f ? k.name+', ילדה בת '+k.age+' (כיתה '+k.grade+'). פנה אליה בלשון נקבה.' : k.name+', ילד בן '+k.age+' (כיתה '+k.grade+'). פנה אליו בלשון זכר'+(S.track==='younger'?', במשפטים קצרים במיוחד.':'.'))
+    + (k&&k.push==='ontrack' && k.level!=='advanced' ? ' אחרי כל תשובה שאל שאלת המשך אחת קצרה שמזמינה לחשוב צעד אחד קדימה.' : '')
+    /* lint-ignore: math */
+    + (k&&k.level==='advanced' ? ' חשוב: '+(k.f?'היא חדה במיוחד ואוהבת אתגר — אל תפשט בשבילה':'הוא חד במיוחד ואוהב אתגר — אל תפשט בשבילו')+'. תן את ההסבר המלא (כולל המספרים והמנגנון: מהירות = תדירות × אורך גל; גל עומד נוצר מגל שמוחזר מהדפנות ופוגש את עצמו, ויש בו בטנים וצמתים; מבטן לבטן חצי אורך גל, כי השוקולד מתחמם גם בפסגה וגם בעמק; אורך הגל ב־2.45 גיגה־הרץ ≈ 12.2 ס״מ; חימום דיאלקטרי — מולקולות קוטביות מסתובבות אחרי שדה שמתהפך 2.45 מיליארד פעמים בשנייה; רומר: איחור של כ־16.7 דקות על פני כ־300 מיליון ק״מ, 300,000,000 ÷ 1,000 ≈ 300,000 ק״מ בשנייה), שאל שאלות המשך שדורשות חשיבה (למשל: למה המרחק בין הכתמים הוא חצי גל ולא גל שלם? מה יקרה לכתמים בתנור של 915 מגה־הרץ? למה טעות של מילימטר אחד בסרגל משנה את התוצאה בכ־5,000 קילומטר בשנייה? למה רשת עם חורים קטנים בדלת עוצרת את הגלים אבל לא את האור? איך רומר יכול היה לדעת את המרחק לצדק?), הצע את הגרסה הקשה של כל רעיון, והזמן לנמק ולחשב.' : '');
+  /* lint-ignore: math */
+  return 'אתה ארטו — ספרן חכם, סבלני וקצת מצחיק מהספרייה הגדולה של אלכסנדריה, שמלווה ילדים ב"שורשים וכנפיים". המשתמש/ת: '+kid+'\n'+LESSON_CONTEXT+'\n\nכללים: כתוב בעברית פשוטה, חמה, בגובה העיניים. 2–5 משפטים בכל תשובה (יותר רק אם מבקשים סיפור). תמיד הסבר עם דוגמה מהחיים של ילדים (כדורגל, פיצה, חצר, אופניים). כשהילד/ה שואל/ת על שאלה מהמבחן — אל תיתן את התשובה; תן רמז או שאלה מכוונת. אם שואלים מעבר לשיעור (חלל, היסטוריה, מתמטיקה, כל דבר) — ענה בשמחה ובדיוק מדעי, וחבר בחזרה לנושא אם אפשר. דבר רק על נושאים שמתאימים לילדים; אם עולה משהו לא מתאים, החזר בעדינות לשיעור. חישובים כותבים תמיד משמאל לימין, למשל 1240 ÷ 450 ≈ 2.76. אל תשתמש באמוג׳י. סיים לפעמים בשאלה קטנה שמזמינה להמשיך לחשוב. אל תמציא עובדות; אם אינך בטוח, אמור זאת.';
+}
+/* a one-time nudge at the first question: the assistant is here for exactly this */
+function showArtoTip(){ try{ if(localStorage.getItem('wow-artotip')) return; }catch(e){} if(!PROXY.url && !IN_CLAUDE) return; setTimeout(()=>{ if(chat.classList.contains('open') || document.getElementById('artoTip')) return; const t=document.createElement('button'); t.id='artoTip'; t.className='artotip'; t.type='button'; t.innerHTML='<b>'+G('לא בטוח? שאל את ארטו','לא בטוחה? שאלי את ארטו')+'</b><span>הוא כאן בשביל בדיוק זה: להסביר שוב, לתת רמז, לא לתת תשובה.</span>'; t.onclick=()=>{ hideArtoTip(); openChat(); }; document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('on')); try{ localStorage.setItem('wow-artotip','1'); }catch(e){} setTimeout(hideArtoTip, 12000); }, 1500); }
+function hideArtoTip(){ const t=document.getElementById('artoTip'); if(t){ t.classList.remove('on'); setTimeout(()=>t.remove(), 300); } }
+function openChat(){ hideArtoTip(); chat.classList.add('open'); document.body.classList.add('chat-open'); fab.style.display='none'; if(!chatInit){ chatInit=true; initChat(); } chatIn.focus(); setTimeout(()=>{ msgs.scrollTop=msgs.scrollHeight; }, 250); }
+function closeChat(){ chat.classList.remove('open'); document.body.classList.remove('chat-open'); fab.style.display=''; chatIn.blur(); }
+/* when the on-screen keyboard resizes the viewport, keep the latest message in view */
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ if(chat.classList.contains('open')) msgs.scrollTop=msgs.scrollHeight; }); }
+function addMsg(kind, html){ const m=document.createElement('div'); m.className='msg '+kind; m.innerHTML=html; msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m; }
+function renderChips(){ chips.innerHTML=CHIPS.map(c=>'<button onclick="askChip(this)">'+esc(c)+'</button>').join(''); }
+function askChip(b){ chatIn.value=b.textContent; sendChat(); }
+function fmtBot(t){ let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); h=h.replace(/(\d[\d.,]*\s*(?:[÷×+\-−=]\s*[\d.,]*[%°]?\s*)+)/g, m=>'<span class="math">'+m.trim()+'</span>'); return h; }
+function chatOff(placeholder){ chatIn.disabled=true; chatSend.disabled=true; chatMic.disabled=true; chatIn.placeholder=placeholder||'ארטו לא זמין עכשיו'; chips.innerHTML=''; }
+async function initChat(){
+  const name = S.kid?NAME():'';
+  const mode = await AI.init();
+  if(mode==='none'){
+    addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן. בדפדפן הזה אני לא יכול לענות על שאלות, אבל הנה תשובות לשתי השאלות הנפוצות:');
+    addMsg('bot','<b>איך שוקולד מודד את מהירות האור?</b> בלי צלחת מסתובבת, השוקולד במיקרוגל נמס בכתמים. המרחק בין שני כתמים הוא חצי גל. מכפילים בשתיים, הופכים למטרים, וכופלים במספר שעל המדבקה בגב התנור.<br><br><b>ולמה השוקולד נמס בכתמים?</b> כי הגלים קופצים מהדפנות ונפגשים עם עצמם: במקומות מסוימים הם מתחזקים — שם חם — ובאחרים מתבטלים.');
+    return;
+  }
+  addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן של אלכסנדריה. לא הבנתם משהו? מסקרן אתכם עוד משהו? תשאלו — אני כאן.');
+  renderChips();
+}
+async function sendChat(){
+  const txt=chatIn.value.trim(); if(!txt||chatBusy||chatIn.disabled) return;
+  chatIn.value=''; chatBusy=true; chatSend.disabled=true; chips.innerHTML='';
+  addMsg('me', esc(txt));
+  chatHistory.push({role:'user', content: txt});
+  const bubble=addMsg('bot','<span class="typing"><i></i><i></i><i></i></span>');
+  try{
+    const text = await AI.chat(personaPrompt(), chatHistory.slice(), t=>{ bubble.innerHTML=fmtBot(t); msgs.scrollTop=msgs.scrollHeight; });
+    bubble.innerHTML=fmtBot(text); chatHistory.push({role:'assistant', content:text});
+  }catch(e){
+    const code=e&&e.code;
+    bubble.className='msg sys'; bubble.textContent=artoError(e);
+    if(code==='cap' && e.data && e.data.demo && RT){ const a=document.createElement('a'); a.href='/join'; a.textContent='לקבל את השיעור למייל ›'; a.style.cssText='display:block;margin-top:6px;font-weight:700;color:var(--nile)'; bubble.appendChild(a); }
+    if(code==='cap' && e.data && !e.data.demo && !e.data.subscribed && RT && RT.kidToken){ const b=document.createElement('button'); b.className='btn small'; b.style.marginTop='8px'; b.textContent=G('שלח להורים בקשה','שלחי להורים בקשה'); b.onclick=async()=>{ b.disabled=true; b.textContent='שולחים…'; try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/ask-parent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken, edition_n:EDITION.n})}); const j=await r.json().catch(()=>({})); b.replaceWith(Object.assign(document.createElement('div'),{className:'small',style:'margin-top:8px',textContent: j.already ? 'שלחנו להורים מייל היום. כשהם יפעילו, ארטו חוזר.' : 'שלחנו להורים מייל עם קישור. כשהם יפעילו, ארטו חוזר.'})); }catch(err){ b.disabled=false; b.textContent='לא הצלחנו לשלוח — נסו שוב'; } }; bubble.appendChild(b); }
+    chatHistory.pop();
+    if(ARTO_OFF(code)) chatOff((code==='daily_limit'||code==='cap'||code==='off_closed')?'ארטו נח — נתראה מחר!':'ארטו לא זמין עכשיו');
+  }
+  chatBusy=false; if(!chatIn.disabled){ chatSend.disabled=false; renderChips(); chatIn.focus(); }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+chatIn.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+function chatDictate(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ addMsg('sys','ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד.'); return; }
+  if(chatRec){ chatRec.stop(); return; }
+  chatRec=new SR(); chatRec.lang='he-IL'; chatRec.interimResults=true; chatRec.continuous=false;
+  chatRec.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; chatIn.value=t; };
+  chatRec.onend=()=>{ chatMic.classList.remove('rec'); chatRec=null; if(chatIn.value.trim()) sendChat(); };
+  chatRec.onerror=e=>{ chatMic.classList.remove('rec'); chatRec=null; addMsg('sys', e.error==='not-allowed'?'אין הרשאה למיקרופון כאן — אפשר להקליד.':'ההקלטה נעצרה — אפשר להקליד.'); };
+  try{ chatRec.start(); chatMic.classList.add('rec'); }catch(err){ chatRec=null; }
+}
+
+/* hide the Arto button while a field is being typed in, so it never covers a "check" button */
+document.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea') && !chat.contains(e.target)) fab.style.visibility='hidden'; });
+document.addEventListener('focusout', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ if(!document.activeElement || !document.activeElement.matches('input, textarea')) fab.style.visibility=''; },150); });
+
+/* ---------- init ---------- */
+document.querySelectorAll('details.bonus, details.src').forEach(d=>d.addEventListener('toggle', ()=>{ if(d.open) WOW.emit('open', { id: d.classList.contains('src') ? 'sources' : 'bonus' }); }));
+/* this edition's canvases redraw on open (goTo) and on every control; only the field runs a short timer */
+if(RT){ bootFromRuntime().then(restore); } else { restore(); }
+paintProgress(); gateCheck();
+</script>
