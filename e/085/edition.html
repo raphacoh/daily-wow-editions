@@ -1,0 +1,1690 @@
+<title>שורשים וכנפיים #85 · המקדחה שקודחת חור מרובע — והצורה שמתגלגלת כמו עיגול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700;800&family=Amatic+SC:wght@700&display=swap">
+<style>
+:root{
+  --bg:#F5F1E6; --card:#FFFFFF; --card2:#F8F5EC; --ink:#1B1F33; --muted:#585C72;
+  --sun:#E0954A; --sun-deep:#874A14; --sun-soft:#FBE6D2;
+  --nile:#2F6F9F; --nile-soft:#DCEAF5; --shadow:#2F7D4F; --shadow-soft:#DDF0E0;
+  --night:#1A2238; --aur:#F6C454; --aur2:#F39A6B;
+  --sand:#DDD4BE; --line:#E5DFCF; --ok:#1F8A5B; --ok-soft:#DDF3E7; --bad:#C8452D; --bad-soft:#FBE3DE;
+  --sky1:#C9E1F2; --sky2:#F4EEDF; --sea:#1B6FA8; --earth:#E3CC9E; --earth2:#B08A55; --leaf:#4DA36A; --leaf2:#2F7D4F; --water:#3E9BD6;
+  --focus:#B5521B;
+  --calpage:#FFFDF6; --calred:#C8452D; --calgold:#E2A21F; --iron:#8C5A3C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+    --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+    --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+    --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+    --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+    --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12142A; --card:#1B1F3C; --card2:#232747; --ink:#F2EDE0; --muted:#B0B4CC;
+  --sun:#F2B65A; --sun-deep:#FBD9A0; --sun-soft:#3A2A12;
+  --nile:#7FB3DD; --nile-soft:#1E3650; --shadow:#7FD09A; --shadow-soft:#173A2C;
+  --night:#0B1226; --aur:#F6D47A; --aur2:#FFB38A;
+  --sand:#383C5E; --line:#2F3459; --ok:#4FD08F; --ok-soft:#173A2C; --bad:#F2806F; --bad-soft:#4A2320;
+  --sky1:#1D3266; --sky2:#191C30; --sea:#1B4F7E; --earth:#5E4E33; --earth2:#8A7047; --leaf:#5FBF7F; --leaf2:#3E9A62; --water:#4FA8E0;
+    --calpage:#2A2F55; --calred:#F2806F; --calgold:#F6C454; --iron:#D9A27E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Noto Sans Hebrew",Arial,sans-serif;font-size:18px;line-height:1.65;direction:rtl}
+#app{direction:rtl;text-align:right;overflow-x:hidden}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.hand{font-family:"Amatic SC",Rubik,sans-serif;font-weight:700;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--nile)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Secular One",Rubik,sans-serif;font-size:1.15rem;white-space:nowrap}
+.brand .disc{width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.progress{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.progress span{height:8px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress span.done{background:var(--sun)}
+.progress span.cur{background:var(--sun);box-shadow:0 0 0 2px var(--sun-soft)}
+.who{font-size:.9rem;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.who b{color:var(--ink)}
+.statpill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.85rem;white-space:nowrap}
+.statpill svg{width:15px;height:15px}
+.flame{color:var(--sun-deep);display:inline-flex}
+@media (max-width:640px){.brand span.t{display:none}.who .lvl{display:none}}
+
+main{max-width:760px;margin:0 auto;padding:0 20px 120px}
+.step{display:none;padding:44px 0 8px;border-bottom:1px dashed var(--line)}
+.step.shown{display:block;animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.shown{animation:none} *{transition:none!important}}
+
+/* chapter marker: a tiny calendar page */
+.ch{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px;color:var(--muted);font-size:.95rem;letter-spacing:.06em}
+.ch .stick{position:relative;width:30px;height:32px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--calpage);box-sizing:border-box}
+.ch .stick::before{content:"";position:absolute;right:-2px;left:-2px;top:-2px;height:10px;border-radius:6px 6px 0 0;background:var(--calred);border:2px solid var(--ink);box-sizing:border-box}
+.ch .stick::after{content:"";position:absolute;right:6px;left:6px;top:15px;height:9px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);opacity:.35;box-sizing:border-box}
+
+/* hero: a clock face whose hand loops back */
+.hero{position:relative;padding-top:56px}
+.scaleq{display:grid;gap:8px;margin-top:6px}
+@media (min-width:560px){.scaleq{grid-template-columns:1fr 1fr}}
+.scaleopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.scaleopt b{font-size:1.12rem}
+.scaleopt span{color:var(--muted);font-size:.88rem}
+.scaleopt:hover{border-color:var(--nile)}
+.scaleopt:active{transform:scale(.99)}
+.scaleopt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scaleopt[data-state="picked"]{border-color:var(--nile);background:var(--nile-soft)}
+.scaleopt[data-state="right"]{border-color:var(--ok);background:var(--ok-soft)}
+.scaleopt[data-state="wrong"]{border-color:var(--bad);background:var(--bad-soft)}
+.scaleq.done .scaleopt{cursor:default}
+.hero .skyart{position:absolute;top:8px;left:-40px;width:300px;height:300px;z-index:0;opacity:.9;pointer-events:none}
+.hero > *:not(.skyart){position:relative;z-index:1}
+@media (max-width:640px){.hero .skyart{width:150px;height:150px;left:-30px;top:-6px;opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.hero .skyart .spark{animation:spark 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.hero .skyart .spark2{animation:spark2 3.6s ease-in-out infinite .8s;transform-box:fill-box;transform-origin:center}}
+@keyframes tick{0%{opacity:.95}30%{opacity:.75}100%{opacity:.08}}
+@keyframes spark{0%{transform:translate(110px,143px);opacity:0}15%{opacity:1}100%{transform:translate(40px,150px);opacity:0}}
+@keyframes spark2{0%{transform:translate(195px,203px);opacity:0}15%{opacity:1}100%{transform:translate(265px,210px);opacity:0}}
+/* this edition's widgets */
+[hidden]{display:none!important}   /* reveal notes and control rows stay hidden until earned */
+.calfig{margin:18px 0 24px}
+.cdot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none;align-self:center}
+.cdot.c1{background:var(--nile)} .cdot.c2{background:var(--bad)} .cdot.c3{background:var(--shadow)} .cdot.c4{background:var(--ok)}
+@media (max-width:640px){.seg{border-radius:16px}.seg button{flex:1 1 auto}}
+.calfig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media (max-width:640px){.calfig svg{width:calc(100% + 40px);max-width:none;margin:0 -20px}}   /* phones: figure labels stay ≥18 CSS px */
+.calfig figcaption{color:var(--muted);font-size:.98rem;margin-top:10px;text-align:center}
+sub{font-size:.72em;line-height:0}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow .tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.eyebrow a.tag{text-decoration:none;color:inherit;border-color:var(--sun)}
+.lede{font-size:1.2rem;max-width:34em;margin-top:18px}
+.lede b{color:var(--sun-deep)}
+
+/* cards & panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.panel.instrument{border:2px solid var(--sand);background:var(--card2)}
+.panel h3{margin-bottom:10px}
+.panel .cap{color:var(--muted);font-size:.95rem;margin:0}
+.note{background:var(--sun-soft);border-radius:12px;padding:16px 18px;margin:20px 0;display:flex;gap:14px;align-items:flex-start}
+.note .hand{font-size:1.9rem;line-height:1;color:var(--sun-deep);flex:none;margin-top:2px}
+.note p{margin:0}
+.aha{border-right:6px solid var(--sun);padding:6px 18px;margin:22px 0;font-size:1.15rem}
+.aha b{color:var(--sun-deep)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.twocol{grid-template-columns:1fr} .panel.instrument canvas{width:calc(100% + 44px);margin:0 -22px;border-radius:0}}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--sky2)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.95rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--sun)}
+input[type=number],input[type=text],textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input[type=number]{direction:ltr;text-align:right}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.readout{font-size:1.05rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-flex;gap:8px;align-items:baseline}
+.readout b{font-size:1.5rem;color:var(--sun-deep)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:2px solid var(--sand);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:8px 16px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1E2140;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand);box-shadow:none}
+.btn.ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.95rem;color:#1E2140}   /* .small alone would inherit the muted colour */
+.btn.ghost.small{color:var(--ink)} .btn.ghost.small.on{color:var(--bg)}
+.next{margin:26px 0 12px;display:flex;justify-content:flex-start}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.track{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;text-align:right;display:flex;gap:14px;align-items:center;transition:border-color .2s,transform .1s}
+.track:hover:not(:disabled){transform:translateY(-2px)}
+.track:disabled{cursor:default;opacity:.7}
+.track.on:disabled{opacity:1}
+.track .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:"Secular One";font-size:1.05rem;color:#fff;flex:none}
+.track[data-trk=younger] .av{background:var(--nile)} .track[data-trk=older] .av{background:var(--shadow)}
+.track[data-trk=younger].on{border-color:var(--nile)} .track[data-trk=older].on{border-color:var(--shadow)}
+.track small{display:block;color:var(--muted)}
+body[data-track=younger] [data-track=older]{display:none!important}
+body[data-track=older] [data-track=younger]{display:none!important}
+body:not([data-track]) [data-track]{display:none!important}
+body:not([data-level=advanced]) [data-level=advanced]{display:none!important}
+body[data-level=advanced] [data-level=standard]{display:none!important}
+/* app levels: body[data-push=ontrack] = 'on track' (standard content, the challenge recommended by name) */
+span[data-push]{display:none!important}
+body[data-push=ontrack] span[data-push=ontrack]{display:inline!important}
+body[data-push=ontrack] .challenge [data-level=standard]{display:none!important}
+body[data-runtime] .tracks{display:none} body[data-runtime=demo] .tracks{display:grid}
+.demo-level{margin:14px 0 0;display:grid;gap:12px;font-size:.95rem;color:var(--muted)} .demo-level label{display:grid;gap:4px} .demo-level label>span:first-child{color:var(--ink)} .demo-level input[type=range]{width:100%;accent-color:var(--ink);direction:rtl} .demo-level .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:0 4px} .demo-level .ticks i{font-style:normal}
+body[data-runtime] #mailBtn{display:none}   /* the app emails the parent itself; no placeholder address on demo pages either */
+.challenge{border:2px dashed var(--shadow);background:var(--shadow-soft)}
+.challenge h3{color:var(--shadow)}
+.trackpill{display:inline-block;font-size:.85rem;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+[data-track=younger] .trackpill{background:var(--nile-soft);color:var(--nile)}
+[data-track=older] .trackpill{background:var(--shadow-soft);color:var(--shadow)}
+
+/* quiz */
+.q{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.q .qt{font-weight:700;font-size:1.08rem;margin-bottom:12px}
+.q .opts{display:grid;gap:8px}
+.q .opt{text-align:right;background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.q .opt .k{width:26px;height:26px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-size:.85rem;flex:none}
+.q .opt:hover{border-color:var(--sun)}
+.q.locked .opt{cursor:default}
+.q .opt.right{border-color:var(--ok);background:var(--ok-soft)} .q .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .q .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.q .fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sun-soft);display:none}
+.q .fb.show{display:block}
+.qc-label{font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+/* ordering */
+.order{display:grid;gap:8px}
+.order .card{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:right}
+.order .card .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.order .card.picked{border-color:var(--sun);background:var(--sun-soft)} .order .card.picked .n{background:var(--sun)}
+.order .card.ok{border-color:var(--ok)} .order .card.ok .n{background:var(--ok);color:#fff}
+.order .card.ko{border-color:var(--bad)} .order .card.ko .n{background:var(--bad);color:#fff}
+
+details.bonus{background:var(--card2);border:2px dashed var(--sand);border-radius:14px;padding:14px 18px;margin:22px 0;color:var(--ink);font-size:1rem}
+details.bonus summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.latbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.98rem}
+.latbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.latbl td:first-child{font-weight:700}
+
+/* connections */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .dom{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.tile h3{margin-bottom:6px;font-size:1.1rem}
+.tile p{margin:0;font-size:1rem}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-family:"Secular One";font-size:2rem}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--shadow),var(--sun));width:0;transition:width 1.2s ease-out}
+.stars{font-size:1.6rem;letter-spacing:.1em;color:var(--sun)}
+.stars .off{color:var(--line)}
+.mic{width:48px;height:48px;border-radius:50%;border:2px solid var(--sand);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.rec{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}
+.mic svg{width:22px;height:22px}
+.small{font-size:.92rem;color:var(--muted)}
+details.src{margin-top:30px;color:var(--muted);font-size:.9rem}
+details.src summary{cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--sun)}
+.pill-ok{color:var(--ok);font-weight:700}
+.pill-bad{color:var(--bad);font-weight:700}
+.wow{font-family:"Amatic SC";font-size:2.6rem;color:var(--sun-deep);line-height:1;transform:rotate(-4deg);display:inline-block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+
+/* game layer */
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width 1s ease-out}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);border-radius:999px;padding:6px 14px 6px 8px;font-weight:500}
+.badge .dot{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:#1E2140;font-family:"Secular One";font-size:.9rem}
+.badge.new{outline:2px solid var(--sun)}
+.vault{position:relative;border:3px dashed var(--sand);border-radius:16px;padding:22px;text-align:center;margin:22px 0;background:var(--card2)}
+.vault.open{border-style:solid;border-color:var(--sun);background:linear-gradient(180deg,var(--sun-soft),var(--card2))}
+.vault .lock{font-size:2.2rem;line-height:1}
+.vault .pw{font-family:"Secular One";font-size:clamp(1.8rem,6vw,2.8rem);letter-spacing:.04em;color:var(--sun-deep);margin:8px 0 4px;user-select:all}
+.vault .todo{display:inline-block;text-align:right;margin-top:8px}
+.vault .todo span{display:block}
+.vault .todo .ok{color:var(--ok)} .vault .todo .no{color:var(--bad)}
+.streakrow{display:flex;gap:6px;margin-top:10px;direction:ltr}
+.streakrow span{flex:1;height:38px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted);line-height:1.1;text-align:center}
+.streakrow span.hit{background:var(--sun);color:#1E2140;font-weight:700}
+.streakrow span.today{outline:2px dashed var(--sun-deep);outline-offset:2px}
+
+/* assistant: Arto the librarian */
+.fab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px 10px 10px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fab .av{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.artotip{position:fixed;left:18px;bottom:calc(var(--rw-h,0px) + 78px);z-index:32;max-width:min(320px,calc(100vw - 36px));background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:12px 14px;text-align:right;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;direction:rtl}
+.artotip.on{opacity:1;transform:none}
+.artotip b{display:block;font-size:1rem;margin-bottom:2px}
+.artotip span{display:block;font-size:.88rem;opacity:.85;line-height:1.4}
+.artotip::after{content:'';position:absolute;left:22px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+body[data-runtime=app] .artotip{bottom:calc(var(--rw-h,0px) + 78px)}
+.fab .av svg{width:20px;height:20px}
+.fab:hover{transform:translateY(-1px)}
+.chat{position:fixed;left:14px;bottom:14px;z-index:31;width:min(430px,calc(100vw - 28px));height:min(640px,calc(100vh - 28px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+/* phones: the chat takes the whole screen and follows the keyboard (dvh shrinks with it; 100vh does not on iOS) */
+@media (max-width:640px){.chat{left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;box-shadow:none} body.chat-open{overflow:hidden;overscroll-behavior:none}}
+.chat header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sun-soft);border-bottom:1px solid var(--line)}
+.chat header .av{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.chat header .av svg{width:24px;height:24px}
+.chat header b{display:block;font-family:"Secular One";font-weight:400;font-size:1.1rem}
+.chat header small{color:var(--muted)}
+.chat header .left{display:block;color:var(--sun-deep);font-size:.85rem}
+.chat header .x{margin-inline-start:auto;background:transparent;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;font-size:1rem}
+.msg.bot{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--nile-soft);align-self:flex-end;border-top-left-radius:4px}
+body[data-track=older] .msg.me{background:var(--shadow-soft)}
+.msg.sys{background:transparent;color:var(--muted);font-size:.9rem;align-self:center;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.chips button{background:var(--card);border:1px solid var(--sand);border-radius:999px;padding:5px 12px;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:var(--sun)}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{min-height:44px;max-height:120px;padding:9px 12px;border-radius:12px;resize:none;font-size:max(16px,1rem)}   /* ≥16px: iOS does not zoom the page on focus */
+.composer .send{background:var(--sun);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 var(--sun-deep)}
+.composer .send:disabled{opacity:.4;box-shadow:none}
+.composer .send svg{width:20px;height:20px}
+.composer .mic{width:44px;height:44px;border-radius:12px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+@media (max-width:640px){.fab span.lbl{display:none}.fab{padding:8px}}
+
+/* entrance gate (public site only) */
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;direction:rtl;text-align:right}
+.gate.on{display:flex}
+.gate .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;max-width:420px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.gate .disc{width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 8px var(--sun-soft);margin-bottom:14px}
+.gate h2{margin-bottom:6px}
+.gate p{color:var(--muted);font-size:1rem}
+.gate form{display:flex;gap:8px;margin-top:14px}
+.gate input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);direction:ltr;text-align:center}
+.gate .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:8px 0 0}
+</style>
+
+<div id="app" dir="rtl" lang="he">
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="disc"></span><span class="t">שורשים וכנפיים</span></div>
+  <div class="progress" id="progress"></div>
+  <div class="who" id="who">גיליון 85</div>
+</div></header>
+
+
+
+
+<main>
+<!-- 0 · HERO -->
+<section class="step hero shown" data-step="0">
+  <svg class="skyart" viewBox="0 0 300 300" aria-hidden="true" focusable="false" style="opacity:.6">
+    <rect x="46" y="46" width="208" height="208" rx="6" fill="#585C72"/>
+    <rect x="62" y="62" width="176" height="176" rx="10" fill="#1A2238"/>
+    <path d="M150 62 A176 176 0 0 1 238 214.4 A176 176 0 0 1 62 214.4 A176 176 0 0 1 150 62 Z" fill="#F6C454" stroke="#874A14" stroke-width="5"/>
+    <circle cx="150" cy="163.6" r="9" fill="#C8452D"/>
+  </svg>
+  <div class="eyebrow"><span class="tag">גיליון <span class="num">85</span></span><span class="tag">יום שלישי, <span class="num">8</span> בדצמבר <span class="num">2026</span></span><span class="tag">כ״ח בכסלו תשפ״ז · היום הרביעי של חנוכה</span><span class="tag">כ־<span class="num">25</span> דקות</span><a class="tag libLink" href="e/" hidden>כל הגיליונות ›</a></div>
+  <h1>המקדחה שקודחת חור מרובע — והצורה שמתגלגלת כמו עיגול</h1>
+  <p class="lede">כל מקדחה מסתובבת — ולכן כל מקדחה עושה <b>חור עגול</b>. נכון? אז זהו, שלא. כבר יותר ממאה שנה מוכרים בחנויות מקדחה שקודחת <b>חור מרובע</b>. הסוד שלה הוא צורה שנראית כמו משולש, אבל מתנהגת כמו עיגול. היום נגלה אותה, נגלגל אותה, נסובב אותה — ובסוף גם נגזור אותה מקרטון.</p>
+
+  <div class="panel instrument">
+    <h3>לפני שמתחילים — נחשו!</h3>
+    <p class="cap">מקדחה מסתובבת מהר בתוך קרש עץ. האם אפשר בכלל לקדוח בה <b>חור מרובע</b>?</p>
+    <div class="scaleq" id="scaleQ" role="group" aria-label="בחירת ניחוש">
+      <button type="button" class="scaleopt" data-scale="1" onclick="pickScale(this)"><b>אי אפשר</b><span>מה שמסתובב עושה עיגול</span></button>
+      <button type="button" class="scaleopt" data-scale="2" onclick="pickScale(this)"><b>אפשר — כמעט מושלם</b><span>עם ראש מקדחה בצורה מיוחדת</span></button>
+      <button type="button" class="scaleopt" data-scale="3" onclick="pickScale(this)"><b>רק עם ראש מרובע</b><span>ריבוע שמסתובב עושה ריבוע</span></button>
+      <button type="button" class="scaleopt" data-scale="4" onclick="pickScale(this)"><b>רק עם לייזר</b><span>מקדחה לא מסוגלת</span></button>
+    </div>
+    <div class="fb" id="scaleFb"></div>
+  </div>
+
+  <h3>מי כאן היום?</h3>
+  <div class="tracks">
+    <!-- one button per kid, generated from KIDS -->
+  </div>
+  <div class="demo-level" id="demoLevel" hidden>
+    <label><span>כיתה <b id="demoGradeOut">ה</b></span><input type="range" id="demoGrade" min="0" max="6" step="1" value="3" oninput="demoLevelChange()" aria-label="כיתה"><span class="ticks" aria-hidden="true"><i>ב</i><i>ג</i><i>ד</i><i>ה</i><i>ו</i><i>ז</i><i>ח</i></span></label>
+    <label><span>רמה <b id="demoLevelOut">רגיל</b></span><input type="range" id="demoLevelSel" min="0" max="2" step="1" value="1" oninput="demoLevelChange()" aria-label="רמה"><span class="ticks" aria-hidden="true"><i>צריך/ה עזרה</i><i>רגיל</i><i>מתקדם/ת</i></span></label>
+  </div>
+  <p class="small" id="rtStatus" hidden></p>
+  <div class="next"><button class="btn" id="startBtn" disabled onclick="startLesson()">מתחילים לגלות ←</button></div>
+</section>
+
+<!-- 1 · THE SQUARE HOLE (figure) -->
+<section class="step" data-step="1">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">1</span></div>
+  <h2>חור מרובע ממקדחה שמסתובבת</h2>
+  <p>בעיירה קטנה בשם וילמרדינג, במדינת פנסילבניה שבארצות הברית, יש מפעל כלים ותיק. אחד הכלים שהוא מוכר כבר יותר ממאה שנה הוא ראש מקדחה שקודח <b>חור מרובע</b>. מי שהמציא אותו היה מהנדס בשם <b>הארי ג׳יימס ווטס</b>. הסוד שלו לא היה מנוע חזק או סכין חדה, אלא <b>צורה</b>: משולש שהצלעות שלו לא ישרות, אלא נפוחות החוצה, כמו משולש שמישהו ניפח. לצורה הזאת קוראים <b>משולש רולו</b>.</p>
+
+  <figure class="calfig" aria-label="ציור: קרש עץ חום, ובאמצעו חור מרובע כהה. בתוך החור צורה צהובה של משולש עם צלעות מעוגלות — ראש המקדחה — והיא נוגעת בכל ארבע הדפנות של הריבוע. רק בארבע הפינות נשארות פיסות קטנטנות. למעלה כתוב: חור מרובע ממקדחה שמסתובבת">
+    <svg viewBox="0 0 640 520" role="img" aria-hidden="true" focusable="false" style="direction:ltr">
+      <rect x="0" y="0" width="640" height="520" rx="14" fill="#F4EEDF"/>
+      <rect x="60" y="110" width="520" height="330" rx="12" fill="#C89B62" stroke="#8C5A3C" stroke-width="5"/>
+      <g stroke="#A8784A" stroke-width="3" fill="none" opacity=".7"><path d="M70 150 q120 -14 250 0 t250 0"/><path d="M70 400 q120 14 250 0 t250 0"/><path d="M70 190 q60 -8 120 0"/><path d="M450 370 q60 8 120 0"/></g>
+      <rect x="200" y="155" width="240" height="240" rx="3" fill="#1A2238"/>
+      <path d="M320 155 A240 240 0 0 1 440 362.8 A240 240 0 0 1 200 362.8 A240 240 0 0 1 320 155 Z" fill="#F6C454" stroke="#874A14" stroke-width="5"/>
+      <circle cx="320" cy="293.6" r="10" fill="#C8452D"/>
+      <g fill="#C8452D"><circle cx="206" cy="161" r="7"/><circle cx="434" cy="161" r="7"/><circle cx="206" cy="389" r="7"/><circle cx="434" cy="389" r="7"/></g>
+      <g font-family="Rubik,Arial" font-weight="700" font-size="30" text-anchor="middle" direction="rtl">
+        <rect x="110" y="30" width="420" height="54" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="320" y="68" fill="#C8452D">חור מרובע ממקדחה שמסתובבת!</text>
+        <rect x="30" y="456" width="270" height="46" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="165" y="489" fill="#1B1F33" font-size="26">ראש המקדחה</text>
+        <rect x="340" y="456" width="270" height="46" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="475" y="489" fill="#1B1F33" font-size="26">החור המרובע</text>
+      </g>
+    </svg>
+    <figcaption>ציור פשוט: ראש המקדחה הצהוב נוגע בכל ארבע הדפנות של החור. רק בפינות (הנקודות האדומות) נשאר טיפה עץ.</figcaption>
+  </figure>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>איך מקדחה כזאת עובדת? הראש שלה לא מסתובב סתם במקום. הוא נכנס לתוך מסגרת מתכת מרובעת שמכוונת אותו, ותוך כדי סיבוב הוא "מתנדנד" קצת מצד לצד. הקצוות החדים שלו מגרדים את העץ, וכל הזמן הוא נוגע בכל ארבעת הצדדים של הריבוע. כך, לאט לאט, נגזר חור מרובע. בפינות נשאר טיפה עגול — אבל כל כך מעט, שקשה לראות.</p>
+    <p>ווטס לא המציא את הצורה עצמה. בונים של כנסיות עתיקות ציירו אותה בחלונות לפני יותר משבע מאות שנה, וגם הצייר והממציא לאונרדו דה וינצ׳י צייר אותה. את השם שלה היא קיבלה ממהנדס גרמני, <b>פרנץ רולו</b>, שחקר מכונות ואהב צורות שמתגלגלות.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>ווטס ביקש פטנט על "ראש מקדחה" ב־<span class="num">1</span> בנובמבר <span class="num">1916</span>, וקיבל אותו ב־<span class="num">25</span> בספטמבר <span class="num">1917</span>. המקדחה עובדת רק עם שני חלקים נוספים: <b>מסגרת מרובעת</b> שמכוונת את הראש, ו<b>תפסנית "צפה"</b> — מחזיק שמרשה למרכז של הראש לזוז קצת בזמן שהוא מסתובב. מפעל האחים ווטס בווילמרדינג קיים עד היום. חשוב להיות הוגנים: יש מקורות שכותבים <span class="num">1914</span>, והיו מקדחות דומות עוד לפני ווטס — אבל הפטנט שלו הוא זה שהפך את הרעיון למוצר בחנות.</p>
+    <p>הצורה עצמה עתיקה הרבה יותר. היא מופיעה בחלונות של כנסיות גותיות מהמאות ה־<span class="num">13</span> וה־<span class="num">14</span>, במפת עולם של לאונרדו דה וינצ׳י מבערך <span class="num">1514</span>, ובעבודה של המתמטיקאי לאונרד אוילר מ־<span class="num">1771</span>. את השם נתן לה <b>פרנץ רולו</b> (<span class="math">1829–1905</span>), מהנדס גרמני שכתב ב־<span class="num">1875</span> ספר יסוד על תורת התנועה של מכונות, ותכנן מאות דגמים של מנגנונים. כ־<span class="num">230</span> מהם קנתה אוניברסיטת קורנל בארצות הברית, ואפשר לראות אותם שם עד היום.</p>
+  </div>
+
+  <div class="q qc" id="goalQ"></div>
+  <p class="small" id="hint1" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next1" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 2 · CONSTANT WIDTH (interactive 1) -->
+<section class="step" data-step="2">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">2</span></div>
+  <h2>הצורה שרוחבה לא משתנה</h2>
+  <p>מה זה <b>רוחב</b> של צורה? שמים אותה בין שני לוחות ישרים ומקבילים — כמו בין שתי כפות ידיים — ולוחצים עד ששני הלוחות נוגעים בה. המרחק בין הלוחות הוא הרוחב. עכשיו מסובבים את הצורה בין הלוחות. בעיגול, הרוחב תמיד אותו דבר. אבל מה קורה בצורות אחרות?</p>
+
+  <!-- ===== INTERACTIVE 1 — מד הרוחב ===== -->
+  <div class="panel instrument">
+    <h3>מד הרוחב</h3>
+    <p class="cap">בציור: צורה בין שני לוחות אפורים — אחד מעליה ואחד מתחתיה. החץ האדום מראה את המרחק בין הלוחות. בחרו צורה וסובבו אותה. נחשו קודם: כשמסובבים את <b>משולש רולו</b> בין הלוחות, המרחק ביניהם...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="cwP0" onclick="cwPredict(0)">משתנה, כמו במשולש</button>
+        <button id="cwP1" onclick="cwPredict(1)">נשאר בדיוק אותו דבר</button>
+        <button id="cwP2" onclick="cwPredict(2)">רק גדל</button>
+      </div>
+    </div>
+    <canvas role="img" id="cwCv" width="640" height="560" aria-label="צורה צבעונית גדולה באמצע, בין לוח אפור עליון ולוח אפור תחתון שנוגעים בה. חץ אדום אנכי מראה את המרחק בין הלוחות, עם מספר בסנטימטרים. למטה גרף קטן של הרוחב בכל זווית: במשולש ובריבוע הקו עולה ויורד, ובעיגול ובמשולש רולו הוא ישר לגמרי"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="הצורה">
+        <button id="cwS0" onclick="cwShape(0)">משולש</button>
+        <button id="cwS1" onclick="cwShape(1)">ריבוע</button>
+        <button id="cwS2" onclick="cwShape(2)">עיגול</button>
+        <button id="cwS3" onclick="cwShape(3)">משולש רולו</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>מסובבים (מעלות)
+        <input type="range" id="cwA" min="0" max="120" step="5" value="0" oninput="cwSet()" aria-label="זווית הסיבוב" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">הרוחב עכשיו: <b id="cwOutW">?</b></div>
+      <div class="readout">הכי צר: <b id="cwOutMin">?</b></div>
+      <div class="readout">הכי רחב: <b id="cwOutMax">?</b></div>
+    </div>
+    <p class="cap" id="cwMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="cwReveal" hidden><span class="hand">!</span><p><b>נשאר בדיוק אותו דבר!</b> משולש רגיל "קופץ": כשהוא עומד על צלע הוא נמוך יותר, וכשהוא עומד על קודקוד — גבוה יותר. אבל משולש רולו ברוחב <span class="num">10</span> סנטימטר נשאר ברוחב <span class="num">10</span> סנטימטר בכל זווית, בדיוק כמו עיגול. למתמטיקאים יש לזה שם: <b>צורה בעלת רוחב קבוע</b>. העיגול הוא הדוגמה המפורסמת — אבל הוא ממש לא היחיד.</p></div>
+
+  <div id="cwAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>איך בונים משולש רולו? מציירים משולש ששלוש הצלעות שלו שוות. נועצים את המחוגה בפינה אחת, פותחים אותה עד פינה אחרת, ומציירים קשת עד הפינה השלישית. עושים אותו דבר מכל אחת משלוש הפינות — ומוחקים את הקווים הישרים. זהו! כל קשת רחוקה בדיוק אותו מרחק מהפינה שמולה, ולכן מכל כיוון שמודדים, יוצא אותו רוחב.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>למה הרוחב קבוע? בכל רגע, אחד הלוחות נוגע ב<b>קודקוד</b> והלוח השני נוגע ב<b>קשת שמולו</b>. הקשת הזאת היא חלק ממעגל שהמרכז שלו הוא בדיוק אותו קודקוד, והרדיוס שלו הוא צלע המשולש. לכן המרחק מהקודקוד לקשת הוא תמיד הצלע — לא משנה איך מסובבים. במשולש רגיל עם צלע <span class="num">10</span>, הרוחב קופץ בין <span class="num">8.66</span> (הגובה, <span class="math">10 × 0.866</span>) לבין <span class="num">10</span>; בריבוע עם צלע <span class="num">10</span> — בין <span class="num">10</span> לבין האלכסון, <span class="num">14.1</span>.</p>
+    <p>יש אינסוף צורות בעלות רוחב קבוע: אפשר לבנות "משולש רולו" גם מכל מצולע עם מספר <b>אי־זוגי</b> של צלעות שוות — <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>... עם מספר זוגי זה לא עובד, כי מול כל קודקוד יש קודקוד אחר ולא צלע.</p>
+  </div>
+
+  <div class="q qc" id="beatQ"></div>
+  </div>
+  <p class="small" id="hint2" style="text-align:center">כדי להמשיך, נחשו, סובבו את משולש רולו לפחות לשלוש זוויות, ונסו גם את המשולש הרגיל.</p>
+  <div class="next"><button class="btn" id="next2" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 3 · THE ROLLERS (interactive 2) -->
+<section class="step" data-step="3">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">3</span></div>
+  <h2>קרש על גלילים מוזרים</h2>
+  <p>כשצריך להזיז משהו כבד מאוד — ארגז, ארון, אבן גדולה — אפשר להניח מתחתיו גלילים, כמו צינורות או בולי עץ, ולדחוף. הגלילים מתגלגלים, והמשא נוסע עליהם. בדרך כלל הגלילים עגולים. אבל האם הם <b>חייבים</b> להיות עגולים?</p>
+
+  <!-- ===== INTERACTIVE 2 — הגלילים ===== -->
+  <div class="panel instrument">
+    <h3>הקרש והגלילים</h3>
+    <p class="cap">בציור: קרש חום שמונח על שני גלילים, ועליו כוס מים. הנקודות האדומות הן המרכזים של הגלילים. בחרו את צורת הגלילים ודחפו את הקרש. הגרף למטה מצייר את הגובה של הקרש. נחשו קודם: על גלילים בצורת <b>משולש רולו</b>, הקרש...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="rlP0" onclick="rlPredict(0)">יקפוץ למעלה ולמטה</button>
+        <button id="rlP1" onclick="rlPredict(1)">ייסע ישר לגמרי</button>
+        <button id="rlP2" onclick="rlPredict(2)">ייפול</button>
+      </div>
+    </div>
+    <canvas role="img" id="rlCv" width="640" height="560" aria-label="קרש חום ארוך עם כוס מים עליו, מונח על שני גלילים שעומדים על הרצפה. בכל גליל נקודה אדומה במרכז. למטה גרף של גובה הקרש: עם גלילים מרובעים הקו קופץ כמו שיניים, ועם גלילים עגולים או בצורת משולש רולו הוא ישר. במשולש רולו הנקודות האדומות עולות ויורדות, אבל הקרש נשאר ישר"></canvas>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="צורת הגלילים">
+        <button id="rlS0" onclick="rlShape(0)">עיגול</button>
+        <button id="rlS1" onclick="rlShape(1)">ריבוע</button>
+        <button id="rlS2" onclick="rlShape(2)">משולש רולו</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>דוחפים את הקרש
+        <input type="range" id="rlX" min="0" max="100" step="2" value="0" oninput="rlSet()" aria-label="כמה דוחפים" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">גובה הקרש: <b id="rlOutH">?</b></div>
+      <div class="readout">כמה הקרש קפץ: <b id="rlOutJ">?</b></div>
+    </div>
+    <p class="cap" id="rlMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="rlReveal" hidden><span class="hand">!</span><p><b>ייסע ישר לגמרי!</b> הקרש נוגע בגלילים מלמעלה, והרצפה נוגעת בהם מלמטה — בדיוק כמו שני הלוחות של מד הרוחב. לגליל ברוחב קבוע, המרחק בין הרצפה לקרש תמיד שווה לרוחב שלו. לכן הקרש נוסע חלק, והמים בכוס לא נשפכים. בגלילים מרובעים, לעומת זאת, הקרש קופץ בכל רבע סיבוב. שימו לב לנקודות האדומות: במשולש רולו <b>המרכז</b> עולה ויורד — ורק הקרש נשאר ישר.</p></div>
+
+  <div id="rlAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>אז למה לא בונים אופניים עם גלגלים בצורת משולש רולו? בגלל הנקודות האדומות! גלגל מחובר לציר, והציר יושב בדיוק במרכז. בעיגול, המרכז תמיד באותו גובה. במשולש רולו המרכז עולה ויורד, והאופניים היו קופצים כמו סוס. גליל שמתגלגל חופשי מתחת לקרש — מצוין. גלגל על ציר — לא כדאי.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>יש כאן שני דברים שונים, וכדאי לא לבלבל ביניהם. <b>מה שמונח על הגליל</b> נע ישר — כי רוחב קבוע פירושו שהמרחק בין שני קווים ישרים ומקבילים שנוגעים בצורה תמיד אותו דבר. אבל <b>המרכז של הצורה</b> לא נשאר באותו גובה: במשולש רולו ברוחב <span class="num">10</span>, המרחק מהמרכז לקודקוד הוא כ־<span class="num">5.77</span>, והמרחק מהמרכז לאמצע הקשת הוא רק כ־<span class="num">4.23</span>. לכן ציר שמחובר למרכז היה קופץ למעלה ולמטה שלוש פעמים בכל סיבוב.</p>
+    <p>וזה בדיוק מה שהמקדחה של ווטס צריכה: המרכז של הראש <b>חייב</b> לזוז, ולכן היא עובדת עם תפסנית צפה ולא עם ציר קבוע.</p>
+  </div>
+
+  <div class="q qc" id="frameQ"></div>
+  </div>
+  <p class="small" id="hint3" style="text-align:center">כדי להמשיך, נחשו, דחפו את הקרש על גלילים בצורת משולש רולו, ונסו גם גלילים מרובעים.</p>
+  <div class="next"><button class="btn" id="next3" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 4 · THE DRILL (interactive 3) -->
+<section class="step" data-step="4">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">4</span></div>
+  <h2>מסובבים את המקדחה</h2>
+  <p>עכשיו אפשר להבין את הטריק. אם משולש רולו ברוחב <span class="num">10</span> סנטימטר נוגע תמיד בשני לוחות שרחוקים <span class="num">10</span> סנטימטר זה מזה, הוא נוגע גם בשני לוחות <b>אחרים</b>, לרוחב — כלומר בכל ארבע הדפנות של ריבוע שהצלע שלו <span class="num">10</span>. והוא יכול להסתובב בתוך הריבוע הזה כשהוא נוגע בכולן כל הזמן.</p>
+
+  <!-- ===== INTERACTIVE 3 — המקדחה ===== -->
+  <div class="panel instrument">
+    <h3>המקדחה בתוך הריבוע</h3>
+    <p class="cap">בציור: ריבוע מקווקו, ובתוכו ראש המקדחה הצהוב. כל מקום שהמקדחה עברה בו נצבע בכחול — שם העץ כבר נקדח. הנקודה האדומה היא המרכז של המקדחה, והקו האדום הדק מראה איפה הוא כבר היה. סובבו את המקדחה. נחשו קודם: החור שייצא יהיה...</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="ניחוש">
+        <button id="drP0" onclick="drPredict(0)">עגול</button>
+        <button id="drP1" onclick="drPredict(1)">מרובע, כמעט מושלם</button>
+        <button id="drP2" onclick="drPredict(2)">משולש</button>
+      </div>
+    </div>
+    <canvas role="img" id="drCv" width="640" height="560" aria-label="ריבוע גדול עם קו מקווקו, ובתוכו צורה צהובה של משולש רולו שנוגעת בכל ארבע הדפנות. השטח שהצורה כבר עברה בו צבוע בכחול. כשמסובבים מספיק, כמעט כל הריבוע כחול, ורק ארבע פינות קטנטנות נשארות לבנות. נקודה אדומה במרכז הצורה מציירת מסלול קטן ועגלגל"></canvas>
+    <div class="controls">
+      <label>מסובבים את המקדחה (מעלות)
+        <input type="range" id="drA" min="0" max="360" step="5" value="0" oninput="drSet()" aria-label="זווית הסיבוב" style="direction:ltr">
+      </label>
+    </div>
+    <div class="controls">
+      <div class="readout">סובבנו: <b id="drOutA">?</b></div>
+      <div class="readout">כמה מהריבוע נקדח: <b id="drOutP">?</b></div>
+    </div>
+    <p class="cap" id="drMsg" style="margin-top:12px"></p>
+  </div>
+
+  <div class="note" id="drReveal" hidden><span class="hand">!</span><p><b>מרובע, כמעט מושלם!</b> המקדחה נוגעת כל הזמן בכל ארבע הדפנות, ולכן היא מנקה את כל הריבוע — חוץ מארבע פינות קטנטנות. השטח שנקדח הוא בערך <span class="num">98.8</span> אחוז מהריבוע. כדי להגיע ממש לפינה, הקודקוד החד היה צריך להיכנס לתוך זווית ישרה, והוא פשוט לא יכול: הוא תמיד מחליק לאורך קשת קטנה. לכן לחור של ווטס יש פינות <b>קצת</b> מעוגלות.</p></div>
+
+  <div id="drAfter" hidden>
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>הסתכלו על הנקודה האדומה: המרכז של המקדחה לא עומד במקום. הוא מסתובב במסלול קטן, כמעט עגול — וזה בדיוק ה"נדנוד" שהמסגרת המרובעת מאפשרת. כל הזמן אחד הקודקודים החדים מגרד עוד קצת עץ, והקשתות נוגעות בדפנות ושומרות שהחור לא יהיה רחב מדי.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p>בגלל הסימטריה, משולש רולו חוזר לאותו מצב כל שליש סיבוב (<span class="math">360 ÷ 3 = 120</span> מעלות), ולכן אחרי <span class="num">120</span> מעלות כבר נקדח כל מה שאפשר. המרכז, בזמן הזה, מקיף מסלול קטן שנראה כמו עיגול (מתמטיקאים מראים שהוא בנוי מארבע קשתות של אליפסות). בכל סיבוב שלם של הראש, המרכז מקיף את המסלול שלו <b>שלוש</b> פעמים — ובכיוון ההפוך.</p>
+    <p>ה־<span class="num">1.2</span> אחוזים החסרים הם ארבע הפינות. החישוב המדויק נותן <span class="num">98.77</span> אחוז — מספר שמגיע מנוסחה עם <span class="num">π</span> ועם השורש של <span class="num">3</span>, כמו כמעט כל דבר במשולש הזה.</p>
+  </div>
+
+  <div class="q qc" id="lineQ"></div>
+  </div>
+  <p class="small" id="hint4" style="text-align:center">כדי להמשיך, נחשו, וסובבו את המקדחה לפחות שליש סיבוב (<span class="num">120</span> מעלות).</p>
+  <div class="next"><button class="btn" id="next4" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 5 · THE DEEP DIVE: PI AND THE STRING + challenge -->
+<section class="step" data-step="5">
+  <div class="ch"><span class="stick"></span>פרק <span class="num">5</span></div>
+  <h2>החוט שמגלה סוד על <span class="num">π</span></h2>
+  <p>הנה עוד הפתעה. אם מלפפים חוט מסביב לעיגול ברוחב <span class="num">10</span> סנטימטר, אורך החוט הוא קצת יותר מפי שלושה מהרוחב: כ־<span class="num">31.4</span> סנטימטר. למספר "פי <span class="num">3.14</span>" קוראים <b>פאי</b>. ואם מלפפים חוט מסביב למשולש רולו ברוחב <span class="num">10</span> סנטימטר? יוצא <b>בדיוק אותו אורך</b>.</p>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>למה? תחשבו על גלגול. כשמגלגלים עיגול סיבוב שלם על הרצפה, הוא עובר דרך שאורכה בדיוק ההיקף שלו. גם משולש רולו מתגלגל בין הרצפה לקרש, וכל הזמן "שומר" על אותו רוחב כמו עיגול. מתמטיקאי צרפתי בשם ז׳וזף־אמיל ברבייה הוכיח לפני יותר ממאה וחמישים שנה: <b>לכל צורה ברוחב קבוע יש אותו היקף כמו לעיגול באותו רוחב</b>. בערך פי שלושה ועוד קצת.</p>
+    <p>אבל השטח שונה. משולש רולו קצת "רזה" יותר מעיגול: אם גוזרים את שניהם מאותו קרטון, המשולש שוקל פחות. מבין כל הצורות ברוחב קבוע, משולש רולו הוא זה עם השטח <b>הכי קטן</b>.</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>החשבון של ההיקף.</b> כל אחת משלוש הקשתות היא חלק ממעגל ברדיוס <span class="math">w</span> (הרוחב), והזווית שלה היא <span class="num">60</span> מעלות — הזווית של משולש שווה צלעות. <span class="num">60</span> מעלות הן שישית מעיגול, אז כל קשת היא <span class="math">(2 × π × w) ÷ 6</span>, ושלוש קשתות הן <span class="math">3 × (2 × π × w) ÷ 6 = π × w</span>. בדיוק ההיקף של עיגול בקוטר <span class="math">w</span>! ב־<span class="num">1860</span> הוכיח ז׳וזף־אמיל ברבייה שזה נכון <b>לכל</b> צורה בעלת רוחב קבוע.</p>
+    <p><b>החשבון של השטח.</b> שטח משולש רולו הוא כ־<span class="math">0.705 × w × w</span>, ושטח עיגול באותו רוחב הוא כ־<span class="math">0.785 × w × w</span>. ב־<span class="math">1914–1915</span> הוכיחו המתמטיקאים אנרי לבג ווילהלם בלשקה שמבין כל הצורות ברוחב קבוע, למשולש רולו יש השטח הקטן ביותר, ולעיגול — הגדול ביותר.</p>
+
+    <div class="panel challenge">
+      <h3>אתגר <span data-level="standard">(לא חובה — למי שרוצה עוד)</span><span data-push="ontrack">— <span data-kidname></span>, מומלץ בשבילך</span><span data-level="advanced">— <span data-kidname></span>, זה בשבילך</span></h3>
+      <p><b><span class="num">1</span>. שאלה כמותית:</b> נגר קודח במקדחת ווטס ברוחב <span class="num">25</span> מילימטר. החור המרובע המושלם היה ריבוע עם צלע <span class="num">25</span> מילימטר, אבל המקדחה מנקה רק <span class="num">98.8</span> אחוז ממנו. (א) כמה <b>מילימטרים רבועים</b> של עץ נשארים בסך הכול בארבע הפינות? (ב) כמה מילימטרים רבועים נשארים ב<b>פינה אחת</b>? עגלו לעשירית.</p>
+      <div class="controls">
+        <label>(א) בכל הפינות <input type="number" id="chalA" inputmode="decimal" step="any" placeholder="?"></label>
+        <label>(ב) בפינה אחת <input type="number" id="chalB" inputmode="decimal" step="any" placeholder="?"></label>
+        <button class="btn small" onclick="checkChallenge()">בדקו</button>
+      </div>
+      <div class="fb" id="chalFb"></div>
+      <p style="margin-top:14px"><b><span class="num">2</span>. שאלה למחשבה:</b> מה היה קורה אילו היינו מחזיקים את ראש המקדחה של ווטס במקדחה רגילה, שמסובבת אותו סביב <b>נקודה קבועה</b> — המרכז שלו? איזה חור היה יוצא, והאם הוא היה צר או רחב מהריבוע?</p>
+      <details><summary>רמז</summary><p>כשצורה מסתובבת סביב נקודה קבועה, החלק הכי רחוק ממנה מצייר עיגול. איזה חלק של משולש רולו הכי רחוק מהמרכז? והאם הוא רחוק מהמרכז יותר או פחות מחצי רוחב?</p></details>
+      <details><summary>התשובה</summary><p>היה יוצא חור <b>עגול</b> — והוא אפילו רחב מהריבוע. הקודקודים הם הנקודות הכי רחוקות מהמרכז: כ־<span class="num">0.577</span> מהרוחב, יותר מחצי רוחב. לכן הם היו מציירים עיגול בקוטר של כ־<span class="math">2 × 0.577 = 1.15</span> רוחבים, כלומר רחב בכ־<span class="num">15</span> אחוז מהמקדחה עצמה. כל הקסם של ווטס הוא לתת למרכז <b>לזוז</b>, כך שהצורה נשארת לחוצה בין ארבע הדפנות.</p></details>
+    </div>
+  </div>
+
+  <div class="q qc" id="deepQ"></div>
+  <p class="small" id="hint5" style="text-align:center">כדי להמשיך, ענו על השאלה.</p>
+  <div class="next"><button class="btn" id="next5" disabled onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 6 · TRY AT HOME (shared) -->
+<section class="step" data-step="6">
+  <div class="ch"><span class="stick"></span>לנסות בבית</div>
+  <h2>לנסות בבית: גוזרים, מגלגלים, מודדים</h2>
+  <p>צריך: קרטון עבה (למשל מקופסת דגני בוקר), מחוגה, סרגל, עיפרון, מספריים, חוט, וספר כבד. מספריים ומחוגה מחודדת — עם מבוגר בסביבה.</p>
+
+  <div class="panel">
+    <h3>חלק א׳ — בונים שני משולשי רולו (<span class="num">10</span> דקות)</h3>
+    <p>מציירים משולש עם שלוש צלעות של <span class="num">8</span> סנטימטר. נועצים את המחוגה בפינה אחת, פותחים אותה ל־<span class="num">8</span> סנטימטר בדיוק, ומציירים קשת בין שתי הפינות האחרות. חוזרים על זה מכל פינה. גוזרים לאורך הקשתות. בונים <b>שניים</b> כאלה, בדיוק באותו גודל.</p>
+    <details><summary>מה אמור לקרות?</summary><p>יוצאת צורה שנראית כמו משולש שמישהו ניפח. מדדו אותה בסרגל מכל כיוון: מקודקוד אל הקשת שמולו — תמיד <span class="num">8</span> סנטימטר.</p></details>
+  </div>
+
+  <div class="panel">
+    <h3>חלק ב׳ — הספר שנוסע ישר (<span class="num">3</span> דקות)</h3>
+    <p>מעמידים את שני משולשי הרולו על השולחן, על הקצה, ומניחים עליהם בזהירות ספר. דוחפים את הספר לאט. אפשר להניח עליו מטבע ולראות אם הוא רועד. כדי שהקרטונים יעמדו טוב, אפשר להדביק לכל אחד שני משולשים זהים זה על זה.</p>
+    <details><summary>מה אמור לקרות?</summary><p>הספר נוסע בלי לעלות ולרדת, כמו על גלילים עגולים. אם נדמה שהוא קופץ — כנראה שני הקרטונים לא יצאו באותו גודל. שווה לגזור שוב.</p></details>
+  </div>
+
+  <div class="panel">
+    <h3>חלק ג׳ — החוט (<span class="num">2</span> דקות)</h3>
+    <p>מלפפים חוט מסביב למשולש הרולו, מסמנים, ומודדים את החוט בסרגל.</p>
+    <details><summary>מה אמור לקרות?</summary><p>החוט יוצא כ־<span class="num">25</span> סנטימטר: <span class="math">3.14 × 8 ≈ 25.1</span>. בדיוק כמו היקף של עיגול בקוטר <span class="num">8</span> — למשל פקק של צנצנת ברוחב הזה.</p></details>
+  </div>
+
+  <div class="next"><button class="btn" onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 7 · THE BIG PICTURE: COINS, ENGINES, WINDOWS -->
+<section class="step" data-step="7">
+  <div class="ch"><span class="stick"></span>התמונה הגדולה</div>
+  <h2>המטבע שאינו עגול — והמכונות שבוחרות בו</h2>
+  <p>ב־<span class="num">1969</span> הוציאה בריטניה מטבע חדש של <span class="num">50</span> פני. היו צריכים שהוא ייראה שונה מאוד מהמטבעות העגולים, אבל יעבור במכונות שתייה ובמכונות כרטיסים. מכונה כזאת בודקת מטבע לפי הרוחב שלו, כשהוא מתגלגל בתוך תעלה — לא משנה איך הוא מסתובב. הפתרון: מטבע עם <b>שבע</b> צלעות מעוגלות, כמו משולש רולו עם שבע פינות. הרוחב שלו קבוע, והמכונות מקבלות אותו בדיוק כמו מטבע עגול.</p>
+
+  <figure class="calfig" aria-label="ציור: תעלה של מכונת מטבעות — שני פסים אפורים מקבילים — ובתוכה מטבע כסוף עם שבע צלעות מעוגלות. חץ אדום מראה את הרוחב שלו. ליד מטבע עגול באותו רוחב, ושניהם עוברים באותה תעלה">
+    <svg viewBox="0 0 640 400" role="img" aria-hidden="true" focusable="false" style="direction:ltr">
+      <rect x="0" y="0" width="640" height="400" rx="14" fill="#F4EEDF"/>
+      <rect x="30" y="80" width="580" height="22" rx="6" fill="#8C90AE"/>
+      <rect x="30" y="300" width="580" height="22" rx="6" fill="#8C90AE"/>
+      <path transform="translate(0,2.5)" fill="#D6D9E6" stroke="#585C72" stroke-width="5" d="M170.0 99.5 A198 198 0 0 1 249.4 137.7 A198 198 0 0 1 269.0 223.6 A198 198 0 0 1 214.1 292.5 A198 198 0 0 1 125.9 292.5 A198 198 0 0 1 71.0 223.6 A198 198 0 0 1 90.6 137.7 A198 198 0 0 1 170.0 99.5 Z"/>
+      <circle cx="460" cy="201" r="99" fill="#E8CF8A" stroke="#874A14" stroke-width="5"/>
+      <g stroke="#C8452D" stroke-width="5" fill="#C8452D"><line x1="300" y1="112" x2="300" y2="290"/><path d="M300 104 l-11 18 h22 z"/><path d="M300 298 l-11 -18 h22 z"/></g>
+      <g font-family="Rubik,Arial" font-weight="700" font-size="28" text-anchor="middle" direction="rtl">
+        <rect x="150" y="18" width="340" height="48" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="320" y="52" fill="#1B1F33">שתי צורות — אותו רוחב</text>
+        <rect x="70" y="340" width="200" height="44" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="170" y="372" fill="#1B1F33">שבע צלעות</text>
+        <rect x="370" y="340" width="180" height="44" rx="10" fill="#FFFFFF" opacity=".95"/>
+        <text x="460" y="372" fill="#1B1F33">עגול</text>
+      </g>
+    </svg>
+    <figcaption>שני המטבעות לחוצים בדיוק בין שני הפסים — כל אחד בכל זווית.</figcaption>
+  </figure>
+
+  <div data-track="younger">
+    <span class="trackpill" data-kidpill="younger"></span>
+    <p>גם ברחוב יש לכם שיעור במתמטיקה. בפעם הבאה שאתם הולכים בזכרון יעקב או בכל עיר אחרת, הסתכלו על מכסי הביוב: כמעט כולם עגולים. למה? כי מכסה עגול לא יכול ליפול לתוך הבור שלו — מכל כיוון שמנסים, הוא רחב מהפתח. מכסה מרובע דווקא <b>כן</b> יכול ליפול, אם מעמידים אותו באלכסון. מכסה בצורת משולש רולו היה בטוח באותה מידה כמו עגול, כי גם לו יש אותו רוחב מכל כיוון.</p>
+    <p><b>מה למדנו היום:</b> יש צורות שאינן עיגול, אבל יש להן אותו רוחב מכל כיוון. משולש רולו הוא הפשוט שבהן. גלילים בצורתו מסיעים קרש ישר, מקדחה בצורתו קודחת חור כמעט מרובע, וחוט מסביבו ארוך כמו חוט מסביב לעיגול. שאלה לחקור: מצאו בבית חפץ אחד שהוא לא עגול, אבל אולי יש לו רוחב קבוע. איך תבדקו?</p>
+  </div>
+  <div data-track="older">
+    <span class="trackpill" data-kidpill="older"></span>
+    <p><b>ובכיס שלכם?</b> למטבע של <span class="num">5</span> שקלים יש <span class="num">12</span> צלעות <b>ישרות</b>. מספר זוגי של צלעות פירושו שהרוחב <b>לא</b> קבוע: מקודקוד לקודקוד הוא רחב יותר מאשר מצלע לצלע. במצולע של <span class="num">12</span> צלעות ההבדל הוא כ־<span class="num">3.4</span> אחוז, ובמטבע של <span class="num">24</span> מילימטר זה פחות ממילימטר אחד. מכונות שמקבלות אותו בודקות גם דברים אחרים, כמו המשקל והמתכת.</p>
+    <p><b>מנוע בלי בוכנות.</b> במנוע הסיבובי שהמציא המהנדס הגרמני פליקס ואנקל, במקום בוכנות שעולות ויורדות מסתובב "משולש" עם צלעות נפוחות. הוא נראה כמו משולש רולו, אבל הצלעות שלו קצת שטוחות יותר — הוא בכוונה <b>לא</b> בעל רוחב קבוע. המנוע הזה הניע כמה מכוניות ספורט של מאזדה.</p>
+    <p><b>שאלה לחקור:</b> משולש רולו הוא צורה שטוחה. האם יש גם <b>גוף</b> בעל רוחב קבוע שאינו כדור — כזה שאפשר להכניס בין שני לוחות ולסובב לכל כיוון? (רמז: חפשו "גוף מייסנר".)</p>
+  </div>
+
+  <div class="next"><button class="btn" onclick="next()">המשך ←</button></div>
+</section>
+
+<!-- 8 · CONNECTIONS + BONUS -->
+<section class="step" data-step="8">
+  <div class="ch"><span class="stick"></span>החיבורים</div>
+  <h2>איפה עוד מסתתר הרוחב הקבוע?</h2>
+  <div class="grid2">
+    <div class="tile"><div class="dom">היסטוריה · אמנות</div><h3>החלונות של הכנסיות</h3><p>בכנסיות גותיות באירופה, שנבנו לפני יותר משבע מאות שנה, יש חלונות בצורת משולש רולו. הבנאים ציירו אותם עם מחוגה וחבל — בדיוק כמו שתעשו בבית.</p></div>
+    <div class="tile"><div class="dom">מוזיקה · עיצוב</div><h3>המפרט של הגיטרה</h3><p>הרבה מפרטים — חתיכות הפלסטיק הקטנות שפורטים בהן על מיתרי גיטרה — עשויים בצורת משולש רולו. אפשר לנגן בכל אחת משלוש הפינות. ויש גם עפרונות בצורה הזאת: הם מתגלגלים פחות, ולכן נופלים פחות מהשולחן.</p></div>
+    <div class="tile" data-track="older"><div class="dom">הנדסה · בטיחות</div><h3>האום שאי אפשר לפתוח</h3><p>בחלק מברזי כיבוי האש, לאום שפותח את המים יש צורה של משולש רולו. מפתח ברגים רגיל מחליק עליו, כי אין לו שתי צלעות ישרות ומקבילות — וצריך מפתח מיוחד.</p></div>
+    <div class="tile" data-track="older"><div class="dom">מתמטיקה · גאוגרפיה</div><h3>המפה של לאונרדו</h3><p>במפת עולם מבערך <span class="num">1514</span>, שמיוחסת ללאונרדו דה וינצ׳י, כדור הארץ מחולק לשמונה חלקים בצורת משולש רולו. זו הייתה דרך לפרוש כדור עגול על דף שטוח — בעיה שיוצרי מפות מתמודדים איתה עד היום.</p></div>
+  </div>
+
+  <details class="bonus" id="giantBox">
+    <summary>בונוס (<span class="num">2</span> דקות): האם יש כדור שאינו כדור?</summary>
+    <p>אם יש צורה שטוחה ברוחב קבוע שאינה עיגול — אולי יש גם גוף תלת־ממדי ברוחב קבוע שאינו כדור? הניחוש הראשון: לוקחים ארבעה כדורים חופפים סביב פירמידה משולשת, וחותכים את החלק המשותף. יוצא "טטראדר רולו".</p>
+    <details><summary>התשובה</summary>
+      <p>הניחוש הראשון <b>כמעט</b> עובד: לטטראדר רולו אין רוחב קבוע — בין שני מקצועות נגדיים הוא רחב בכ־<span class="num">2.5</span> אחוז יותר מאשר בין קודקוד לפאה שמולו. בתחילת המאה ה־<span class="num">20</span> המתמטיקאי השווייצרי ארנסט מייסנר הראה איך "ללטש" שלושה מהמקצועות שלו, וקיבל גוף שרוחבו באמת קבוע: מניחים אותו בין שני לוחות ומסובבים לכל כיוון — והלוחות לא זזים. היום אפשר להדפיס כאלה במדפסת תלת־ממד, ולגלגל ספר על שלושה "כדורים" שאינם כדורים.</p>
+    </details>
+  </details>
+
+  <div class="next"><button class="btn" onclick="next()">למבחן! ←</button></div>
+</section>
+
+<!-- 9 · TEST -->
+<section class="step" data-step="9">
+  <div class="ch"><span class="stick"></span>המבחן</div>
+  <h2>בואו נראה מה נשאר בראש</h2>
+  <p>ארבע שאלות, סידור אחד, חישוב אחד — ובסוף אתם המורים. על כל שאלה תקבלו מיד הסבר.</p>
+
+  <div id="mcqs"></div>
+
+  <div class="q">
+    <div class="qt">סדרו את השלבים של בניית משולש רולו במחוגה, מהראשון לאחרון. לחצו על הכרטיסים לפי הסדר (לחיצה נוספת מבטלת):</div>
+    <div class="order" id="order"></div>
+    <div class="controls" style="margin-top:12px">
+      <button class="btn small" id="orderCheck" onclick="checkOrder()" disabled>בדקו את הסדר</button>
+      <button class="btn small ghost" onclick="resetOrder()">מהתחלה</button>
+    </div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+
+  <div class="q" data-track="younger">
+    <div class="qt">חישוב: נגר קודח במקדחת ווטס ברוחב <span class="num">4</span> סנטימטר. הצלע של החור המרובע שווה לרוחב של המקדחה. הוא רוצה להדביק סרט צבעוני מסביב לשפה של החור — על כל ארבע הצלעות. כמה סנטימטרים של סרט הוא צריך?</div>
+    <div class="controls"><label>סנטימטרים <input type="number" id="numYounger" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('younger')">בדקו</button></div>
+    <div class="fb" id="numFbYounger"></div>
+  </div>
+  <div class="q" data-track="older" data-level="advanced">
+    <div class="qt">חישוב: ראש מקדחה של ווטס הוא משולש רולו ברוחב <span class="num">12.5</span> סנטימטר. (א) מה ההיקף שלו, בסנטימטרים? (השתמשו ב־<span class="math">π ≈ 3.14</span>.) (ב) אילו היו מסובבים את הראש הזה סביב <b>מרכז קבוע</b>, הקודקודים היו מציירים עיגול. המרחק מהמרכז לקודקוד הוא כ־<span class="math">0.577 × רוחב</span>. מה היה <b>הקוטר</b> של החור העגול, בסנטימטרים? עגלו לעשירית. (מותר מחשבון.)</div>
+    <div class="controls"><label>(א) היקף <input type="number" id="numAdvR" inputmode="decimal" step="any" placeholder="?"></label><label>(ב) קוטר <input type="number" id="numAdv" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('adv')">בדקו</button></div>
+    <div class="fb" id="numFbAdv"></div>
+  </div>
+  <div class="q" data-track="older" data-level="standard">
+    <div class="qt">חישוב: ראש מקדחה של ווטס הוא משולש רולו ברוחב <span class="num">20</span> סנטימטר. מלפפים סביבו חוט. כמה סנטימטרים אורך החוט? (השתמשו ב־<span class="math">π ≈ 3.14</span>.)</div>
+    <div class="controls"><label>סנטימטרים <input type="number" id="numOlder" inputmode="decimal" step="any" placeholder="?"></label><button class="btn small" onclick="checkNum('older')">בדקו</button></div>
+    <div class="fb" id="numFbOlder"></div>
+  </div>
+
+  <div class="q">
+    <div class="qt">עכשיו אתם המורים. הסבירו לחבר או לחברה, ב־<span class="math">3–4</span> משפטים: <b>איך מקדחה שמסתובבת יכולה לקדוח חור כמעט מרובע?</b> אפשר להקליד — או ללחוץ על המיקרופון ולדבר.</div>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <textarea id="explain" placeholder="הראש של המקדחה הוא משולש רולו, ו..."></textarea>
+      <button class="mic" id="micBtn" onclick="toggleDictation()" title="הקלטה בעברית" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <p class="small" id="micMsg" style="margin:8px 0 0"></p>
+    <div class="controls"><button class="btn small" id="explainBtn" onclick="gradeExplain()">בדקו את ההסבר שלי</button></div>
+    <div class="fb" id="explainFb"></div>
+  </div>
+
+  <p class="small" data-track="older">תזכורת: האתגר שבפרק <span class="num">5</span> שווה שתי נקודות ותג. אפשר לחזור אליו גם אחרי המבחן.</p>
+  <div class="next"><button class="btn" id="finishBtn" onclick="finish()">סיימתי — לתוצאות ←</button></div>
+</section>
+<section class="step" data-step="10">
+  <div class="ch"><span class="stick"></span>הסיכום</div>
+  <h2 id="resTitle">כל הכבוד!</h2>
+  <div class="panel">
+    <div class="score">
+      <div class="ring" id="ring" style="--p:0"><b class="num" id="ringTxt"><span class="num">0</span></b></div>
+      <div style="flex:1;min-width:220px">
+        <p id="resLine" style="font-size:1.15rem"></p>
+        <p class="small" id="resDetail"></p>
+        <div class="small">מד הוואו</div>
+        <div class="meter"><i id="wowMeter"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vault" id="vault">
+    <div class="lock" id="vaultLock" aria-hidden="true">🔒</div>
+    <h3 id="vaultTitle">הסיסמה הסודית של היום</h3>
+    <div id="vaultBody"></div>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>הנקודות שלי</h3>
+      <p style="margin:0"><b class="num" id="xpToday">+<span class="num">0</span></b> XP היום</p>
+      <p class="small" id="xpDetail" style="margin:4px 0 0"></p>
+      <div class="xpbar"><i id="xpBar"></i></div>
+      <p class="small" id="xpLevel" style="margin:6px 0 0"></p>
+    </div>
+    <div class="panel">
+      <h3>הרצף שלי</h3>
+      <p style="margin:0" id="streakLine"></p>
+      <div class="streakrow" id="streakRow"></div>
+      <p class="small" id="streakNext" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 id="badgesTitle">תגים שזכית בהם היום</h3>
+    <div class="badges" id="badges"></div>
+    <p class="small" id="badgeNone" style="margin:8px 0 0"></p>
+    <div data-wow="progress"></div>
+  </div>
+
+  <div class="panel">
+    <h3>הניחוש מול המציאות</h3>
+    <p id="resGuess" style="margin:0"></p>
+  </div>
+  <div class="panel">
+    <h3><span class="num">3</span> דברים לספר בארוחת ערב</h3>
+    <p style="margin:0"><span class="num">1</span>. יש מקדחה שקודחת חור מרובע — כבר יותר ממאה שנה. הראש שלה הוא "משולש רולו": משולש שהצלעות שלו קשתות.<br>
+    <span class="num">2</span>. משולש רולו הוא כמו עיגול במסווה: בכל כיוון שמודדים, יש לו אותו רוחב. לכן ספר שמונח על גלילים כאלה נוסע ישר לגמרי.<br>
+    <span class="num">3</span>. חוט מסביב למשולש רולו ארוך בדיוק כמו חוט מסביב לעיגול באותו רוחב — פי <span class="num">3.14</span> מהרוחב. והמטבע של <span class="num">50</span> פני בבריטניה בנוי על אותו רעיון, עם שבע פינות.</p>
+  </div>
+  <div class="controls">
+    <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">שלחו את התוצאה לאבא במייל</a>
+    <button class="btn ghost" onclick="copyResults()">או העתיקו לוואטסאפ</button>
+    <button class="btn ghost small" onclick="restart()">להתחיל מחדש</button>
+    <a class="btn ghost small libLink" href="e/" hidden style="text-decoration:none">כל הגיליונות ›</a>
+  </div>
+
+  <details class="src"><summary>למבוגרים: מקורות ודיוק</summary>
+    <p>המקדחה של ווטס: Wikipedia, "Watts Brothers Tool Works" — יצרן כלים ב־Wilmerding, Pennsylvania; U.S. patent 1,241,176, Watts, Harry J., "Drill or Boring Member", הוגש ב־<span class="num">1</span> בנובמבר <span class="num">1916</span>, ניתן ב־<span class="num">25</span> בספטמבר <span class="num">1917</span>; הראש עובד עם מסגרת מכוונת ותפסנית מיוחדת. Wikipedia, "Reuleaux triangle" — "Although patented by Henry Watts in 1914, similar drills invented by others were used earlier"; המקורות חלוקים על השנה והשם (Harry/Henry), ובשיעור נאמר זאת במפורש. Make Magazine, "Drilling square holes with a Watts drill".</p>
+    <p>הגאומטריה: Wikipedia, "Reuleaux triangle" — "covers approximately 98.8% of the area of the square", פינות מעוגלות מעט; גלגלים: "An object on top of rollers that have Reuleaux triangle cross-sections would roll smoothly and flatly, but an axle attached to Reuleaux triangle wheels would bounce up and down three times per revolution"; חלונות גותיים (סוף המאה ה־<span class="num">13</span> / תחילת ה־<span class="num">14</span>), מפת העולם של דה וינצ׳י (כ־<span class="num">1514</span>, שמונה אוקטנטים), אוילר (<span class="num">1771</span>); מפרטי גיטרה, עפרונות, אום ברז כיבוי, מכסי ביוב; רוטור ואנקל "somewhat flatter … does not have constant width". HMC Math Fun Facts, "Reuleaux Wheel" — ההיקף חלקי הרוחב הוא <span class="num">π</span>; המרכז מצייר ריבוע עם פינות מעוגלות מעט. השטח המכוסה מחושב: <span class="math">2√3 + π/6 − 3 ≈ 0.9877</span>. שטח משולש רולו: <span class="math">(π − √3) ÷ 2 × w² ≈ 0.7048 w²</span>; עיגול: <span class="math">π ÷ 4 × w² ≈ 0.7854 w²</span>. מרחק מרכז–קודקוד <span class="math">w ÷ √3 ≈ 0.577 w</span>, מרכז–קשת <span class="math">w − 0.577 w ≈ 0.423 w</span>.</p>
+    <p>משפטים: Wikipedia, "Barbier's theorem" — Joseph-Émile Barbier, <span class="num">1860</span>: לכל עקומה ברוחב קבוע היקף <span class="math">π × w</span>. Wikipedia, "Blaschke–Lebesgue theorem" — לבג <span class="num">1914</span>, בלשקה <span class="num">1915</span>: למשולש רולו השטח הקטן ביותר מבין הצורות ברוחב קבוע. פרנץ רולו: Wikipedia, "Franz Reuleaux" — נולד ב־<span class="num">30</span> בספטמבר <span class="num">1829</span> באשוויילר, נפטר ב־<span class="num">20</span> באוגוסט <span class="num">1905</span>; Kinematics of Machinery (<span class="num">1875</span>); Linda Hall Library, "Scientist of the Day: Franz Reuleaux" — תכנן יותר מ־<span class="num">800</span> דגמים, כ־<span class="num">300</span> יוצרו, ואוניברסיטת קורנל קנתה <span class="num">230</span>.</p>
+    <p>מטבעות: Wikipedia, "Fifty pence (British coin)" — הונפק ב־<span class="num">14</span> באוקטובר <span class="num">1969</span>, "equilateral-curve heptagon, or Reuleaux polygon, a curve of constant width", כדי לעבוד במכונות אוטומטיות. Numista, "5 New Sheqalim" (<span class="math">1990–2017</span>) — "Dodecagonal (12-sided)", קוטר <span class="num">24</span> מ״מ; ההפרש בין רוחב מקודקוד לקודקוד לרוחב מצלע לצלע במצולע משוכלל בן <span class="num">12</span> צלעות: <span class="math">1 − cos 15° ≈ 3.4%</span>, כלומר כ־<span class="num">0.8</span> מ״מ (מחושב). גופי מייסנר וטטראדר רולו (רוחב לא קבוע, כ־<span class="num">2.5%</span>) — ידע מתמטי מקובל; לא נבדק מול מקור ראשוני בשיעור הזה. הדמיה <span class="num">2</span> היא מודל: הגלילים נעים בחצי ממהירות הקרש, כמו במציאות, אבל הגליל המרובע מוצג כמסתובב סביב מרכזו ולא כמתהפך על פינה.</p>
+  </details>
+</section>
+</main>
+<button class="fab" id="fab" onclick="openChat()" aria-label="שאלו את ארטו"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span><span class="lbl">לא הבנתי? שאלו את ארטו</span></button>
+<section class="chat" id="chat" dir="rtl" lang="he" aria-label="שיחה עם ארטו">
+  <header>
+    <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2V4z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M18 20a2 2 0 0 0 2-2v-1h-2M9 9h6M9 13h4"/></svg></span>
+    <div><b>ארטו</b><small>הספרן של אלכסנדריה · כאן בשבילכם</small><small class="left" id="artoLeft" hidden></small></div>
+    <button class="x" onclick="closeChat()" aria-label="סגירה">×</button>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="composer">
+    <button class="mic" id="chatMic" onclick="chatDictate()" title="לדבר במקום להקליד" aria-label="הקלטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="chatIn" rows="1" placeholder="מה לא הבנתם? או — מה עוד מסקרן אתכם?"></textarea>
+    <button class="send" id="chatSend" onclick="sendChat()" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+  </div>
+</section>
+</div>
+<div class="gate" id="gate" dir="rtl" lang="he" aria-label="כניסה">
+  <div class="card">
+    <div class="disc" aria-hidden="true"></div>
+    <h2>שורשים וכנפיים</h2>
+    <p>הדף הזה הוא רק <span id="gateNames"></span>. מה סיסמת הכניסה? היא כתובה במייל של שורשים וכנפיים (זו לא הסיסמה הסודית של היום).</p>
+    <form onsubmit="return gateSubmit(event)">
+      <input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="סיסמת כניסה" aria-label="סיסמת כניסה">
+      <button class="btn" type="submit">כניסה</button>
+    </form>
+    <p class="err" id="gateErr"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- edition data (the nightly bot fills these from the parents' ledger) ---------- */
+const EDITION = { n:85, code:'WOW-085', date:'2026-12-08', title:'המקדחה שקודחת חור מרובע — והצורה שמתגלגלת כמו עיגול', parent:'parent@example.com' };
+/* kids: id → name, gender (f), age, grade, which CONTENT TRACK they use ('younger' and 'older' — several kids can share a track), an optional cc for their parent on the completion mail, and an optional level:'advanced' (elements with data-level="advanced" replace their data-level="standard" twins; the assistant and the grader push harder). Track ids are fixed; kids are not. */
+const KIDS = {
+  younger: { name:'יובל', f:false, age:'8–9',   grade:'ג–ד', track:'younger' },
+  older:   { name:'נועה', f:true,  age:'10–11', grade:'ה–ו', track:'older' },
+  // more kids can share a track — e.g. a cousin on the older track whose parent gets a cc of the completion mail,
+  // and an especially strong kid on the ADVANCED level (harder twin of the numeric task, the challenge addressed to them, a pushier assistant/grader):
+  // dani: { name:'דני', f:false, age:'11', grade:'ו', track:'older', cc:'their.parent@example.com', level:'advanced' },
+};
+const STATS = { younger:{ streak:0, best:0, xp:0, badges:[] }, older:{ streak:0, best:0, xp:0, badges:[] } };
+const PW_ENC = '15zXktec15LXqteeINep15zXldep154='; // base64 of the reversed password
+const LEVELS = [ [0,'סקרן','סקרנית'], [150,'חוקר צעיר','חוקרת צעירה'], [400,'מגלה','מגלה'], [800,'מדען','מדענית'], [1500,'פרופסור','פרופסורית'], [2500,'גאון','גאונית'], [4000,'אגדה','אגדה'] ];
+/* public-site access: PROXY.url = the assistant proxy (Vercel Functions; config.proxy_url, ends with /api); PROXY.pwHash = SHA-256 hex of the kids' entrance password (config.gate_pw_hash).
+   Both empty → no gate, ארטו only inside Claude. The gate never shows inside the Claude viewer. */
+/* THE APP (runtime mode): the server prepends `window.RUNTIME = { api, kidToken, edition, profile?, library }` before this fragment.
+   With a kid token the profile is loaded (server-injected or fetched), the kid is picked automatically, there is no picker and no gate,
+   completions are POSTed to the app, and the assistant is the app's own /api/arto (system prompt server-side). Without a token → demo profile. */
+const RT = (typeof window!=='undefined' && window.RUNTIME && typeof window.RUNTIME==='object') ? window.RUNTIME : null;
+const PROXY = RT ? { url: String(RT.api||'/api').replace(/\/+$/,'')+'/arto', pwHash:'', app:true } : { url:'', pwHash:'' };
+/* app level → engine mapping: support→younger track; advanced→data-level=advanced; on_track|advanced→push */
+const GRADES_HE = ['ב','ג','ד','ה','ו','ז','ח'];
+const APP_LEVELS = { support:{level:'standard',push:'none'}, standard:{level:'standard',push:'ontrack'}, advanced:{level:'advanced',push:'advanced'} };   // 'on_track' (legacy) = standard
+const LEVEL_HE = { support:'צריך/ה עזרה', standard:'רגיל', advanced:'מתקדם/ת' };
+function normLevel(l){ return l==='on_track' ? 'standard' : (APP_LEVELS[l] ? l : 'standard'); }
+/* the content track follows the grade (ב–ד → younger, ה–ח → older); 'support' always takes the younger track, 'advanced' always the older one */
+function trackFor(grade, level){ let t = level==='support' ? 'younger' : level==='advanced' ? 'older' : ((()=>{ const gi=GRADES_HE.indexOf(String(grade||'').trim()); return (gi>=0 && gi<=2) ? 'younger' : 'older'; })());
+  /* an edition may ship a single track (or legacy track ids): fall back to what exists in the markup */
+  const avail=[...new Set([...document.querySelectorAll('[data-track]')].map(e=>e.dataset.track))]; if(avail.length && !avail.includes(t)) t = avail.includes('older') ? 'older' : avail[0]; return t; }
+function kidFromProfile(p){ const lv=normLevel(p.level), m=APP_LEVELS[lv]; return { name:p.name, f:!!p.feminine, age:String(p.age||''), grade:String(p.grade||''), track:trackFor(p.grade, lv), level:m.level, push:m.push, appLevel:lv }; }
+function setKids(obj){ Object.keys(KIDS).forEach(k=>delete KIDS[k]); Object.assign(KIDS, obj); }
+if(RT && !RT.kidToken){ /* demo: a guest of either gender, level chosen under the picker */
+  setKids({ guest_m: kidFromProfile({name:'אורח', feminine:false, age:'10', grade:'ה', level:'standard'}), guest_f: kidFromProfile({name:'אורחת', feminine:true, age:'10', grade:'ה', level:'standard'}) });
+  STATS.guest_m = { streak:0, best:0, xp:0, badges:[] }; STATS.guest_f = { streak:0, best:0, xp:0, badges:[] };
+}
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use==='function');   // opened inside Claude (review copy) vs. the public site
+
+/* ---------- state ---------- */
+const S = { kid:null, track:null, started:false, challenge:false, step:0, guess:0, qc:{}, mcq:{}, order:[], orderScore:null, num:null, explain:0, explainText:'', explainGraded:false };
+/* ---------- the app: gamification hooks (keep byte-for-byte; the app serves window.WOW, elsewhere these are no-ops) ---------- */
+const ENGINE_VERSION = '2';
+/* WOW_META — what this edition grows (roots, weights), the collectible card, and a skill tag + difficulty (1–5) per test item. Rewrite it for every new topic; keep the structural item ids. */
+const WOW_META = {
+  v: 1,
+  roots: [ { id:'math', w:3 }, { id:'engineering', w:2 }, { id:'history', w:2 }, { id:'physics', w:1 } ],
+  hero: { name:'המשולש שמתגלגל', fact:'למשולש רולו יש אותו רוחב מכל כיוון, כמו עיגול — ולכן מקדחה בצורתו, שהמרכז שלה מתנדנד, קודחת חור כמעט מרובע.' },
+  items: {
+    'predict':        { skill:'estimation',                 d:2 },
+    'qc:scale':       { skill:'prior-knowledge',            d:1 },
+    'qc:goalQ':       { skill:'history-cause-effect',       d:1 },
+    'qc:beatQ':       { skill:'constant-width',             d:2 },
+    'qc:frameQ':      { skill:'constant-width-rolling',     d:2 },
+    'qc:lineQ':       { skill:'square-drill-corners',       d:2 },
+    'qc:deepQ':       { skill:'barbier-perimeter',          d:2 },
+    'mcq:shared:0':   { skill:'constant-width',             d:1 },
+    'mcq:shared:1':   { skill:'square-drill-corners',       d:2 },
+    'mcq:shared:2':   { skill:'centre-motion',              d:3 },
+    'mcq:younger:0':  { skill:'constant-width-everyday',    d:1 },
+    'mcq:older:0':    { skill:'area-vs-perimeter',          d:3 },
+    'order':          { skill:'compass-construction',       d:2 },
+    'num:younger':    { skill:'square-perimeter',           d:1 },
+    'num:older':      { skill:'pi-times-width',             d:2 },
+    'num:adv':        { skill:'perimeter-and-fixed-centre', d:4 },
+    'challenge':      { skill:'percent-of-area',            d:4 },
+    'explain':        { skill:'mechanism-explanation',      d:4 }
+  }
+};
+const WOW = (typeof window!=='undefined' && window.WOW && window.WOW.emit) ? window.WOW : { emit(){}, mount(){} };
+S.tries = {};
+function wowTry(id){ S.tries[id]=(S.tries[id]||0)+1; return S.tries[id]; }
+const KEY='wow-'+EDITION.code+(RT&&RT.kidToken?'-'+String(RT.kidToken).slice(0,8):'');
+const fmt = n => Math.round(n).toLocaleString('he-IL');
+const FLAME = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 3 2 3c2 0 1-4 2-10z"/></svg>';
+const KID = () => KIDS[S.kid] || KIDS.younger;
+const F = () => !!KID().f;                          // feminine?
+const G = (m,f) => F()? f : m;                     // gendered string
+const NAME = () => KID().name;
+/* names in the static markup come from KIDS */
+function buildPicker(){ document.querySelector('.tracks').innerHTML = Object.entries(KIDS).map(([id,k])=>'<button class="track" data-pick="'+id+'" data-trk="'+k.track+'" onclick="pickKid(\''+id+'\')"><span class="av">'+esc(k.name)+'</span><span><b>'+esc(k.name)+'</b><small>'+(RT?(k.f?'בת':'בן'):(k.track==='younger'?'המסלול הצעיר':'המסלול הבוגר'))+'</small></span></button>').join(''); }
+buildPicker();
+function fillKidStrings(){ const k=KID(); document.querySelectorAll('[data-kidpill]').forEach(el=>{ el.textContent='המסלול של '+k.name; }); document.querySelectorAll('[data-kidname]').forEach(el=>{ el.textContent=k.name; }); document.querySelectorAll('[data-g]').forEach(el=>{ const [m,f]=el.dataset.g.split('|'); el.textContent = k.f ? f : m; }); }
+document.getElementById('gateNames').textContent = (()=>{ const n=Object.values(KIDS).map(k=>'ל'+k.name); return n.length>1 ? n.slice(0,-1).join(', ')+' ו'+n[n.length-1] : (n[0]||''); })();
+/* the library of past editions lives at <site>/e/ — from an archived copy (…/e/NNN/) that is ../, from the root it is e/ */
+const LIB_URL = RT ? String(RT.library||'/library') : (/\/e\/\d{3}\/?(index\.html)?$/.test(location.pathname) ? '../' : 'e/');
+document.querySelectorAll('.libLink').forEach(a=>{ a.href=LIB_URL; a.hidden=IN_CLAUDE; });
+const TODAY = new Date().toLocaleDateString('en-CA');                                     // YYYY-MM-DD, device local time
+const LATE = TODAY > ((RT&&RT.edition&&RT.edition.date)||EDITION.date);                   // an old edition completed on a later day: XP yes, streak no (the app's date wins)
+function decodePw(){ try{ return decodeURIComponent(escape(atob(PW_ENC))).split('').reverse().join(''); }catch(e){ return '—'; } }
+function levelFor(xp, f){ let L=LEVELS[0], i=0; LEVELS.forEach((l,k)=>{ if(xp>=l[0]){ L=l; i=k; } }); return { i, name: f?L[2]:L[1], next: LEVELS[i+1]?LEVELS[i+1][0]:null }; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+/* ---------- progress / navigation ---------- */
+const prog = document.getElementById('progress');
+for(let i=0;i<10;i++){ prog.appendChild(document.createElement('span')); }
+function paintProgress(){ [...prog.children].forEach((s,i)=>{ const k=i+1; s.className = k<S.step?'done':(k===S.step?'cur':''); }); }
+function next(){ goTo(S.step+1); }
+function goTo(n){
+  const sec = document.querySelector(`.step[data-step="${n}"]`);
+  if(!sec) return;
+  S.step = n; sec.classList.add('shown'); paintProgress();
+  requestAnimationFrame(()=>{ sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); });
+  if(n===1){ showArtoTip(); } if(n===2) cwUpdate(); if(n===3) rlUpdate(); if(n===4) drUpdate(); if(n===9) buildTest();
+  save();
+}
+function pickKid(id){
+  if(S.started || !KIDS[id]) return;
+  S.kid = id; S.track = KIDS[id].track; document.body.dataset.track = S.track; document.body.dataset.kid = id; document.body.dataset.level = KIDS[id].level||'standard'; document.body.dataset.push = KIDS[id].push||'none';
+  document.querySelectorAll('.track').forEach(b=>b.classList.toggle('on', b.dataset.pick===id));
+  fillKidStrings();
+  const st=STATS[id]||{streak:0,xp:0}, lv=levelFor(st.xp, F());
+  document.getElementById('who').innerHTML = '<b>'+NAME()+'</b><span class="statpill" title="רצף ימים"><span class="flame">'+FLAME+'</span><span class="num">'+st.streak+'</span></span><span class="statpill lvl" title="רמה">'+lv.name+'</span>';
+  document.getElementById('startBtn').disabled = false;
+  save();
+}
+function startLesson(){ if(!S.kid) return; S.started=true; document.querySelectorAll('.track').forEach(b=>b.disabled=true); document.getElementById('startBtn').disabled=true; next(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({kid:S.kid, guess:S.guess})); }catch(e){} }
+function restore(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    if(d.guess){ const b=scaleQ.querySelector('.scaleopt[data-scale="'+d.guess+'"]'); if(b) pickScale(b); }
+    if(d.kid && KIDS[d.kid] && !(RT&&RT.kidToken)){ pickKid(d.kid); } }catch(e){}
+}
+function restart(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- entrance gate (public site) ---------- */
+const GATE_KEY='wow-gate';
+async function sha256(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function gatePw(){ try{ return localStorage.getItem(GATE_KEY)||''; }catch(e){ return ''; } }
+async function gateCheck(){
+  if(IN_CLAUDE || RT || !PROXY.pwHash) return;                 // gate only on the legacy public site (the app uses personal links)
+  gate.classList.add('on');                                    // cover the page at once, then check the remembered password
+  const saved=gatePw();
+  if(saved && (await sha256(saved))===PROXY.pwHash){ gate.classList.remove('on'); return; }   // remembered on this device
+  setTimeout(()=>gateIn.focus(),50);
+}
+async function gateSubmit(ev){
+  ev.preventDefault();
+  const v=gateIn.value.trim(); if(!v) return false;
+  if((await sha256(v))===PROXY.pwHash){ try{ localStorage.setItem(GATE_KEY, v); }catch(e){} gate.classList.remove('on'); toast('ברוכים הבאים!'); }
+  else { gateErr.textContent='לא נכון — נסו שוב, או בקשו מאבא ואמא.'; gateIn.select(); }
+  return false;
+}
+
+
+/* ---------- hero guess: can a spinning drill make a square hole? ----------
+   Four choices. The right answer: 2 — yes, almost perfectly, with a Reuleaux-triangle bit (98.8% of the square). */
+const SCALE_ANS = 2;
+const fmtSigns = n => ({1:'אי אפשר',2:'אפשר — כמעט מושלם',3:'רק עם ראש מרובע',4:'רק עם לייזר'})[n] || String(n);
+const SCALE_FB_RIGHT = '<span class="pill-ok">קלעתם!</span> עם ראש מקדחה בצורת "משולש רולו" יוצא חור מרובע כמעט מושלם — רק הפינות מעט מעוגלות. היום נבין למה זה עובד.';
+const SCALE_FB = {
+  1: '<span class="pill-bad">דווקא אפשר!</span> נכון שמה שמסתובב סביב נקודה קבועה מצייר עיגול — אבל אם המרכז של המקדחה מתנדנד, וראש המקדחה בצורה מיוחדת, יוצא חור כמעט מרובע. היום נבין למה זה עובד.',
+  2: SCALE_FB_RIGHT,
+  3: '<span class="pill-bad">לא בדיוק.</span> ריבוע שמסתובב סביב המרכז שלו מצייר <b>עיגול</b> — הפינות שלו מסתובבות במעגל. הטריק הוא ראש בצורה אחרת לגמרי, שמתנדנד בתוך מסגרת מרובעת. היום נבין למה זה עובד.',
+  4: '<span class="pill-bad">גם מקדחה מסוגלת!</span> כבר יותר ממאה שנה יש ראש מקדחה בצורה מיוחדת שקודח חור כמעט מרובע — בלי לייזר. היום נבין למה זה עובד.'
+};
+const scaleQ = document.getElementById('scaleQ'), scaleFb = document.getElementById('scaleFb');
+function pickScale(btn){
+  if(scaleQ.classList.contains('done')) return;
+  const v = +btn.dataset.scale, ok = v===SCALE_ANS;
+  S.guess = v;
+  scaleQ.classList.add('done');
+  for(const b of scaleQ.querySelectorAll('.scaleopt')){
+    const bv = +b.dataset.scale;
+    b.dataset.state = bv===SCALE_ANS ? 'right' : (bv===v ? 'wrong' : '');
+    b.setAttribute('aria-disabled','true');
+  }
+  scaleFb.innerHTML = SCALE_FB[v] + (ok ? '' : ' התשובה מסומנת בירוק.');
+  scaleFb.classList.add('show');
+  WOW.emit('item', { id:'qc:scale', kind:'quick', correct: ok, attempt: wowTry('qc:scale') });
+  save();
+}
+</script>
+<script>
+/* ---------- shared canvas helpers for this edition ---------- */
+const XREDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function xArrow(c,x,y,dx,dy,s){ const a=Math.atan2(dy,dx); c.beginPath(); c.moveTo(x,y);
+  c.lineTo(x-s*Math.cos(a-0.42), y-s*Math.sin(a-0.42)); c.lineTo(x-s*Math.cos(a+0.42), y-s*Math.sin(a+0.42)); c.closePath(); c.fill(); }
+function xPlate(c,x,y,w,h,alpha){ c.fillStyle=css('--card'); c.globalAlpha=alpha||.86; c.beginPath(); c.roundRect(x,y,w,h,9); c.fill(); c.globalAlpha=1; }
+function xText(c,txt,x,y,size,col,align,weight){ size=Math.max(24,size)*LS(); c.font=(weight||'700')+' '+size+'px Rubik, Arial'; c.direction='rtl'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); c.direction='ltr'; }
+/* a text label on its own plate (Hebrew), centred at x */
+function xLabel(c,txt,x,y,size,col,alpha){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='rtl'; const w=c.measureText(txt).width; x=clamp(x, w/2+12, c.canvas.width-w/2-12); xPlate(c,x-w/2-10,y-size*0.9,w+20,size*1.8,alpha); xText(c,txt,x,y,size/LS(),col,'center'); return w; }
+/* ---------- small helpers for this edition ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function isDark(){ const t=document.documentElement.dataset.theme; return t==='dark' || (t!=='light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+/* phones: the 640px canvas is shown at ~346 CSS px, so every label is drawn ~1.55× bigger there (22px → ≈18 CSS px) (and the panel lets the canvas bleed to the screen edges) */
+const LS = () => (window.innerWidth<=640 ? 1.55 : 1);
+const PI = Math.PI, DEG = PI/180;
+/* ---------- this edition's colours ---------- */
+const GOOD = () => isDark() ? '#4FD08F' : '#1F8A5B';
+const DANG = () => isDark() ? '#F2806F' : '#C8452D';
+const GOLD = () => isDark() ? '#F6C454' : '#E2A21F';
+const BLUE = () => isDark() ? '#6FB2E8' : '#2F6F9F';
+const INK = () => css('--ink');
+const GREY = () => isDark() ? '#8C90AE' : '#9AA0B4';
+const SEAD = () => isDark() ? '#0B1F3A' : '#123A63';      // the dark deep sea
+const SEAL = () => isDark() ? '#1B4F7E' : '#9CCBEA';      // a lighter, map-style sea
+const LANDC = () => isDark() ? '#5E4E33' : '#E3CC9E';
+const ROCK = () => isDark() ? '#8A7047' : '#B08A55';
+const SKY = () => isDark() ? '#1D3266' : '#C9E1F2';
+function predictFirst(msgEl, verb){ msgEl.innerHTML='<b>נחשו קודם</b> (למעלה), ואז '+(verb||'נסו')+'.'; }
+function segOn(prefix, n, k){ for(let i=0;i<n;i++){ const b=document.getElementById(prefix+i); if(b) b.classList.toggle('on', i===k); } }
+function xMath(c,txt,x,y,size,col,align){ size=Math.max(24,size)*LS(); c.font='700 '+size+'px Rubik, Arial'; c.direction='ltr'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(txt,x,y); }
+const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = id => document.getElementById(id);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt1 = v => (Math.round(v*10)/10).toString();
+const fmtK = v => Math.round(v).toLocaleString('en-US');
+const NOW = () => (window.performance && performance.now) ? performance.now() : Date.now();
+function poly(c, pts){ c.beginPath(); pts.forEach((p,i)=> i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.closePath(); }
+/* a thick arrow from (x0,y0) to (x1,y1), with a dark outline so it reads on any background */
+function fatArrow(c,x0,y0,x1,y1,col,outline,w){ w=w||8; const a=Math.atan2(y1-y0,x1-x0), hl=w*2.4, bx=x1-hl*0.8*Math.cos(a), by=y1-hl*0.8*Math.sin(a);
+  c.save(); c.lineCap='round';
+  if(outline){ c.strokeStyle=outline; c.lineWidth=w+5; c.beginPath(); c.moveTo(x0,y0); c.lineTo(bx,by); c.stroke(); c.fillStyle=outline; c.beginPath(); c.moveTo(x1+2.5*Math.cos(a),y1+2.5*Math.sin(a)); c.lineTo(x1-(hl+3)*Math.cos(a-0.5), y1-(hl+3)*Math.sin(a-0.5)); c.lineTo(x1-(hl+3)*Math.cos(a+0.5), y1-(hl+3)*Math.sin(a+0.5)); c.closePath(); c.fill(); }
+  c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(x0,y0); c.lineTo(bx,by); c.stroke();
+  c.fillStyle=col; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x1-hl*Math.cos(a-0.45), y1-hl*Math.sin(a-0.45)); c.lineTo(x1-hl*Math.cos(a+0.45), y1-hl*Math.sin(a+0.45)); c.closePath(); c.fill(); c.restore(); }
+function sunDisc(c,x,y,r){ c.save(); c.fillStyle=SUNC(); c.strokeStyle='#E2A21F'; c.lineWidth=4; for(let i=0;i<12;i++){ const a=i*PI/6; c.beginPath(); c.moveTo(x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6)); c.lineTo(x+Math.cos(a)*(r+18),y+Math.sin(a)*(r+18)); c.stroke(); } c.beginPath(); c.arc(x,y,r,0,2*PI); c.fill(); c.stroke(); c.restore(); }
+function mixHex(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a), B=p(b); return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join(''); }
+const dblArrowV=(c,x,y0,y1,col,w)=>{ c.strokeStyle=col; c.fillStyle=col; c.lineWidth=w||4; c.beginPath(); c.moveTo(x,y0+10); c.lineTo(x,y1-10); c.stroke(); xArrow(c,x,y1,0,1,16); xArrow(c,x,y0,0,-1,16); };
+/* ---------- this edition's colours ---------- */
+const DRILL = () => isDark() ? '#F6C454' : '#F2B33D';      // the yellow Reuleaux bit
+const DRILLE = () => isDark() ? '#FBD9A0' : '#874A14';     // its outline
+const JAW = () => isDark() ? '#8C90AE' : '#6A6E8A';        // the caliper jaws
+const WOOD = () => isDark() ? '#8A6A44' : '#C89B62';
+const WOODE = () => isDark() ? '#5E4E33' : '#8C5A3C';
+const BORED = () => isDark() ? '#2F5D8A' : '#9CCBEA';      // wood already drilled away
+const FLOOR = () => isDark() ? '#5E4E33' : '#B08A55';
+
+/* ---------- geometry: shapes of the lesson, as point lists around their centre ---------- */
+/* a Reuleaux polygon of width w with n (odd) corners: every arc is centred on the opposite corner */
+function reuPts(n, w, th){ const m=(n-1)/2, R=w/(2*Math.sin(PI*m/n)), V=[], P=[];
+  for(let k=0;k<n;k++){ const a=th-PI/2+2*PI*k/n; V.push([R*Math.cos(a), R*Math.sin(a)]); }
+  for(let j=0;j<n;j++){ const C=V[(j+m+1)%n], A=V[j], B=V[(j+1)%n]; let a0=Math.atan2(A[1]-C[1],A[0]-C[0]), a1=Math.atan2(B[1]-C[1],B[0]-C[0]), d=a1-a0;
+    while(d>PI) d-=2*PI; while(d<-PI) d+=2*PI; const N=36; for(let i=0;i<N;i++){ const a=a0+d*i/N; P.push([C[0]+w*Math.cos(a), C[1]+w*Math.sin(a)]); } }
+  return P; }
+function ngonPts(n, side, th){ const R=side/(2*Math.sin(PI/n)), P=[]; for(let k=0;k<n;k++){ const a=th-PI/2+(n===4?PI/4:0)+2*PI*k/n; P.push([R*Math.cos(a), R*Math.sin(a)]); } return P; }
+function circPts(w){ const P=[]; for(let i=0;i<120;i++){ const a=2*PI*i/120; P.push([w/2*Math.cos(a), w/2*Math.sin(a)]); } return P; }
+function bbox(P){ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; P.forEach(p=>{ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); y0=Math.min(y0,p[1]); y1=Math.max(y1,p[1]); }); return {x0,x1,y0,y1}; }
+function fillShape(c, P, ox, oy, fill, stroke, lw){ c.beginPath(); P.forEach((p,i)=> i ? c.lineTo(ox+p[0],oy+p[1]) : c.moveTo(ox+p[0],oy+p[1])); c.closePath(); if(fill){ c.fillStyle=fill; c.fill(); } if(stroke){ c.strokeStyle=stroke; c.lineWidth=lw||4; c.lineJoin='round'; c.stroke(); } }
+
+/* ---------- step 2 (interactive 1): the width gauge ---------- */
+const cwCv=$('cwCv'), cwctx=cwCv.getContext('2d');
+const CW={ opened:0, pred:-1, shape:0, a:0, seen:[new Set(),new Set(),new Set(),new Set()], revealed:0 };
+const cwA_=$('cwA');
+const CW_NAMES=['משולש','ריבוע','עיגול','משולש רולו'], CW_PX=20;                  // 20 px per cm; every shape is "10 cm"
+function cwPts(k, a){ const th=a*DEG; return k===0 ? ngonPts(3,10,th) : k===1 ? ngonPts(4,10,th) : k===2 ? circPts(10) : reuPts(3,10,th); }
+function cwWidth(k, a){ const b=bbox(cwPts(k,a)); return b.y1-b.y0; }
+function cwPredict(k){ CW.pred=k; segOn('cwP',3,k); WOW.emit('item', { id:'gauge:predict', kind:'quick', correct:k===1, attempt: wowTry('gauge:predict') });
+  segOn('cwS',4,CW.shape); CW.seen[CW.shape].add(CW.a); cwMsgSet(); cwUpdate(); }
+function cwOpen(){ if(!CW.opened){ CW.opened=1; WOW.emit('open', { id:'width-gauge' }); } }
+function cwShape(k){ if(CW.pred<0){ predictFirst(cwMsg,'בחרו'); return; } cwOpen(); CW.shape=k; segOn('cwS',4,k); CW.seen[k].add(CW.a); cwMsgSet(); cwUpdate(); }
+function cwSet(){ if(CW.pred<0){ cwA_.value=CW.a; predictFirst(cwMsg,'סובבו'); return; } cwOpen(); CW.a=+cwA_.value; CW.seen[CW.shape].add(CW.a); cwMsgSet(); cwUpdate(); }
+function cwRange(k){ let lo=1e9, hi=-1e9; for(let a=0;a<=120;a+=1){ const v=cwWidth(k,a); lo=Math.min(lo,v); hi=Math.max(hi,v); } return [lo,hi]; }
+function cwMsgSet(){ const k=CW.shape, v=cwWidth(k,CW.a), [lo,hi]=cwRange(k), n=CW.seen[k].size;
+  let body;
+  if(k===0) body='<b>משולש רגיל:</b> עכשיו הרוחב <span class="num">'+fmt1(v)+'</span> סנטימטר. כשהוא עומד על צלע הוא נמוך, וכשהוא "עומד על הראש" — גבוה. הלוחות זזים!';
+  else if(k===1) body='<b>ריבוע:</b> עכשיו הרוחב <span class="num">'+fmt1(v)+'</span> סנטימטר. ישר — <span class="num">10</span>; באלכסון — עד <span class="num">14.1</span>. הלוחות זזים הרבה.';
+  else if(k===2) body='<b>עיגול:</b> הרוחב תמיד <span class="num">10</span> סנטימטר. אין פה הפתעה — זה הרי עיגול.';
+  else body='<b>משולש רולו:</b> הרוחב עכשיו <span class="num">'+fmt1(v)+'</span> סנטימטר'+(n>=3?' — ובכל הזוויות שניסיתם הוא לא זז אפילו מילימטר!':'. סובבו עוד ותראו.');
+  const more = CW.seen[3].size<3 ? ' סובבו את משולש רולו לפחות לשלוש זוויות.' : CW.seen[0].size<2 ? ' עכשיו נסו את המשולש הרגיל בשתי זוויות לפחות.' : '';
+  cwMsg.innerHTML = body+more; }
+function cwUpdate(){ const known=CW.pred>=0, k=CW.shape, v=cwWidth(k,CW.a), [lo,hi]=cwRange(k);
+  cwOutW.innerHTML = known ? '<span class="num">'+fmt1(v)+'</span> ס״מ' : '?';
+  cwOutMin.innerHTML = known ? '<span class="num">'+fmt1(lo)+'</span> ס״מ' : '?';
+  cwOutMax.innerHTML = known ? '<span class="num">'+fmt1(hi)+'</span> ס״מ' : '?';
+  cwDraw(); cwCheck(); }
+function cwCheck(){ if(CW.pred>=0 && !CW.revealed && CW.seen[3].size>=3 && CW.seen[0].size>=2){ CW.revealed=1; cwReveal.hidden=false; cwAfter.hidden=false; hint2.textContent='ענו על השאלה כדי להמשיך.'; } }
+function cwDraw(){ const c=cwctx, W=640, H=560, known=CW.pred>=0, k=known?CW.shape:3, a=known?CW.a:0;
+  const cx=300, cy=238, P=cwPts(k,a).map(p=>[p[0]*CW_PX,p[1]*CW_PX]), b=bbox(P);
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the shape, centred on its own box so the jaws sit symmetric */
+  const ox=cx-(b.x0+b.x1)/2, oy=cy-(b.y0+b.y1)/2, top=oy+b.y0, bot=oy+b.y1;
+  fillShape(c, P, ox, oy, k===3?DRILL():(k===2?BLUE():GOLD()), DRILLE(), 5);
+  /* a corner marker so the turning is visible */
+  if(k!==2){ const p=P[0]; c.fillStyle=DANG(); c.beginPath(); c.arc(ox+p[0], oy+p[1], 8, 0, 2*PI); c.fill(); }
+  /* the jaws */
+  c.fillStyle=JAW(); c.beginPath(); c.roundRect(110, top-20, 380, 20, 5); c.fill(); c.beginPath(); c.roundRect(110, bot, 380, 20, 5); c.fill();
+  c.fillStyle=JAW(); c.fillRect(470, top-20, 20, bot-top+40);
+  /* the width arrow */
+  dblArrowV(c, 540, top, bot, DANG(), 5);
+  const wTxt = known ? fmt1(cwWidth(k,a))+' ס״מ' : '? ס״מ';
+  if(LS()===1) xLabel(c, wTxt, 572, cy, 26, DANG(), .95);
+  /* the graph: width at every angle from 0 up to the current one */
+  const gx0=80, gx1=600, gy0=532, gy1=432, wy=v=>gy0-(v-8)/(14.5-8)*(gy0-gy1), ax=t=>gx0+t/120*(gx1-gx0);
+  c.fillStyle=css('--card'); c.globalAlpha=.75; c.fillRect(gx0-10, gy1-14, gx1-gx0+20, gy0-gy1+26); c.globalAlpha=1;
+  c.strokeStyle=GREY(); c.lineWidth=2; c.setLineDash([6,6]); c.beginPath(); c.moveTo(gx0, wy(10)); c.lineTo(gx1, wy(10)); c.stroke(); c.setLineDash([]);
+  xMath(c, '10', gx0-26, wy(10), 20, GREY());
+  xLabel(c, LS()===1 ? 'הרוחב' : 'הרוחב: '+wTxt, 470, gy1-4, 20, LS()===1?INK():DANG(), .9);
+  if(known){ c.strokeStyle=DANG(); c.lineWidth=5; c.beginPath(); for(let t=0;t<=a;t+=1){ const x=ax(t), y=wy(cwWidth(k,t)); t?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+    c.fillStyle=DANG(); c.beginPath(); c.arc(ax(a), wy(cwWidth(k,a)), 8, 0, 2*PI); c.fill(); }
+  xLabel(c, known ? CW_NAMES[k]+' · סובבנו '+a+' מעלות' : 'נחשו קודם', 300, 30, 24, INK(), .95);
+}
+
+/* ---------- step 3 (interactive 2): the plank on rollers ---------- */
+const rlCv=$('rlCv'), rlctx=rlCv.getContext('2d');
+const RL={ opened:0, pred:-1, shape:0, p:0, seen:[new Set(),new Set(),new Set()], revealed:0 };
+const rlX_=$('rlX');
+const RL_W=120, RL_GROUND=372, RL_CM=20;                                    // roller width (px) = 6 cm, floor line, px per cm
+function rlPts(k, th){ return k===0 ? circPts(RL_W) : k===1 ? ngonPts(4,RL_W,th) : reuPts(3,RL_W,th); }
+function rlTheta(p){ return p/100*2*PI; }                                    // the slider = one full turn of the rollers
+function rlHeight(k,p){ const b=bbox(rlPts(k,rlTheta(p))); return b.y1-b.y0; } // px, from the floor to the plank
+function rlPredict(k){ RL.pred=k; segOn('rlP',3,k); WOW.emit('item', { id:'rollers:predict', kind:'quick', correct:k===1, attempt: wowTry('rollers:predict') });
+  segOn('rlS',3,RL.shape); RL.seen[RL.shape].add(RL.p); rlMsgSet(); rlUpdate(); }
+function rlOpen(){ if(!RL.opened){ RL.opened=1; WOW.emit('open', { id:'rollers' }); } }
+function rlShape(k){ if(RL.pred<0){ predictFirst(rlMsg,'בחרו'); return; } rlOpen(); RL.shape=k; segOn('rlS',3,k); RL.p=0; rlX_.value=0; RL.seen[k].add(0); rlMsgSet(); rlUpdate(); }
+function rlSet(){ if(RL.pred<0){ rlX_.value=RL.p; predictFirst(rlMsg,'דחפו'); return; } rlOpen(); RL.p=+rlX_.value; RL.seen[RL.shape].add(RL.p); rlMsgSet(); rlUpdate(); }
+function rlJump(k,p){ let lo=1e9, hi=-1e9; for(let q=0;q<=p;q+=1){ const h=rlHeight(k,q); lo=Math.min(lo,h); hi=Math.max(hi,h); } return (hi-lo)/RL_CM; }
+function rlMsgSet(){ const k=RL.shape, j=rlJump(k,RL.p);
+  let body;
+  if(RL.p===0) body='דחפו את הקרש עם המחוון.';
+  else if(k===0) body='<b>גלילים עגולים:</b> הקרש נוסע ישר. כך מזיזים דברים כבדים כבר אלפי שנים.';
+  else if(k===1) body='<b>גלילים מרובעים:</b> הקרש קופץ למעלה ולמטה'+(j>0.05?' — עד <span class="num">'+fmt1(j)+'</span> סנטימטר!':'.')+' המים בכוס היו נשפכים.';
+  else body='<b>משולש רולו:</b> הנקודות האדומות עולות ויורדות — אבל הקרש נוסע ישר לגמרי'+(RL.p>=40?'. הקפיצה: <span class="num">0</span> סנטימטר.':'. דחפו עוד.');
+  const more = (RL.seen[2].size<3 || Math.max(...RL.seen[2])<40) ? ' דחפו לפחות עד האמצע על גלילים בצורת משולש רולו.' : RL.seen[1].size<2 ? ' עכשיו נסו גלילים מרובעים.' : '';
+  rlMsg.innerHTML = body+more; }
+function rlUpdate(){ const known=RL.pred>=0, k=RL.shape;
+  rlOutH.innerHTML = known ? '<span class="num">'+fmt1(rlHeight(k,RL.p)/RL_CM)+'</span> ס״מ' : '?';
+  rlOutJ.innerHTML = known ? '<span class="num">'+fmt1(rlJump(k,RL.p))+'</span> ס״מ' : '?';
+  rlDraw(); rlCheck(); }
+function rlCheck(){ if(RL.pred>=0 && !RL.revealed && RL.seen[2].size>=3 && Math.max(...RL.seen[2])>=40 && RL.seen[1].size>=2){ RL.revealed=1; rlReveal.hidden=false; rlAfter.hidden=false; hint3.textContent='ענו על השאלה כדי להמשיך.'; } }
+function rlDraw(){ const c=rlctx, W=640, H=560, known=RL.pred>=0, k=known?RL.shape:2, p=known?RL.p:0, th=rlTheta(p);
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the floor */
+  c.fillStyle=FLOOR(); c.fillRect(0, RL_GROUND, W, 14);
+  /* two rollers, each standing on the floor */
+  const P=rlPts(k,th), b=bbox(P), h=b.y1-b.y0, shift=p*0.6;
+  const centres=[170+shift, 410+shift];
+  centres.forEach(x=>{ const oy=RL_GROUND-b.y1; fillShape(c, P, x, oy, k===2?DRILL():(k===1?GOLD():BLUE()), DRILLE(), 4);
+    c.fillStyle=DANG(); c.beginPath(); c.arc(x, oy, 9, 0, 2*PI); c.fill(); });
+  /* the plank, resting on the rollers' tops, with a glass of water */
+  const py=RL_GROUND-h, px0=40+p*1.2, px1=px0+440;
+  c.fillStyle=WOOD(); c.beginPath(); c.roundRect(px0, py-26, px1-px0, 26, 5); c.fill(); c.strokeStyle=WOODE(); c.lineWidth=3; c.stroke();
+  const gx=px0+300; c.fillStyle=isDark()?'rgba(111,178,232,.55)':'rgba(62,155,214,.55)'; c.fillRect(gx, py-26-46, 46, 34);
+  c.strokeStyle=INK(); c.lineWidth=3; c.beginPath(); c.moveTo(gx-2, py-26-70); c.lineTo(gx, py-26); c.lineTo(gx+46, py-26); c.lineTo(gx+48, py-26-70); c.stroke();
+  /* the height arrow */
+  dblArrowV(c, 30, py, RL_GROUND, DANG(), 4);
+  /* the graph: plank height from the start to now */
+  const gx0=80, gx1=600, gy0=536, gy1=440, hmin=RL_W*0.95, hmax=RL_W*1.45, hy=v=>gy0-(v-hmin)/(hmax-hmin)*(gy0-gy1), ax=q=>gx0+q/100*(gx1-gx0);
+  c.fillStyle=css('--card'); c.globalAlpha=.75; c.fillRect(gx0-10, gy1-12, gx1-gx0+20, gy0-gy1+22); c.globalAlpha=1;
+  c.strokeStyle=GREY(); c.lineWidth=2; c.setLineDash([6,6]); c.beginPath(); c.moveTo(gx0, hy(RL_W)); c.lineTo(gx1, hy(RL_W)); c.stroke(); c.setLineDash([]);
+  if(known){ c.strokeStyle=DANG(); c.lineWidth=5; c.beginPath(); for(let q=0;q<=p;q+=0.5){ const x=ax(q), y=hy(rlHeight(k,q)); q?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+    c.fillStyle=DANG(); c.beginPath(); c.arc(ax(p), hy(rlHeight(k,p)), 7, 0, 2*PI); c.fill(); }
+  xLabel(c, 'גובה הקרש', 560, gy1-2, 20, INK(), .9);
+  xLabel(c, known ? ['גלילים עגולים','גלילים מרובעים','גלילים בצורת משולש רולו'][k] : 'נחשו קודם', 320, 34, 24, INK(), .95);
+}
+
+/* ---------- step 4 (interactive 3): the drill in the square ---------- */
+const drCv=$('drCv'), drctx=drCv.getContext('2d');
+const DR={ opened:0, pred:-1, a:0, max:0, revealed:0 };
+const drA_=$('drA');
+const DR_S=300, DR_CX=320, DR_CY=262;                                        // the square's side (px) and centre
+const drPaint=document.createElement('canvas'); drPaint.width=DR_S; drPaint.height=DR_S; const drp=drPaint.getContext('2d'); let drDone=-1;
+function drFit(a){ const P=reuPts(3,DR_S,a*DEG), b=bbox(P); return { P, dx:-DR_S/2-b.x0, dy:-DR_S/2-b.y0 }; }   // pushed into the corner → touches all four sides
+function drPaintTo(a){ if(a<drDone){ drp.clearRect(0,0,DR_S,DR_S); drDone=-1; }
+  drp.fillStyle='#2F5D8A'; for(let t=drDone+1;t<=a;t+=1){ const f=drFit(t); drp.beginPath(); f.P.forEach((p,i)=>{ const x=DR_S/2+f.dx+p[0], y=DR_S/2+f.dy+p[1]; i?drp.lineTo(x,y):drp.moveTo(x,y); }); drp.closePath(); drp.fill(); } drDone=Math.max(drDone,a); }
+function drCover(){ const d=drp.getImageData(0,0,DR_S,DR_S).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>127) n++; return n/(DR_S*DR_S)*100; }
+function drPct(){ return DR.max>=120 ? 98.8 : Math.min(98.6, drCover()); }
+function drPredict(k){ DR.pred=k; segOn('drP',3,k); WOW.emit('item', { id:'drill:predict', kind:'quick', correct:k===1, attempt: wowTry('drill:predict') }); drMsgSet(); drUpdate(); }
+function drOpen(){ if(!DR.opened){ DR.opened=1; WOW.emit('open', { id:'square-drill' }); } }
+function drSet(){ if(DR.pred<0){ drA_.value=DR.a; predictFirst(drMsg,'סובבו'); return; } drOpen(); DR.a=+drA_.value; DR.max=Math.max(DR.max,DR.a); drMsgSet(); drUpdate(); }
+function drMsgSet(){ const a=DR.a;
+  let body;
+  if(a===0) body='סובבו את המקדחה עם המחוון, ותראו איזה חור נשאר בעץ.';
+  else if(a<60) body='המקדחה נוגעת בכל ארבע הדפנות — וכבר ניקתה חלק גדול. שימו לב לנקודה האדומה: המרכז זז!';
+  else if(a<120 && DR.max<120) body='כמעט כל הריבוע כחול. עוד קצת...';
+  else body='שליש סיבוב — והריבוע נקדח: <span class="num">98.8</span> אחוז ממנו. רק בארבע הפינות (העיגולים האדומים) נשארו פיסות עץ קטנטנות. מכאן והלאה המקדחה רק חוזרת על אותה תנועה.';
+  drMsg.innerHTML = body; }
+function drUpdate(){ const known=DR.pred>=0;
+  drOutA.innerHTML = known ? '<span class="num">'+DR.a+'</span> מעלות' : '?';
+  drPaintTo(known?DR.max:0);
+  drOutP.innerHTML = known ? (DR.max>0 ? '<span class="num">'+fmt1(drPct())+'</span>%' : '<span class="num">'+fmt1(drCover())+'</span>%') : '?';
+  drDraw(); drCheck(); }
+function drCheck(){ if(DR.pred>=0 && !DR.revealed && DR.max>=120){ DR.revealed=1; drReveal.hidden=false; drAfter.hidden=false; hint4.textContent='ענו על השאלה כדי להמשיך.'; } }
+function drDraw(){ const c=drctx, W=640, H=560, known=DR.pred>=0, a=known?DR.a:0, x0=DR_CX-DR_S/2, y0=DR_CY-DR_S/2;
+  c.fillStyle=css('--sky2'); c.fillRect(0,0,W,H);
+  /* the wooden board */
+  c.fillStyle=WOOD(); c.beginPath(); c.roundRect(x0-90, y0-50, DR_S+180, DR_S+100, 14); c.fill(); c.strokeStyle=WOODE(); c.lineWidth=4; c.stroke();
+  c.fillStyle=isDark()?'#F4EEDF':'#FFFFFF'; c.fillRect(x0, y0, DR_S, DR_S);
+  /* what has been drilled so far */
+  c.save(); c.globalAlpha=isDark()?.95:.75; c.drawImage(drPaint, x0, y0); c.restore();
+  /* the target square */
+  c.strokeStyle=INK(); c.lineWidth=3; c.setLineDash([10,8]); c.strokeRect(x0, y0, DR_S, DR_S); c.setLineDash([]);
+  /* the bit */
+  const f=drFit(a); fillShape(c, f.P, DR_CX+f.dx, DR_CY+f.dy, DRILL(), DRILLE(), 5);
+  /* the path of the centre, drawn over the bit so it stays visible */
+  if(known && a>0){ c.lineCap='round'; c.lineJoin='round'; [['#FFFFFF',8],[DANG(),4]].forEach(([col,lw])=>{ c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); for(let t=0;t<=a;t+=1){ const g=drFit(t), x=DR_CX+g.dx, y=DR_CY+g.dy; t?c.lineTo(x,y):c.moveTo(x,y); } c.stroke(); }); }
+  c.fillStyle=DANG(); c.beginPath(); c.arc(DR_CX+f.dx, DR_CY+f.dy, 9, 0, 2*PI); c.fill();
+  /* the four leftover corners */
+  if(known && DR.max>=120){ c.strokeStyle=DANG(); c.lineWidth=4; [[x0,y0],[x0+DR_S,y0],[x0,y0+DR_S],[x0+DR_S,y0+DR_S]].forEach(p=>{ c.beginPath(); c.arc(p[0],p[1],22,0,2*PI); c.stroke(); }); }
+  xLabel(c, known ? 'סובבנו '+a+' מעלות' : 'נחשו קודם', 320, 34, 24, INK(), .95);
+  xLabel(c, known ? 'נקדח: '+fmt1(DR.max>0?drPct():drCover())+'%' : 'כמה נקדח? ?', 320, 528, 24, INK(), .95);
+}
+</script>
+<script>
+/* ---------- questions ---------- */
+const QC = {
+  goalQ:{ q:'מה מיוחד במקדחה של הארי ווטס?', opts:['היא מסתובבת מהר פי עשרה ממקדחה רגילה','הראש שלה בצורת משולש רולו, והיא קודחת חור כמעט מרובע','היא עובדת בלי חשמל','היא קודחת רק בברזל'], a:1, fb:'הסוד הוא הצורה: משולש שהצלעות שלו קשתות. כשהוא מסתובב בתוך מסגרת מרובעת, הוא נוגע בכל ארבע הדפנות — ומשאיר חור כמעט מרובע. המהירות, החשמל והחומר לא קשורים לזה.', btn:'next1' },
+  beatQ:{ q:'מה פירוש "צורה בעלת רוחב קבוע"?', opts:['שכל הצלעות שלה שוות','שבכל כיוון שמודדים בין שני לוחות מקבילים, יוצא אותו מרחק','שהיא עגולה','שאי אפשר לסובב אותה'], a:1, fb:'רוחב קבוע פירושו שהלוחות לא זזים, איך שלא מסובבים את הצורה. למשולש רגיל יש שלוש צלעות שוות — ובכל זאת הרוחב שלו משתנה. והעיגול הוא רק אחת מהצורות האלה, לא היחידה.', btn:'next2' },
+  frameQ:{ q:'למה קרש על גלילים בצורת משולש רולו נוסע ישר?', opts:['כי הגלילים כבדים','כי המרחק בין הרצפה לקרש הוא הרוחב של הגליל, והרוחב לא משתנה','כי המרכז של הגליל נשאר באותו גובה','כי הקרש מחליק ולא מתגלגל'], a:1, fb:'הרצפה והקרש הם בדיוק כמו שני הלוחות של מד הרוחב. הרוחב קבוע, ולכן הקרש ישר. שימו לב: המרכז דווקא <b>כן</b> עולה ויורד — לכן זה לא מתאים לגלגל על ציר.', btn:'next3' },
+  lineQ:{ q:'למה לחור של ווטס יש פינות קצת מעוגלות?', opts:['כי המקדחה מתעייפת','כי הקודקוד של המקדחה מחליק לאורך קשת ולא נכנס עד הסוף לתוך הזווית הישרה','כי העץ רך מדי','כי המסגרת עגולה'], a:1, fb:'הקודקוד מתקרב לפינה אבל לא יכול להיכנס אליה עד הסוף — הוא נדחף על ידי הדפנות. לכן נשאר בכל פינה טיפה עץ, והמקדחה מנקה כ־<span class="num">98.8</span> אחוז מהריבוע.', btn:'next4' },
+  deepQ:{ q:'מלפפים חוט מסביב לעיגול ברוחב <span class="num">10</span> סנטימטר, ומסביב למשולש רולו ברוחב <span class="num">10</span> סנטימטר. מה נכון?', opts:['החוט מסביב לעיגול ארוך יותר','החוט מסביב למשולש ארוך יותר, בגלל הפינות','שני החוטים ארוכים בדיוק אותו דבר — בערך <span class="num">31.4</span> סנטימטר','אי אפשר לדעת בלי למדוד'], a:2, fb:'זה משפט של ברבייה: לכל צורה בעלת רוחב קבוע יש היקף של <span class="math">3.14 × רוחב</span>, בדיוק כמו לעיגול. <span class="math">3.14 × 10 = 31.4</span>.', btn:'next5' }
+};
+const MCQ = {
+  shared:[
+    { q:'מכניסים משולש <b>רגיל</b> בין שני לוחות ומסובבים אותו. מה קורה?', opts:['הלוחות לא זזים','הלוחות מתרחקים ומתקרבים — כשהמשולש עומד על קודקוד הוא רחב יותר','המשולש נתקע ולא מסתובב','הלוחות רק מתקרבים'], a:1, fb:'למשולש רגיל אין רוחב קבוע: עם צלע של <span class="num">10</span> סנטימטר, הרוחב קופץ בין כ־<span class="num">8.7</span> לבין <span class="num">10</span>. רק כשהופכים את הצלעות לקשתות — משולש רולו — הלוחות מפסיקים לזוז.' },
+    { q:'איזה חור קודחת המקדחה של ווטס?', opts:['עיגול מושלם','ריבוע עם פינות מעט מעוגלות','משולש','ריבוע עם פינות חדות לגמרי'], a:1, fb:'המקדחה נוגעת בכל ארבע הדפנות, ולכן החור מרובע. אבל הקודקוד לא נכנס עד סוף הפינה, אז הפינות מעט מעוגלות — כ־<span class="num">98.8</span> אחוז מהריבוע נקדח.' },
+    { q:'על גלילים בצורת משולש רולו, מה עולה ויורד בזמן שדוחפים?', opts:['הקרש','המרכז של כל גליל','הרצפה','שום דבר לא זז למעלה או למטה'], a:1, fb:'הקרש נשאר באותו גובה, כי הרוחב קבוע. אבל המרכז של משולש רולו רחוק יותר מהקודקוד מאשר מאמצע הקשת, ולכן הוא עולה ויורד — וזו הסיבה שלא בונים ממנו גלגל על ציר.' }
+  ],
+  younger:[
+    { q:'למה כמעט כל מכסי הביוב ברחוב עגולים?', opts:['כי עיגול יפה יותר','כי מכסה עגול לא יכול ליפול לתוך הבור — מכל כיוון הוא רחב מהפתח','כי קל יותר לצבוע אותו','כי ככה החליטו בזכרון יעקב'], a:1, fb:'לעיגול יש אותו רוחב מכל כיוון, ולכן אין זווית שבה הוא נכנס לפתח. מכסה מרובע, לעומת זאת, יכול ליפול אם מעמידים אותו באלכסון — כי האלכסון ארוך מהצלע.' }
+  ],
+  older:[
+    { q:'גוזרים מאותו קרטון עיגול ברוחב <span class="num">10</span> סנטימטר ומשולש רולו ברוחב <span class="num">10</span> סנטימטר. למי שטח גדול יותר?', opts:['לעיגול — כ־<span class="num">78.5</span> סמ״ר לעומת כ־<span class="num">70.5</span>','למשולש רולו, בגלל הפינות','לשניהם אותו שטח, כמו שיש להם אותו היקף','אי אפשר להשוות'], a:0, fb:'ההיקף שווה (משפט ברבייה), אבל השטח לא! <span class="math">0.785 × 10 × 10 ≈ 78.5</span> לעיגול, ו־<span class="math">0.705 × 10 × 10 ≈ 70.5</span> למשולש רולו. לפי משפט בלשקה–לבג, למשולש רולו יש השטח הקטן ביותר מכל הצורות ברוחב קבוע.' }
+  ]
+};
+function renderQ(el, d, onDone, isQuick){
+  el.innerHTML = (isQuick?'<div class="qc-label">בדיקה מהירה</div>':'')+'<div class="qt">'+d.q+'</div><div class="opts">'+d.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+['א','ב','ג','ד'][i]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="fb"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(el.classList.contains('locked')) return; el.classList.add('locked');
+    const i=+b.dataset.i, ok=i===d.a;
+    b.classList.add(ok?'right':'wrong'); if(!ok) el.querySelector('.opt[data-i="'+d.a+'"]').classList.add('right');
+    const fb=el.querySelector('.fb'); fb.innerHTML=(ok?'<span class="pill-ok">נכון! </span>':'<span class="pill-bad">לא בדיוק. </span>')+d.fb; fb.classList.add('show');
+    WOW.emit('item', { id: isQuick ? 'qc:'+el.id : 'mcq:'+(el.dataset.wow||'?'), kind: isQuick ? 'quick' : 'mcq', correct: ok, attempt: 1 });
+    onDone(ok);
+  });
+}
+Object.entries(QC).forEach(([id,d])=>{ renderQ(document.getElementById(id), d, ok=>{ S.qc[id]=ok; if(d.btn) document.getElementById(d.btn).disabled=false; }, true); });
+
+/* ---------- test ---------- */
+let testBuilt=false;
+const MCQ_N = 4;
+function buildTest(){
+  if(testBuilt) return; testBuilt=true;
+  const list=[...MCQ.shared, ...(MCQ[S.track]||MCQ.younger)]; const box=document.getElementById('mcqs'); box.innerHTML='';
+  list.forEach((d,i)=>{ const el=document.createElement('div'); el.className='q'; el.dataset.wow = i<MCQ.shared.length ? 'shared:'+i : S.track+':'+(i-MCQ.shared.length); box.appendChild(el); renderQ(el, {...d, q:(i+1)+'. '+d.q}, ok=>{ S.mcq[i]=ok; }); });
+  buildOrder();
+}
+const ORDER=[
+  {id:'a', t:'מציירים משולש ששלוש הצלעות שלו שוות.'},
+  {id:'b', t:'פותחים את המחוגה בדיוק לאורך של צלע אחת.'},
+  {id:'c', t:'נועצים את המחוגה בפינה אחת ומציירים קשת בין שתי הפינות האחרות.'},
+  {id:'d', t:'חוזרים על הקשת משתי הפינות הנותרות.'},
+  {id:'e', t:'מוחקים את הצלעות הישרות — וגוזרים לאורך הקשתות.'},
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildOrder(){ const cards=shuffle([...ORDER]); const box=document.getElementById('order'); box.innerHTML='';
+  cards.forEach(c=>{ const el=document.createElement('button'); el.className='card'; el.dataset.id=c.id; el.innerHTML='<span class="n"></span><span>'+c.t+'</span>'; el.onclick=()=>pickOrder(c.id); box.appendChild(el); }); }
+function pickOrder(id){ if(S.orderScore!==null) return; const i=S.order.indexOf(id);
+  if(i>=0){ S.order.splice(i,1); } else S.order.push(id);
+  document.querySelectorAll('#order .card').forEach(c=>{ const k=S.order.indexOf(c.dataset.id); c.classList.toggle('picked',k>=0); c.querySelector('.n').textContent=k>=0?k+1:''; });
+  orderCheck.disabled = S.order.length!==ORDER.length; }
+function resetOrder(){ S.order=[]; S.orderScore=null; orderFb.classList.remove('show'); buildOrder(); orderCheck.disabled=true; }
+function checkOrder(){
+  const o=S.order, correct=ORDER.map(c=>c.id);
+  const ok = o.length===correct.length && o.every((id,i)=>id===correct[i]);
+  if(S.orderFirst==null) S.orderFirst = ok?1:0;   /* a retry after the per-card marks keeps the first score */
+  S.orderScore = S.orderFirst;
+  WOW.emit('item', { id:'order', kind:'order', correct: ok, attempt: wowTry('order') });
+  document.querySelectorAll('#order .card').forEach(c=>{ const id=c.dataset.id, good = o.indexOf(id)===correct.indexOf(id); c.classList.add(good?'ok':'ko'); });
+  orderFb.innerHTML = ok ? (S.orderFirst===0 ? '<span class="pill-ok">עכשיו הסדר נכון!</span> הנקודה נקבעת בניסיון הראשון, אבל עכשיו זה אצלכם: ' : '<span class="pill-ok">בדיוק ככה!</span>')+' משולש שווה צלעות ← מחוגה פתוחה לאורך צלע ← קשת מפינה אחת ← קשתות משתי הפינות האחרות ← מוחקים וגוזרים. בלי המשולש אין איפה לנעוץ את המחוגה, ובלי פתיחה לאורך הצלע הקשתות לא ייפגשו בפינות.' : '<span class="pill-bad">לא בדיוק.</span> שני רמזים: (1) קודם צריך משולש — את המחוגה נועצים בפינות שלו. (2) את הצלעות הישרות מוחקים רק בסוף, אחרי שכל שלוש הקשתות מצוירות.';
+  orderFb.classList.add('show');
+}
+function checkChallenge(){
+  const a=+chalA.value, b=+chalB.value, fb=document.getElementById('chalFb'); fb.classList.add('show');
+  const hasA=chalA.value!=='', hasB=chalB.value!=='';
+  const aOk = hasA && Math.abs(a-7.5)<=0.3, bOk = hasB && Math.abs(b-1.875)<=0.13;   /* 25 × 25 = 625 mm²; 100 − 98.8 = 1.2%; 625 × 0.012 = 7.5 mm²; 7.5 ÷ 4 = 1.875 ≈ 1.9 mm² (the exact 98.77% gives 7.7 and 1.9) */
+  const allOk = aOk && bOk; S.challenge = S.challenge || allOk;
+  const hintA = (hasA && Math.abs(a-617.5)<=1) ? '(א): זה השטח ש<b>נקדח</b>. השאלה כמה <b>נשאר</b> בפינות: <span class="math">625 − 617.5 = ?</span>'
+    : (hasA && Math.abs(a-625)<=0.5) ? '(א): זה כל הריבוע. כמה אחוזים ממנו <b>לא</b> נקדחו? <span class="math">100 − 98.8 = ?</span>'
+    : (hasA && Math.abs(a-1.2)<=0.05) ? '(א): <span class="num">1.2</span> זה באחוזים. כמה זה מתוך <span class="num">625</span> מילימטרים רבועים? <span class="math">625 × 1.2 ÷ 100 = ?</span>'
+    : (hasA && Math.abs(a-0.3)<=0.02) ? '(א): השתמשתם בצלע במקום בשטח. שטח הריבוע: <span class="math">25 × 25 = ?</span>'
+    : '(א): רמז — קודם שטח הריבוע: <span class="math">25 × 25 = ?</span> אחר כך: כמה אחוזים חסרים? <span class="math">100 − 98.8 = ?</span> ובסוף: אותו אחוז מתוך שטח הריבוע.';
+  const hintB = (hasB && Math.abs(b-30)<=0.5) ? '(ב): הכפלתם בארבע. בפינה אחת יש <b>רבע</b> ממה שנשאר: מחלקים ב־<span class="num">4</span>.'
+    : '(ב): רמז — יש ארבע פינות שוות. חלקו את התשובה של (א) ב־<span class="num">4</span>.';
+  fb.innerHTML = allOk ? '<span class="pill-ok">מרשים.</span> (א) שטח הריבוע <span class="math">25 × 25 = 625</span> מ״מ רבועים. חסרים <span class="math">100 − 98.8 = 1.2</span> אחוז, ו־<span class="math">625 × 0.012 = 7.5</span> מ״מ רבועים. (ב) <span class="math">7.5 ÷ 4 ≈ 1.9</span> מ״מ רבועים בכל פינה — פחות מגודל של גרגר אורז. עכשיו פתחו את השאלה למחשבה שלמטה.'
+    : aOk ? '<span class="pill-ok">(א) נכון — <span class="num">7.5</span> מ״מ רבועים.</span> '+hintB
+    : bOk ? '<span class="pill-ok">(ב) נכון — כ־<span class="num">1.9</span> מ״מ רבועים.</span> '+hintA
+    : '<span class="pill-bad">עוד לא.</span> '+hintA+(hasB?' '+hintB:'');
+  WOW.emit('item', { id:'challenge', kind:'challenge', correct: allOk, attempt: wowTry('challenge') });
+}
+function checkNum(t){
+  if(t==='adv'){ const mr=+numAdvR.value, mn=+numAdv.value, fb=document.getElementById('numFbAdv');
+    if(numAdv.value==='' && numAdvR.value===''){ fb.innerHTML='<span class="pill-bad">השדות ריקים.</span> כתבו מספרים.'; fb.classList.add('show'); return; }
+    const hasD=numAdvR.value!=='', hasY=numAdv.value!=='';
+    const dOk=(hasD && Math.abs(mr-39.25)<=0.15), yOk=(hasY && Math.abs(mn-14.43)<=0.12), sc = dOk&&yOk?2:((dOk||yOk)?1:0);   /* 3.14 × 12.5 = 39.25 cm; centre→corner 0.577 × 12.5 = 7.2125 cm; diameter 2 × 7.2125 = 14.425 ≈ 14.4 cm (exact w × 2/√3 = 14.43) */
+    S.num=Math.max(S.num||0, sc);
+    WOW.emit('item', { id:'num:adv', kind:'num', correct: dOk&&yOk, partial: sc, attempt: wowTry('num:adv') });
+    const hintD = (hasD && Math.abs(mr-78.5)<=0.3) ? 'ב־(א): הכפלתם בשתיים, כמו בנוסחה עם רדיוס. כאן נותנים את הרוחב, כמו קוטר: <span class="math">3.14 × 12.5 = ?</span>'
+      : (hasD && Math.abs(mr-37.5)<=0.1) ? 'ב־(א): השתמשתם ב־<span class="num">3</span> במקום <span class="num">3.14</span>. נסו שוב.'
+      : (hasD && Math.abs(mr-50)<=0.1) ? 'ב־(א): זה ההיקף של <b>ריבוע</b> עם צלע <span class="num">12.5</span>. ההיקף של משולש רולו הוא כמו של עיגול באותו רוחב.'
+      : 'רמז ל־(א): לפי ברבייה, ההיקף של צורה ברוחב קבוע הוא <span class="math">3.14 × רוחב</span>.';
+    const hintY = (hasY && Math.abs(mn-7.21)<=0.1) ? 'ב־(ב): זה ה<b>רדיוס</b> — המרחק מהמרכז לקודקוד. הקוטר ארוך פי שניים: <span class="math">2 × 7.21 = ?</span>'
+      : (hasY && Math.abs(mn-12.5)<=0.05) ? 'ב־(ב): זה הרוחב של המקדחה עצמה. אבל הקודקודים רחוקים מהמרכז <b>יותר</b> מחצי רוחב — לכן העיגול רחב יותר.'
+      : (hasY && Math.abs(mn-22.66)<=0.2) ? 'ב־(ב): השתמשתם בהיקף מ־(א). כאן צריך את הרוחב: <span class="math">0.577 × 12.5 = ?</span>'
+      : 'רמז ל־(ב): קודם המרחק מהמרכז לקודקוד — <span class="math">0.577 × 12.5</span>. זה רדיוס של העיגול; הקוטר הוא פי שניים.';
+    fb.innerHTML = (dOk&&yOk) ? '<span class="pill-ok">מדויק!</span> (א) <span class="math">3.14 × 12.5 = 39.25</span> סנטימטר — כמו היקף של עיגול בקוטר <span class="num">12.5</span>. (ב) <span class="math">0.577 × 12.5 ≈ 7.21</span> סנטימטר מהמרכז לקודקוד, ולכן הקוטר <span class="math">2 × 7.21 ≈ 14.4</span> סנטימטר — רחב בכ־<span class="num">2</span> סנטימטר מהמקדחה עצמה. בגלל זה ווטס נותן למרכז לזוז.'
+      : dOk ? '<span class="pill-ok">(א) נכון — <span class="num">39.25</span> סנטימטר.</span> '+hintY
+      : yOk ? '<span class="pill-ok">(ב) נכון — כ־<span class="num">14.4</span> סנטימטר.</span> '+hintD
+      : '<span class="pill-bad">עוד לא.</span> '+hintD+(hasY?' '+hintY:'');
+    fb.classList.add('show'); return; }
+  const v=+document.getElementById(t==='younger'?'numYounger':'numOlder').value, fb=document.getElementById(t==='younger'?'numFbYounger':'numFbOlder');
+  if(t==='younger'){ const raw=document.getElementById('numYounger').value; const ok=Math.abs(v-16)<0.01; if(raw!=='') S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:younger', kind:'num', correct: ok, attempt: wowTry('num:younger') }); fb.innerHTML= (raw==='')?'<span class="pill-bad">השדה ריק.</span> כתבו מספר.':ok?'<span class="pill-ok">נכון!</span> הצלע של החור היא <span class="num">4</span> סנטימטר, כמו הרוחב של המקדחה. לריבוע יש ארבע צלעות: <span class="math">4 × 4 = 16</span> סנטימטר של סרט.':(Math.abs(v-4)<0.01?'<span class="pill-bad">כמעט!</span> <span class="num">4</span> סנטימטר זו צלע אחת. אבל הסרט עובר על <b>כל ארבע</b> הצלעות: <span class="math">4 × 4 = ?</span>':(Math.abs(v-8)<0.01?'<span class="pill-bad">כמעט!</span> זה רק שתי צלעות. לריבוע יש ארבע.':(Math.abs(v-12)<0.01?'<span class="pill-bad">כמעט!</span> נראה שספרתם שלוש צלעות, כמו במשולש. אבל החור <b>מרובע</b> — ארבע צלעות.':'<span class="pill-bad">עוד לא.</span> רמז: הצלע של החור שווה לרוחב המקדחה — <span class="num">4</span> סנטימטר. כמה צלעות יש לריבוע?'))); }
+  else { const rawO=document.getElementById('numOlder').value; if(rawO===''){ fb.innerHTML='<span class="pill-bad">השדה ריק.</span> כתבו מספר.'; fb.classList.add('show'); return; } const ok=Math.abs(v-62.8)<=0.3; S.num=Math.max(S.num||0, ok?2:0); WOW.emit('item', { id:'num:older', kind:'num', correct: ok, attempt: wowTry('num:older') }); fb.innerHTML= ok?'<span class="pill-ok">מדויק!</span> לפי ברבייה, ההיקף של כל צורה ברוחב קבוע הוא <span class="math">3.14 × רוחב</span>: <span class="math">3.14 × 20 = 62.8</span> סנטימטר — בדיוק כמו חוט מסביב לעיגול בקוטר <span class="num">20</span>.':(Math.abs(v-125.6)<=0.5?'<span class="pill-bad">כמעט!</span> הכפלתם בשתיים — כמו בנוסחה עם רדיוס. כאן נותנים את הרוחב, שהוא כמו קוטר: <span class="math">3.14 × 20 = ?</span>':(Math.abs(v-60)<=0.1?'<span class="pill-bad">כמעט!</span> השתמשתם ב־<span class="num">3</span>. השאלה מבקשת <span class="num">3.14</span>.':(Math.abs(v-80)<=0.1?'<span class="pill-bad">עוד לא.</span> זה היקף של <b>ריבוע</b> עם צלע <span class="num">20</span>. למשולש רולו יש היקף כמו לעיגול באותו רוחב.':'<span class="pill-bad">עוד לא.</span> רמז: ההיקף של משולש רולו שווה להיקף של עיגול באותו רוחב — <span class="math">3.14 × רוחב</span>.'))); }
+  fb.classList.add('show'); }
+/* ---------- dictation ---------- */
+let rec=null, recOn=false;
+function toggleDictation(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ micMsg.textContent='ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד. (עובד בכרום ובאדג׳.)'; return; }
+  if(recOn){ rec.stop(); return; }
+  rec = new SR(); rec.lang='he-IL'; rec.interimResults=true; rec.continuous=true; const base=explain.value? explain.value.trim()+' ' : '';
+  rec.onresult=e=>{ let fin='', tmp=''; for(const r of e.results){ (r.isFinal?fin+=r[0].transcript+' ':tmp+=r[0].transcript); } explain.value=base+fin+tmp; };
+  rec.onerror=e=>{ micMsg.textContent = e.error==='not-allowed'||e.error==='service-not-allowed' ? 'אין הרשאה למיקרופון כאן — אפשר להקליד את ההסבר.' : 'ההקלטה נעצרה ('+e.error+'). אפשר לנסות שוב או להקליד.'; stopRec(); };
+  rec.onend=stopRec;
+  try{ rec.start(); recOn=true; micBtn.classList.add('rec'); micMsg.textContent='מקליט... דברו ברור, ולחצו שוב כדי לעצור.'; }catch(err){ micMsg.textContent='לא הצלחנו להתחיל הקלטה — אפשר להקליד.'; }
+}
+function stopRec(){ recOn=false; micBtn.classList.remove('rec'); if(micMsg.textContent.startsWith('מקליט')) micMsg.textContent='ההקלטה נעצרה. אפשר לערוך את הטקסט.'; }
+
+
+/* ---------- explain-back grading ---------- */
+const RUBRIC=[
+  'כתבתי שהראש של המקדחה הוא משולש רולו — משולש שהצלעות שלו קשתות.',
+  'הסברתי שלמשולש רולו יש רוחב קבוע: מכל כיוון שמודדים, אותו מרחק.',
+  'כתבתי שבגלל זה הוא נוגע כל הזמן בכל ארבע הדפנות של ריבוע שהצלע שלו שווה לרוחב, ולכן מנקה ריבוע.',
+  'הסברתי שהמרכז של המקדחה זז (מתנדנד) בזמן הסיבוב, ולכן צריך מסגרת או תפסנית מיוחדת ולא ציר קבוע.',
+  'הוספתי פרט מדויק: שהפינות יוצאות מעט מעוגלות (כ־<span class="num">98.8</span> אחוז מהריבוע נקדח), איך בונים את הצורה במחוגה, או מי המציא את המקדחה.',
+];
+const MODEL='הראש של המקדחה של ווטס הוא משולש רולו: משולש שווה צלעות שכל צלע שלו הוחלפה בקשת, שהמרכז שלה בפינה שמולה. לצורה הזאת יש רוחב קבוע — בכל כיוון שמודדים בין שני לוחות מקבילים יוצא אותו מרחק, כמו בעיגול. לכן, כשהיא מסתובבת בתוך מסגרת מרובעת שהצלע שלה שווה לרוחב, היא נוגעת כל הזמן בכל ארבע הדפנות, והקודקודים החדים שלה גורדים את כל הריבוע. בזמן הסיבוב המרכז של המקדחה לא עומד במקום אלא מקיף מסלול קטן, ולכן מחזיקים אותה בתפסנית "צפה". הקודקוד לא נכנס עד סוף הזווית הישרה, אז הפינות יוצאות קצת מעוגלות, וכ־<span class="num">98.8</span> אחוז מהריבוע נקדח.';
+/* ---------- AI backend: the Claude viewer's `sample` capability (the parent's review copy) or the ארטו proxy (public site) ---------- */
+let samplePromise = IN_CLAUDE ? window.claude.use('sample').catch(()=>null) : Promise.resolve(null);
+const PX = {
+  key:'wow-arto',
+  load(){ try{ const d=JSON.parse(localStorage.getItem(this.key)||'null'); return d&&d.token&&(Date.now()-d.at<5*3600e3)?d:null; }catch(e){ return null; } },
+  save(d){ try{ localStorage.setItem(this.key, JSON.stringify(d)); }catch(e){} },
+  async post(path, body, timeoutMs){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), timeoutMs||30000);
+    let r; try{ r=await fetch(PROXY.url.replace(/\/+$/,'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal}); }
+    catch(e){ const err=new Error('network'); err.code='network'; throw err; }
+    finally{ clearTimeout(timer); }
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(!r.ok){ const err=new Error(j.error||('http_'+r.status)); err.code=j.error||('http_'+r.status); err.data=j; throw err; }
+    return j;
+  },
+  async token(fresh){
+    const d=this.load(); if(d && !fresh) return d.token;
+    const j = PROXY.app ? await this.post('/session',{kidToken:RT.kidToken||'', edition_n:EDITION.n}, 12000) : await this.post('/session',{password:gatePw()}, 12000);
+    this.save({token:j.token, at:Date.now()}); this.meter(j); return j.token;
+  },
+  meter(j){ if(!j || typeof j.remaining!=='number') return; const el=document.getElementById('artoLeft'); if(!el) return;
+    const n=j.remaining; el.hidden = !(n<=5); el.textContent = n<=0 ? 'ארטו סיים להיום' : n===1 ? 'עוד שאלה אחת להיום' : 'עוד '+n+' שאלות להיום'; },
+  async chat(system, messages, max_tokens){
+    const call = async tok => { const j = PROXY.app ? await this.post('/chat',{token:tok, messages}, 40000) : await this.post('/chat',{token:tok, system, messages, max_tokens}, 40000); this.meter(j); return j.text; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  },
+  async grade(explanation){                       // app mode only: the server owns the grading prompt (lesson context + rubric)
+    const call = async tok => { const j=await this.post('/grade',{token:tok, explanation}, 40000); this.meter(j); return j; };
+    try{ return await call(await this.token(false)); }
+    catch(e){ if(['session_expired','bad_token','session_limit'].includes(e.code)) return await call(await this.token(true)); throw e; }
+  }
+};
+const AI = {
+  mode:null,
+  async init(){ if(this.mode) return this.mode; const s=await samplePromise; this.mode = s?'sample':(PROXY.url?'proxy':'none'); return this.mode; },
+  async chat(system, history, onText){            // history: [{role,content}…], last one is the user's
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; const turns=[{role:'user', content: system+'\n\n(ענה ישירות לשאלת הילד/ה שלהלן.)\n\n'+history[0].content}, ...history.slice(1)]; const r=await s(turns,{modelTier:'default', cache:false, onText:({text})=>onText&&onText(text)}); return r.text; }
+    if(m==='proxy') return await PX.chat(system, history, 600);
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  },
+  async grade(explanation, prompt){              // explain-it-back: the app grades server-side; the kit modes build the prompt here
+    const m=await this.init();
+    if(m==='proxy' && PROXY.app) return await PX.grade(explanation);
+    return await this.json(prompt);
+  },
+  async json(prompt){
+    const m=await this.init();
+    if(m==='sample'){ const s=await samplePromise; return await s.json(prompt,{modelTier:'quick', cache:false}); }
+    if(m==='proxy'){ const t=await PX.chat('אתה מחזיר JSON תקין בלבד — בלי טקסט לפני או אחרי, בלי סימוני קוד.', [{role:'user', content:prompt}], 400); const mm=t.match(/\{[\s\S]*\}/); return JSON.parse(mm?mm[0]:t); }
+    const e=new Error('no_ai'); e.code='no_ai'; throw e;
+  }
+};
+function artoError(e){
+  const c=e&&e.code;
+  if(c==='daily_limit') return 'ארטו כבר ענה על הרבה שאלות היום, ועכשיו הוא נח. מחר הוא חוזר! בינתיים אפשר לשאול את אבא או אמא.';
+  if(c==='cap' && e.data && e.data.demo) return 'ההדגמה נותנת '+(e.data.cap||3)+' שאלות. עם הרשמה, ארטו עונה לילדים עד 30 שאלות ביום — והשיעור תמיד חינם.';
+  if(c==='cap') return (e.data&&e.data.subscribed) ? 'ארטו סיים להיום — נמשיך מחר.' : 'ארטו ענה על '+((e.data&&e.data.cap)||3)+' שאלות היום. רוצה עוד? ההורים יכולים להפעיל אותו.';
+  if(c==='off_closed') return 'ארטו חוזר מחר עם השיעור הבא.';
+  if(c==='bad_kid'||c==='no_kid') return 'הקישור הזה לא מזוהה — בקשו מההורים קישור חדש.';
+  if(c==='session_limit') return 'ארטו צריך הפסקה — נסו שוב עוד כמה דקות.';
+  if(c==='wrong_password'||c==='password_not_configured') return 'משהו לא מסתדר עם סיסמת הכניסה — אמרו לאבא.';
+  if(c==='too_many_attempts') return 'יותר מדי ניסיונות — נסו שוב בעוד שעה.';
+  if(c==='network') return 'אין חיבור לארטו — בדקו את האינטרנט ונסו שוב.';
+  if(c==='rate_limited'||c==='upstream_error') return 'ארטו צריך לנוח דקה — נסו שוב עוד רגע.';
+  if(c==='cancelled') return 'בוטל.';
+  if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='no_ai') return 'ארטו לא זמין בדפדפן הזה.';
+  return 'משהו השתבש ('+(c||'שגיאה')+'). נסו שוב.';
+}
+const ARTO_OFF = c => ['daily_limit','cap','off_closed','bad_kid','no_kid','wrong_password','password_not_configured','too_many_attempts','not_granted','sampling_disabled','capability_disabled','no_ai'].includes(c);
+async function gradeExplain(){
+  const txt=explain.value.trim(); S.explainText=txt; const fb=document.getElementById('explainFb'); fb.classList.add('show');
+  if(txt.length<15){ fb.innerHTML=G('כתוב או הקלט עוד קצת — לפחות שני משפטים. אתה יודע את זה!','כתבי או הקליטי עוד קצת — לפחות שני משפטים. את יודעת את זה!'); return; }
+  explainBtn.disabled=true; fb.innerHTML='בודקים את ההסבר...'; S.explainGraded=true;
+  const mode = await AI.init();
+  if(mode!=='none'){
+    try{
+      /* lint-ignore: math */
+      const who = (F()?'ילדה בכיתה '+KID().grade+' (בת '+KID().age+')':'ילד בכיתה '+KID().grade+' (בן '+KID().age+')') + (KID().level==='advanced'?' — ברמה מתקדמת: דרוש/י הסבר מלא של המנגנון: משולש רולו בנוי משלוש קשתות שכל אחת מהן היא חלק ממעגל שמרכזו בקודקוד שמולה ורדיוסו הרוחב; לכן בכל רגע לוח אחד נוגע בקודקוד והלוח שמולו בקשת, והמרחק ביניהם תמיד הרוחב — רוחב קבוע; כשהצורה מסתובבת בתוך ריבוע שהצלע שלו שווה לרוחב, היא נוגעת כל הזמן בכל ארבע הדפנות ולכן מנקה ריבוע; המרכז שלה חייב לזוז במסלול קטן (תפסנית צפה), כי סיבוב סביב מרכז קבוע היה מצייר עיגול בקוטר של כ־1.15 רוחבים; והפינות נשארות מעט מעוגלות (98.8%) כי הקודקוד לא נכנס עד סוף הזווית הישרה; ולא רק "הצורה מיוחדת" בלי להסביר למה הרוחב קבוע ולמה זה נותן ריבוע':'');
+      /* lint-ignore: math */
+      const prompt = 'את/ה מורה חם/ה ומעודד/ת ל'+who+'. הילד/ה למד/ה היום על "'+EDITION.title+'". הרעיונות המרכזיים: (1) הארי ג׳יימס ווטס מווילמרדינג, פנסילבניה, ביקש ב־1916 וקיבל ב־1917 פטנט על ראש מקדחה בצורת משולש רולו שקודח חור כמעט מרובע; הראש עובד עם מסגרת מרובעת מכוונת ותפסנית צפה; הצורה ידועה מחלונות גותיים, מלאונרדו ומאוילר, וקרויה על שם פרנץ רולו (1829–1905); (2) רוחב = המרחק בין שני לוחות מקבילים שנוגעים בצורה; למשולש רולו רוחב קבוע, כמו לעיגול, ולמשולש רגיל ולריבוע לא; בונים אותו ממשולש שווה צלעות ושלוש קשתות במחוגה שמרכזן בקודקודים; (3) קרש על גלילים בצורת משולש רולו נוסע ישר, אבל המרכז של הגליל עולה ויורד — לכן לא בונים ממנו גלגל על ציר; (4) המקדחה נוגעת כל הזמן בכל ארבע הדפנות של ריבוע שהצלע שלו שווה לרוחב, המרכז שלה מקיף מסלול קטן, והיא מנקה כ־98.8% מהריבוע — הפינות מעט מעוגלות; (5) משפט ברבייה (1860): ההיקף של כל צורה ברוחב קבוע הוא π × רוחב; משפט בלשקה–לבג: למשולש רולו השטח הקטן ביותר מכל הצורות ברוחב קבוע (כ־0.705 × w × w, לעומת 0.785 × w × w לעיגול); (6) המטבע של 50 פני (1969) הוא משולש רולו עם 7 פינות, כדי לעבור במכונות. חישובי המבחן: צעיר — 4 × 4 = 16 ס״מ; בוגר — 3.14 × 20 = 62.8 ס״מ; מתקדם — 3.14 × 12.5 = 39.25 ס״מ, 2 × 0.577 × 12.5 ≈ 14.4 ס״מ קוטר החור העגול סביב מרכז קבוע; אתגר — 625 × 0.012 = 7.5 מ״מ רבועים, 7.5 ÷ 4 ≈ 1.9.\n\nההסבר של הילד/ה:\n"""'+txt+'"""\n\nהחזר/י JSON בלבד, בלי טקסט נוסף: {"stars": 1|2, "praise": "משפט אחד ספציפי על מה שהיה טוב בהסבר", "missing": ["רעיון חסר או לא מדויק, בקצרה"], "tip": "משפט אחד מעודד שמכוון להשלמה"}. missing: עד 2 פריטים, יכול להיות ריק. stars: 2 אם ההסבר כולל גם את הרוחב הקבוע (מכל כיוון אותו רוחב, כמו עיגול) וגם את הקשר לריבוע (נוגעת בכל ארבע הדפנות של ריבוע ברוחב הזה, תוך כדי שהמרכז זז או מתנדנד); 1 אם יש רק חלק. הסבר שאומר שהמקדחה עצמה מרובעת, שהחור עגול, או שהפינות חדות לגמרי — לתקן בעדינות. כתוב/כתבי בעברית פשוטה ובגובה העיניים, '+(F()?'בלשון נקבה':'בלשון זכר')+', בלי להעליב. חישובים כותבים משמאל לימין.';
+      const r = await AI.grade(txt, prompt);
+      WOW.emit('item', { id:'explain', kind:'explain', stars: Math.max(1,Math.min(2,Number(r&&r.stars)||1)), graded:'ai', attempt: wowTry('explain') });
+      const stars=Math.max(1,Math.min(2,+r.stars||1)); S.explain=stars;
+      fb.innerHTML='<div class="stars">'+'★'.repeat(stars)+'<span class="off">'+'★'.repeat(2-stars)+'</span></div><p style="margin:8px 0"><b>'+fmtBot(r.praise||'')+'</b></p>'+(r.missing&&r.missing.length?'<p style="margin:0 0 8px">מה עוד אפשר להוסיף: '+r.missing.map(fmtBot).join(' · ')+'</p>':'')+'<p class="small" style="margin:0">'+fmtBot(r.tip||'')+'</p><details style="margin-top:10px"><summary>ההסבר של המורה</summary><p>'+MODEL+'</p></details>';
+      explainBtn.textContent='נבדק'; return;
+    }catch(e){ /* fall through to the self-check rubric */ }
+  }
+  fb.innerHTML='<p style="margin:0 0 8px">'+G('קרא את ההסבר שלך, וסמן מה כתבת:','קראי את ההסבר שלך, וסמני מה כתבת:')+'</p>'+RUBRIC.map((r,i)=>'<label class="chk"><input type="checkbox" data-r="'+i+'" onchange="rubricChange()"><span>'+r+'</span></label>').join('')+'<div class="stars" id="rubStars"><span class="off">★★</span></div><details style="margin-top:10px"><summary>ההסבר של המורה — להשוואה</summary><p>'+MODEL+'</p></details>';
+  explainBtn.textContent='נבדק';
+}
+function rubricChange(){
+  const n=[...document.querySelectorAll('#explainFb input:checked')].length, need = S.track==='younger' ? 3 : 4;
+  S.explain = n>=need ? 2 : n>=2 ? 1 : 0;
+  WOW.emit('item', { id:'explain', kind:'explain', stars: S.explain, graded:'rubric', attempt: wowTry('explain') });
+  rubStars.innerHTML='★'.repeat(S.explain)+'<span class="off">'+'★'.repeat(2-S.explain)+'</span>';
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const mcq=Object.values(S.mcq).filter(Boolean).length, order=S.orderScore||0, num=S.num||0, ex=S.explain||0, chal = (S.track==='older' && S.challenge) ? 2 : 0;
+  const total=mcq+order+num+ex+chal, max=MCQ_N+1+2+2+(S.track==='older'?2:0), pct=Math.round(total/max*100);
+  goTo(10);
+  const ring=document.getElementById('ring'); setTimeout(()=>{ ring.style.setProperty('--p',pct); },50); ringTxt.textContent=pct+'%';
+  wowMeter.style.width='0'; setTimeout(()=>{ wowMeter.style.width=Math.max(30,pct)+'%'; },300);
+  const name=NAME();
+  resTitle.textContent = pct>=80?name+', '+G('מהנדס צורות אמיתי','מהנדסת צורות אמיתית')+' — כל הכבוד!':pct>=60?name+', החור כבר כמעט מרובע!':name+', גם ווטס התחיל ממשולש אחד — כל צעד נחשב!';
+  resLine.innerHTML='<b class="num">'+total+'</b> מתוך '+max+' נקודות.';
+  resDetail.innerHTML='שאלות: <span class="math">'+mcq+'/'+MCQ_N+'</span> · סידור: <span class="math">'+order+'/1</span> · חישוב: <span class="math">'+num+'/2</span> · ההסבר שלי: <span class="math">'+ex+'/2</span>'+(S.track==='older'?' · האתגר: <span class="math">'+chal+'/2</span>'+(S.challenge?'':' · <button class="btn small ghost" onclick="goTo(5)">האתגר בפרק 5 עוד פתוח</button>'):'');
+  const target=2;                                                       // yes — almost perfectly square
+  const diff = S.guess ? (S.guess===target ? 0 : 9) : 9;               // 0 = the right answer
+  if(!S.guess){ resGuess.innerHTML='לא ניחשתם בהתחלה. התשובה: <b>אפשר — כמעט מושלם</b>. ראש מקדחה בצורת משולש רולו, שהמרכז שלו מתנדנד, קודח כ־<span class="num">98.8</span> אחוז מהריבוע.'; }
+  else if(S.guess===target){ resGuess.innerHTML='בהתחלה ניחשתם <b>אפשר — כמעט מושלם</b> — וקלעתם. ועכשיו אתם גם יודעים למה: רוחב קבוע, ומרכז שזז.'; }
+  else { resGuess.innerHTML='בהתחלה ניחשתם: <b>'+fmtSigns(S.guess)+'</b>. התשובה: אפשר — כמעט מושלם. ראש בצורת משולש רולו נוגע כל הזמן בכל ארבע הדפנות, ורק הפינות יוצאות מעט מעוגלות.'; }
+  S.result={total,max,pct};
+
+  /* completion gate & password vault */
+  const todo = [
+    [Object.keys(S.mcq).length>=MCQ_N, 'לענות על כל '+MCQ_N+' השאלות'],
+    [S.orderScore!==null, 'לבדוק את סידור השלבים'],
+    [S.num!==null, 'לפתור את שאלת החישוב'],
+    [S.explainGraded, 'לכתוב או להקליט הסבר ולבדוק אותו'],
+  ];
+  const complete = todo.every(t=>t[0]);
+  const vault=document.getElementById('vault');
+  if(complete){
+    vault.classList.add('open'); vaultLock.textContent='🔓';
+    vaultTitle.textContent='הסיסמה הסודית של היום היא:';
+    /* in the app the secret never travels in the page: it arrives with the server's answer to the completion */
+    vaultBody.innerHTML='<div class="pw">'+((RT&&RT.kidToken)?'…':esc(decodePw()))+'</div><p class="small" style="margin:0">'+G('ספר','ספרי')+' אותה לאבא או לאמא — הם יודעים מה היא פותחת. הסיסמה מתחלפת כל יום.</p>';
+  } else {
+    vault.classList.remove('open'); vaultLock.textContent='🔒';
+    vaultTitle.textContent='הסיסמה הסודית של היום עדיין נעולה';
+    vaultBody.innerHTML='<p style="margin:0 0 6px">כדי לפתוח אותה צריך לסיים את כל המבחן:</p><div class="todo">'+todo.map(t=>'<span class="'+(t[0]?'ok':'no')+'">'+(t[0]?'✓ ':'○ ')+t[1]+'</span>').join('')+'</div><div style="margin-top:12px"><button class="btn small" onclick="goTo(9)">חזרה למבחן</button></div>';
+  }
+
+  /* XP & level (same formula the nightly bot uses) */
+  const st = STATS[S.kid]||{streak:0,best:0,xp:0,badges:[]};
+  const streakAfter = (complete && !LATE) ? st.streak+1 : st.streak;
+  const xpBase = total*10, xpDone = complete?20:0, xpStreak = (complete && !LATE)?Math.min(50, streakAfter*5):0, xpToday = xpBase+xpDone+xpStreak;
+  document.getElementById('xpToday').textContent='+'+xpToday;
+  xpDetail.innerHTML='<span class="math">'+total+' × 10 = '+xpBase+'</span> על הנקודות'+(complete?' · <span class="math">+20</span> על סיום המבחן'+(LATE?' · השלמה מאוחרת — בלי בונוס רצף':' · <span class="math">+'+xpStreak+'</span> בונוס רצף'):' · (בונוס מחכה '+G('למי שמסיים','למי שמסיימת')+' את המבחן)');
+  const xpTotal = st.xp+xpToday, lv=levelFor(xpTotal,F()), prevLv=levelFor(st.xp,F());
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (xpTotal-LEVELS[lv.i][0]) : 1;
+  setTimeout(()=>{ xpBar.style.width=Math.round(into/span*100)+'%'; },200);
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+xpTotal+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-xpTotal)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!')+(lv.i>prevLv.i?' — <b>עלית רמה היום!</b>':'');
+
+  /* streak: last 7 days, labelled by day of month */
+  streakLine.innerHTML = LATE ? 'זה גיליון מ־<b class="num">'+EDITION.date.split('-').reverse().join('.')+'</b>. השלמה מאוחרת נותנת XP, אבל לא נספרת ברצף — הרצף נבנה מהגיליון של היום.' : complete ? '<b class="num">'+streakAfter+'</b> '+(streakAfter===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">'+st.streak+'</b> · היום עוד לא נספר — '+G('סיים','סיימי')+' את המבחן.';
+  const row=document.getElementById('streakRow'); row.innerHTML=''; row.hidden=LATE;
+  const base=new Date(EDITION.date+'T12:00:00');
+  for(let i=6;i>=0;i--){ const d=new Date(base); d.setDate(base.getDate()-i); const s=document.createElement('span'); const hit = i===0 ? complete : (i<=st.streak); s.innerHTML='<span>'+(i===0?'היום':d.getDate()+'.'+(d.getMonth()+1))+'</span>'; if(hit) s.classList.add('hit'); if(i===0) s.classList.add('today'); row.appendChild(s); }
+  const nextMilestone=[3,7,14,30,100].find(m=>m>streakAfter);
+  streakNext.textContent = LATE ? '' : complete ? (nextMilestone?'עוד '+(nextMilestone-streakAfter)+' ימים לתג "רצף '+nextMilestone+'". מחר יש גיליון חדש!':'רצף אגדי.') : '';
+
+  /* badges */
+  const earned=[];
+  if(complete && !LATE && st.streak===0) earned.push(['1','היום הראשון']);
+  if(mcq===MCQ_N) earned.push(['✓','בלי טעויות']);
+  if(ex===2) earned.push(['★','המורה']);
+  if(diff<0.15) earned.push(['≈','ניחוש חד']);
+  if(S.track==='older' && S.challenge) earned.push(['Σ','האתגר']);
+  if(complete && !LATE && [3,7,14,30,100].includes(streakAfter)) earned.push(['🔥','רצף '+streakAfter]);
+  badgesTitle.textContent='תגים שזכית בהם היום';
+  const bb=document.getElementById('badges'); bb.innerHTML = earned.map(b=>'<span class="badge new"><span class="dot">'+b[0]+'</span>'+b[1]+'</span>').join('');
+  badgeNone.textContent = earned.length? '' : 'עוד לא — תגים מחכים '+G('למי שמסיים בלי טעויות, מסביר כמו מורה, או שומר','למי שמסיימת בלי טעויות, מסבירה כמו מורה, או שומרת')+' על רצף.';
+  S.game={complete, xpToday, streakAfter, badges:earned.map(b=>b[1])};
+  WOW.emit('finish', { score: total, max, complete });
+  reportCompletion();
+
+  /* one-tap report to the parent */
+  mailBtn.href = 'mailto:'+EDITION.parent+'?'+(KID().cc?'cc='+encodeURIComponent(KID().cc)+'&':'')+'subject='+encodeURIComponent('שורשים וכנפיים #'+EDITION.n+' · סיום · '+name)+'&body='+encodeURIComponent(summaryText());
+}
+function summaryText(){
+  const r=S.result||{total:0,max:9,pct:0}, g=S.game||{};
+  return 'שורשים וכנפיים #'+EDITION.n+' · '+EDITION.title+'\n'+NAME()+': '+r.total+'/'+r.max+' נקודות ('+r.pct+'%)'+(g.complete?' · המבחן הושלם ✓':' · המבחן לא הושלם')+'\nXP היום: +'+(g.xpToday||0)+(g.badges&&g.badges.length?' · תגים: '+g.badges.join(', '):'')+'\nהניחוש שלי (אפשר לקדוח חור מרובע?): '+(S.guess?fmtSigns(S.guess):'—')+' (התשובה: אפשר — כמעט מושלם)\n'+(S.explainText?'ההסבר שלי: '+S.explainText+'\n':'')+'\n'+EDITION.code+'|'+(S.kid||'')+'|'+r.total+'|'+r.max+'|'+(g.complete?'done':'partial')+(LATE?'|late':'');
+}
+async function copyResults(){
+  const txt=summaryText();
+  try{ await navigator.clipboard.writeText(txt); toast('הועתק! אפשר להדביק בוואטסאפ לאבא.'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('הועתק!');}catch(err){ toast('לא הצלחנו להעתיק — צלמו מסך!'); } ta.remove(); }
+}
+
+/* ---------- the app: completion POST (replaces the email hack), queued in localStorage when offline ---------- */
+const CQ_KEY='wow-cq';
+function cqLoad(){ try{ return JSON.parse(localStorage.getItem(CQ_KEY)||'[]'); }catch(e){ return []; } }
+function cqSave(q){ try{ localStorage.setItem(CQ_KEY, JSON.stringify(q.slice(-20))); }catch(e){} }
+async function postCompletion(body){
+  const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 10000);
+  try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/complete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status>=500 || r.status===0) throw new Error('server'); return { ok:r.ok, j }; }
+  finally{ clearTimeout(timer); }
+}
+async function flushQueue(){ if(!(RT&&RT.kidToken)) return; const q=cqLoad(); if(!q.length) return; const rest=[]; for(const b of q){ try{ await postCompletion(b); }catch(e){ rest.push(b); } } cqSave(rest); }
+function reportCompletion(){
+  if(!(RT&&RT.kidToken) || !S.result) return;
+  const g=S.game||{}, r=S.result;
+  const body={ token:RT.kidToken, edition_n:EDITION.n, score:r.total, max:r.max, complete:!!g.complete, late:LATE, challenge:!!S.challenge, client_at:new Date().toISOString() };
+  if(RT.profile && RT.profile.keep_explanations && S.explainText) body.answers={ explain:S.explainText };
+  postCompletion(body).then(({ok,j})=>{ if(ok && j && j.stats) applyServerStats(j); }).catch(()=>{ const q=cqLoad(); q.push(body); cqSave(q); const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה במכשיר ותישלח כשיהיה חיבור.'; } const pwEl=document.querySelector('.vault .pw'); if(pwEl && pwEl.textContent==='…') pwEl.textContent='הסיסמה תופיע כשיהיה חיבור'; });
+}
+function applyServerStats(j){   // the server's truth wins on the results screen (streak derived from completions, XP awarded once)
+  const st=j.stats, lv=levelFor(st.xp,F());
+  const pwEl=document.querySelector('.vault .pw'); if(pwEl && j.password) pwEl.textContent=j.password;
+  if(typeof j.xp_awarded==='number' && j.xp_awarded>=0) document.getElementById('xpToday').textContent='+'+j.xp_awarded;
+  const span = lv.next? (lv.next-LEVELS[lv.i][0]) : 1, into = lv.next? (st.xp-LEVELS[lv.i][0]) : 1;
+  xpBar.style.width=Math.round(into/span*100)+'%';
+  xpLevel.innerHTML = 'סה״כ <b class="num">'+st.xp+'</b> XP · רמה '+(lv.i+1)+': <b>'+lv.name+'</b>'+(lv.next?' · עוד <span class="num">'+(lv.next-st.xp)+'</span> XP לרמה הבאה':' · הרמה הגבוהה ביותר!');
+  if(!LATE){ streakLine.innerHTML = st.streak>0 ? '<b class="num">'+st.streak+'</b> '+(st.streak===1?'יום ברצף — ההתחלה!':'ימים ברצף!') : 'הרצף שלך: <b class="num">0</b> · '+G('סיים','סיימי')+' את המבחן כדי להתחיל רצף.';
+    const row=document.getElementById('streakRow'); [...row.children].forEach((s,i)=>{ const back=6-i; s.classList.toggle('hit', back===0 ? !!(S.game&&S.game.complete) : back<=st.streak-(S.game&&S.game.complete?1:0)); }); }
+  if(Array.isArray(j.new_badges) && j.new_badges.length){ const bb=document.getElementById('badges'); const have=new Set([...bb.querySelectorAll('.badge')].map(b=>b.textContent.trim())); j.new_badges.forEach(b=>{ if(!have.has(b)){ const s=document.createElement('span'); s.className='badge new'; s.innerHTML='<span class="dot">★</span>'+esc(b); bb.appendChild(s); } }); badgeNone.textContent=''; }
+  const el=document.getElementById('rtStatus'); if(el){ el.hidden=false; el.textContent='התוצאה נשמרה. ההורים רואים אותה בלוח.'; }
+}
+
+/* ---------- the app: profile bootstrap ---------- */
+async function bootFromRuntime(){
+  if(!RT) return;
+  document.body.dataset.runtime = RT.kidToken ? 'app' : 'demo';
+  if(!RT.kidToken){ const dl=document.getElementById('demoLevel'); if(dl) dl.hidden=false; return; }
+  const status=document.getElementById('rtStatus'); if(status){ status.hidden=false; status.textContent='טוענים את הפרופיל…'; }
+  let p = RT.profile || null;
+  if(!p){
+    const ac=new AbortController(), timer=setTimeout(()=>ac.abort(), 8000);
+    try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken}),signal:ac.signal}); if(r.ok) p=await r.json(); }
+    catch(e){} finally{ clearTimeout(timer); }
+  }
+  if(p && p.kid){
+    RT.profile = p;
+    const id = p.kid.id || 'me';
+    setKids({ [id]: kidFromProfile(p.kid) }); STATS[id] = Object.assign({ streak:0, best:0, xp:0, badges:[] }, p.stats||{});
+    buildPicker(); pickKid(id); if(status) status.hidden=true;
+  } else {
+    /* offline profile: the lesson still works; standard level, no assistant, completion queued */
+    setKids({ me: kidFromProfile({ name:(RT.name||'אורח/ת'), feminine:!!RT.feminine, age:'', grade:'', level:'standard' }) }); STATS.me={ streak:0, best:0, xp:0, badges:[] };
+    buildPicker(); pickKid('me'); PROXY.url=''; if(status){ status.hidden=false; status.textContent='אין חיבור לשרת כרגע — אפשר ללמוד; התוצאה תישמר במכשיר ותישלח אחר כך.'; }
+  }
+  flushQueue();
+}
+function demoLevelChange(){ const gi=+document.getElementById('demoGrade').value, g=GRADES_HE[gi]||'ה', lv=['support','standard','advanced'][+document.getElementById('demoLevelSel').value]||'standard';
+  document.getElementById('demoGradeOut').textContent=g; document.getElementById('demoLevelOut').textContent=LEVEL_HE[lv];
+  Object.keys(KIDS).forEach(id=>{ const k=KIDS[id]; Object.assign(k, kidFromProfile({ name:k.name, feminine:k.f, age:String(7+gi), grade:g, level:lv })); }); buildPicker(); if(S.kid){ const id=S.kid; S.kid=null; S.started=false; pickKid(id); } }
+
+
+/* ---------- Arto, the assistant ---------- */
+/* lint-ignore: math */
+const LESSON_CONTEXT = 'השיעור של היום: "המקדחה שקודחת חור מרובע — והצורה שמתגלגלת כמו עיגול", מהדורה 85, כ״ח בכסלו תשפ״ז, היום הרביעי של חנוכה (יום שלישי, 8 בדצמבר 2026). נושא: מתמטיקה (צורות בעלות רוחב קבוע, משולש רולו, π, היקף ושטח, אחוזים), הנדסה (מקדחת ווטס, גלילים, מטבעות, מנוע ואנקל) והיסטוריה (ווטס, פרנץ רולו, חלונות גותיים, לאונרדו, אוילר), עם קשר לישראל (מכסי הביוב העגולים בזכרון יעקב, המטבע של 5 שקלים עם 12 צלעות). העובדות: הארי ג׳יימס ווטס ממפעל האחים ווטס בווילמרדינג, פנסילבניה, ביקש ב־1 בנובמבר 1916 פטנט על ראש מקדחה וקיבל אותו ב־25 בספטמבר 1917 (US 1,241,176); יש מקורות שכותבים 1914 ו־Henry, והיו מקדחות דומות לפניו. הראש בצורת משולש רולו עובד עם מסגרת מרובעת מכוונת ותפסנית צפה שמרשה למרכז לזוז, וקודח חור מרובע עם פינות מעט מעוגלות — כ־98.8% מהריבוע (בדיוק 98.77%). משולש רולו: משולש שווה צלעות שכל צלע שלו הוחלפה בקשת שמרכזה בקודקוד שמולה ורדיוסה הצלע. רוחב = המרחק בין שני לוחות מקבילים שנוגעים בצורה. למשולש רולו רוחב קבוע, כמו לעיגול; למשולש רגיל עם צלע 10 הרוחב בין כ־8.66 ל־10, לריבוע עם צלע 10 בין 10 ל־14.1. בכל רגע לוח אחד נוגע בקודקוד והשני בקשת שמולו. אפשר לבנות צורה כזאת מכל מצולע משוכלל עם מספר אי־זוגי של צלעות. גלילים בצורת משולש רולו מסיעים קרש ישר לגמרי, אבל המרכז שלהם עולה ויורד (מרכז–קודקוד כ־0.577 מהרוחב, מרכז–קשת כ־0.423), לכן גלגל על ציר היה קופץ שלוש פעמים בכל סיבוב. בתוך ריבוע שהצלע שלו שווה לרוחב, משולש רולו נוגע כל הזמן בכל ארבע הדפנות; אחרי שליש סיבוב (120 מעלות) כבר נקדח כל מה שאפשר; המרכז מקיף מסלול קטן כמעט עגול, שלוש פעמים בכל סיבוב, בכיוון ההפוך. סיבוב סביב מרכז קבוע היה מצייר עיגול בקוטר של כ־1.15 רוחבים. משפט ברבייה (ז׳וזף־אמיל ברבייה, 1860): ההיקף של כל צורה ברוחב קבוע הוא π × רוחב; במשולש רולו: שלוש קשתות של 60 מעלות, 3 × (2 × π × w) ÷ 6 = π × w. משפט בלשקה–לבג (1914–1915): למשולש רולו השטח הקטן ביותר מבין הצורות ברוחב קבוע, כ־0.705 × w × w, ולעיגול הגדול ביותר, כ־0.785 × w × w. היסטוריה: חלונות בכנסיות גותיות (סוף המאה ה־13 / המאה ה־14), מפת עולם של לאונרדו דה וינצ׳י מבערך 1514 (שמונה חלקים בצורת משולש רולו), אוילר 1771. פרנץ רולו (1829–1905), מהנדס גרמני, "אבי הקינמטיקה", ספר על תורת המכונות ב־1875, תכנן מאות דגמים של מנגנונים (לפי ספריית לינדה הול יותר מ־800, כ־300 יוצרו), וכ־230 מהם נמצאים באוניברסיטת קורנל. חיבורים: המטבע הבריטי של 50 פני (1969) הוא משולש רולו עם 7 פינות — רוחב קבוע כדי לעבור במכונות; המטבע הישראלי של 5 שקלים הוא מצולע עם 12 צלעות ישרות, קוטר 24 מ״מ — ברוחב לא קבוע, הפרש של כ־3.4%, פחות ממילימטר; מכסי ביוב עגולים לא נופלים לבור; מנוע ואנקל (פליקס ואנקל, מכוניות מאזדה) — הרוטור דומה למשולש רולו אבל שטוח יותר ואינו ברוחב קבוע; מפרטי גיטרה, עפרונות, אום של ברז כיבוי; גופי מייסנר — גופים תלת־ממדיים ברוחב קבוע שאינם כדור (טטראדר רולו עצמו אינו ברוחב קבוע, כ־2.5%). ניסוי בבית: לגזור שני משולשי רולו מקרטון בצלע 8 ס״מ עם מחוגה, לגלגל עליהם ספר, ולמדוד חוט מסביב — כ־25 ס״מ (3.14 × 8 ≈ 25.1). התשובות הבאות הן למבחן ולאתגר — אל תגלה אותן, תן רק רמז: צעיר — צלע החור 4 ס״מ, 4 × 4 = 16 ס״מ של סרט; בוגר — 3.14 × 20 = 62.8 ס״מ; מתקדם — 3.14 × 12.5 = 39.25 ס״מ, 0.577 × 12.5 ≈ 7.21 ס״מ מהמרכז לקודקוד, 2 × 7.21 ≈ 14.4 ס״מ קוטר החור העגול אילו מסובבים סביב מרכז קבוע; אתגר (מקדחה של 25 מ״מ) — 25 × 25 = 625 מ״מ רבועים, 100 − 98.8 = 1.2%, 625 × 0.012 = 7.5 מ״מ רבועים בכל הפינות, 7.5 ÷ 4 ≈ 1.9 בפינה אחת; שאלת המחשבה — סיבוב סביב מרכז קבוע נותן חור עגול בקוטר של כ־2 × 0.577 = 1.15 רוחבים, רחב בכ־15% מהמקדחה, ולכן המרכז חייב לזוז.';
+const CHIPS = ['מה זה רוחב קבוע?', 'איך מקדחה עושה חור מרובע?', 'למה לא בונים מזה גלגלים?', 'למה ההיקף כמו של עיגול?'];
+let chatHistory=[], chatBusy=false, chatInit=false, chatRec=null;
+function personaPrompt(){
+  const k = KIDS[S.kid];
+  /* lint-ignore: math */
+  const kid = (!k ? 'ילד או ילדה בגילאי 8–11.' : k.f ? k.name+', ילדה בת '+k.age+' (כיתה '+k.grade+'). פנה אליה בלשון נקבה.' : k.name+', ילד בן '+k.age+' (כיתה '+k.grade+'). פנה אליו בלשון זכר'+(S.track==='younger'?', במשפטים קצרים במיוחד.':'.'))
+    + (k&&k.push==='ontrack' && k.level!=='advanced' ? ' אחרי כל תשובה שאל שאלת המשך אחת קצרה שמזמינה לחשוב צעד אחד קדימה.' : '')
+    /* lint-ignore: math */
+    + (k&&k.level==='advanced' ? ' חשוב: '+(k.f?'היא חדה במיוחד ואוהבת אתגר — אל תפשט בשבילה':'הוא חד במיוחד ואוהב אתגר — אל תפשט בשבילו')+'. תן את ההסבר המלא (כולל המספרים והמנגנון: כל קשת במשולש רולו היא חלק ממעגל שמרכזו בקודקוד שמולה, ולכן בכל רגע לוח אחד נוגע בקודקוד והשני בקשת והמרחק ביניהם הוא הרוחב; מרכז–קודקוד w ÷ √3 ≈ 0.577w, מרכז–קשת ≈ 0.423w, ולכן המרכז עולה ויורד; ההיקף 3 × (2 × π × w) ÷ 6 = π × w (ברבייה); השטח ≈ 0.705 × w × w לעומת 0.785 × w × w לעיגול (בלשקה–לבג); המקדחה מנקה 98.8% מהריבוע), שאל שאלות המשך שדורשות חשיבה (למשל: למה אי אפשר לבנות צורה ברוחב קבוע ממצולע עם מספר זוגי של צלעות? מה היה קורה אילו מסובבים את הראש סביב מרכז קבוע? למה אחרי 120 מעלות כבר לא נקדח עוד שטח? איך מחשבים את ההיקף משלוש קשתות של 60 מעלות? למה המטבע של 50 פני צריך מספר אי־זוגי של פינות?), הצע את הגרסה הקשה של כל רעיון, והזמן לנמק ולחשב.' : '');
+  /* lint-ignore: math */
+  return 'אתה ארטו — ספרן חכם, סבלני וקצת מצחיק מהספרייה הגדולה של אלכסנדריה, שמלווה ילדים ב"שורשים וכנפיים". המשתמש/ת: '+kid+'\n'+LESSON_CONTEXT+'\n\nכללים: כתוב בעברית פשוטה, חמה, בגובה העיניים. 2–5 משפטים בכל תשובה (יותר רק אם מבקשים סיפור). תמיד הסבר עם דוגמה מהחיים של ילדים (כדורגל, פיצה, חצר, אופניים). כשהילד/ה שואל/ת על שאלה מהמבחן — אל תיתן את התשובה; תן רמז או שאלה מכוונת. אם שואלים מעבר לשיעור (חלל, היסטוריה, מתמטיקה, כל דבר) — ענה בשמחה ובדיוק מדעי, וחבר בחזרה לנושא אם אפשר. דבר רק על נושאים שמתאימים לילדים; אם עולה משהו לא מתאים, החזר בעדינות לשיעור. חישובים כותבים תמיד משמאל לימין, למשל 1240 ÷ 450 ≈ 2.76. אל תשתמש באמוג׳י. סיים לפעמים בשאלה קטנה שמזמינה להמשיך לחשוב. אל תמציא עובדות; אם אינך בטוח, אמור זאת.';
+}
+/* a one-time nudge at the first question: the assistant is here for exactly this */
+function showArtoTip(){ try{ if(localStorage.getItem('wow-artotip')) return; }catch(e){} if(!PROXY.url && !IN_CLAUDE) return; setTimeout(()=>{ if(chat.classList.contains('open') || document.getElementById('artoTip')) return; const t=document.createElement('button'); t.id='artoTip'; t.className='artotip'; t.type='button'; t.innerHTML='<b>'+G('לא בטוח? שאל את ארטו','לא בטוחה? שאלי את ארטו')+'</b><span>הוא כאן בשביל בדיוק זה: להסביר שוב, לתת רמז, לא לתת תשובה.</span>'; t.onclick=()=>{ hideArtoTip(); openChat(); }; document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('on')); try{ localStorage.setItem('wow-artotip','1'); }catch(e){} setTimeout(hideArtoTip, 12000); }, 1500); }
+function hideArtoTip(){ const t=document.getElementById('artoTip'); if(t){ t.classList.remove('on'); setTimeout(()=>t.remove(), 300); } }
+function openChat(){ hideArtoTip(); chat.classList.add('open'); document.body.classList.add('chat-open'); fab.style.display='none'; if(!chatInit){ chatInit=true; initChat(); } chatIn.focus(); setTimeout(()=>{ msgs.scrollTop=msgs.scrollHeight; }, 250); }
+function closeChat(){ chat.classList.remove('open'); document.body.classList.remove('chat-open'); fab.style.display=''; chatIn.blur(); }
+/* when the on-screen keyboard resizes the viewport, keep the latest message in view */
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ if(chat.classList.contains('open')) msgs.scrollTop=msgs.scrollHeight; }); }
+function addMsg(kind, html){ const m=document.createElement('div'); m.className='msg '+kind; m.innerHTML=html; msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m; }
+function renderChips(){ chips.innerHTML=CHIPS.map(c=>'<button onclick="askChip(this)">'+esc(c)+'</button>').join(''); }
+function askChip(b){ chatIn.value=b.textContent; sendChat(); }
+function fmtBot(t){ let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); h=h.replace(/(\d[\d.,]*\s*(?:[÷×+\-−=]\s*[\d.,]*[%°]?\s*)+)/g, m=>'<span class="math">'+m.trim()+'</span>'); return h; }
+function chatOff(placeholder){ chatIn.disabled=true; chatSend.disabled=true; chatMic.disabled=true; chatIn.placeholder=placeholder||'ארטו לא זמין עכשיו'; chips.innerHTML=''; }
+async function initChat(){
+  const name = S.kid?NAME():'';
+  const mode = await AI.init();
+  if(mode==='none'){
+    addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן. בדפדפן הזה אני לא יכול לענות על שאלות, אבל הנה תשובות לשתי השאלות הנפוצות:');
+    addMsg('bot','<b>מה זה רוחב קבוע?</b> שמים צורה בין שני לוחות ישרים ומקבילים ומסובבים אותה. אם הלוחות לא זזים אף פעם — לצורה יש רוחב קבוע. לעיגול יש, וגם למשולש רולו.<br><br><b>ואיך יוצא חור מרובע?</b> כי צורה ברוחב קבוע נוגעת כל הזמן גם בשני הלוחות של הרוחב וגם בשני הלוחות של האורך — כלומר בכל ארבע הדפנות של ריבוע. המרכז שלה מתנדנד, והקודקודים גורדים את כל הריבוע חוץ מפינות קטנטנות.');
+    return;
+  }
+  addMsg('bot','שלום'+(name?' '+name:'')+'! אני ארטו, הספרן של אלכסנדריה. לא הבנתם משהו? מסקרן אתכם עוד משהו? תשאלו — אני כאן.');
+  renderChips();
+}
+async function sendChat(){
+  const txt=chatIn.value.trim(); if(!txt||chatBusy||chatIn.disabled) return;
+  chatIn.value=''; chatBusy=true; chatSend.disabled=true; chips.innerHTML='';
+  addMsg('me', esc(txt));
+  chatHistory.push({role:'user', content: txt});
+  const bubble=addMsg('bot','<span class="typing"><i></i><i></i><i></i></span>');
+  try{
+    const text = await AI.chat(personaPrompt(), chatHistory.slice(), t=>{ bubble.innerHTML=fmtBot(t); msgs.scrollTop=msgs.scrollHeight; });
+    bubble.innerHTML=fmtBot(text); chatHistory.push({role:'assistant', content:text});
+  }catch(e){
+    const code=e&&e.code;
+    bubble.className='msg sys'; bubble.textContent=artoError(e);
+    if(code==='cap' && e.data && e.data.demo && RT){ const a=document.createElement('a'); a.href='/join'; a.textContent='לקבל את השיעור למייל ›'; a.style.cssText='display:block;margin-top:6px;font-weight:700;color:var(--nile)'; bubble.appendChild(a); }
+    if(code==='cap' && e.data && !e.data.demo && !e.data.subscribed && RT && RT.kidToken){ const b=document.createElement('button'); b.className='btn small'; b.style.marginTop='8px'; b.textContent=G('שלח להורים בקשה','שלחי להורים בקשה'); b.onclick=async()=>{ b.disabled=true; b.textContent='שולחים…'; try{ const r=await fetch(String(RT.api||'/api').replace(/\/+$/,'')+'/kid/ask-parent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:RT.kidToken, edition_n:EDITION.n})}); const j=await r.json().catch(()=>({})); b.replaceWith(Object.assign(document.createElement('div'),{className:'small',style:'margin-top:8px',textContent: j.already ? 'שלחנו להורים מייל היום. כשהם יפעילו, ארטו חוזר.' : 'שלחנו להורים מייל עם קישור. כשהם יפעילו, ארטו חוזר.'})); }catch(err){ b.disabled=false; b.textContent='לא הצלחנו לשלוח — נסו שוב'; } }; bubble.appendChild(b); }
+    chatHistory.pop();
+    if(ARTO_OFF(code)) chatOff((code==='daily_limit'||code==='cap'||code==='off_closed')?'ארטו נח — נתראה מחר!':'ארטו לא זמין עכשיו');
+  }
+  chatBusy=false; if(!chatIn.disabled){ chatSend.disabled=false; renderChips(); chatIn.focus(); }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+chatIn.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+function chatDictate(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ addMsg('sys','ההקלטה לא נתמכת בדפדפן הזה — אפשר להקליד.'); return; }
+  if(chatRec){ chatRec.stop(); return; }
+  chatRec=new SR(); chatRec.lang='he-IL'; chatRec.interimResults=true; chatRec.continuous=false;
+  chatRec.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; chatIn.value=t; };
+  chatRec.onend=()=>{ chatMic.classList.remove('rec'); chatRec=null; if(chatIn.value.trim()) sendChat(); };
+  chatRec.onerror=e=>{ chatMic.classList.remove('rec'); chatRec=null; addMsg('sys', e.error==='not-allowed'?'אין הרשאה למיקרופון כאן — אפשר להקליד.':'ההקלטה נעצרה — אפשר להקליד.'); };
+  try{ chatRec.start(); chatMic.classList.add('rec'); }catch(err){ chatRec=null; }
+}
+
+/* hide the Arto button while a field is being typed in, so it never covers a "check" button */
+document.addEventListener('focusin', e=>{ if(e.target.matches('input, textarea') && !chat.contains(e.target)) fab.style.visibility='hidden'; });
+document.addEventListener('focusout', e=>{ if(e.target.matches('input, textarea')) setTimeout(()=>{ if(!document.activeElement || !document.activeElement.matches('input, textarea')) fab.style.visibility=''; },150); });
+
+/* ---------- init ---------- */
+document.querySelectorAll('details.bonus, details.src').forEach(d=>d.addEventListener('toggle', ()=>{ if(d.open) WOW.emit('open', { id: d.classList.contains('src') ? 'sources' : 'bonus' }); }));
+/* this edition's canvases redraw on open (goTo) and on every control; only the field runs a short timer */
+if(RT){ bootFromRuntime().then(restore); } else { restore(); }
+paintProgress(); gateCheck();
+</script>
